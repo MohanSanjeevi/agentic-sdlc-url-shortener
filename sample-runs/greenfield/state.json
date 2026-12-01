@@ -1,0 +1,1833 @@
+{
+  "runId": "greenfield-20261201-103018-777",
+  "status": "COMPLETED",
+  "stopReason": null,
+  "savedAt": "2026-12-01T16:30:19.578134995Z",
+  "scenario": {
+    "id": "greenfield",
+    "type": "GREENFIELD",
+    "title": "Link health monitoring (new bounded context)",
+    "requirement": "Build a new link health monitoring capability: periodically probe each short link's destination, store the latest result, and expose health per link plus a fleet-wide report so operations can find dead links.",
+    "scriptedApprovals": [
+      {
+        "kind": "OUTPUT_REVIEW",
+        "stage": "architecture",
+        "decision": "REJECT",
+        "approver": "principal-engineer (scripted)",
+        "comment": "Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses."
+      },
+      {
+        "kind": "OUTPUT_REVIEW",
+        "stage": "architecture",
+        "decision": "APPROVE",
+        "approver": "principal-engineer (scripted)",
+        "comment": "SSRF guard is in the design now. Approved."
+      },
+      {
+        "kind": "PROTECTED_CHANGE",
+        "decision": "APPROVE",
+        "approver": "dba (scripted)",
+        "comment": "Additive CREATE TABLE IF NOT EXISTS, no impact on existing tables."
+      },
+      {
+        "kind": "RELEASE_SIGNOFF",
+        "decision": "APPROVE",
+        "approver": "release-manager (scripted)",
+        "comment": "Go for release."
+      }
+    ],
+    "scriptedClarifications": {},
+    "events": [],
+    "chaos": []
+  },
+  "options": {
+    "targetRepo": "/home/claude/agentic-sdlc/target-app/url-shortener",
+    "runsDir": "/home/claude/agentic-sdlc/.sdlc/runs",
+    "autonomy": "GUARDED",
+    "buildMode": "PARSE",
+    "parallelism": 4,
+    "maxStageExecutions": 80,
+    "maxWallClockSeconds": 1800,
+    "haltAfterStage": null
+  },
+  "stages": {
+    "requirements": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "requirements-agent",
+      "startedAt": "2026-12-01T16:30:18.864380031Z",
+      "finishedAt": "2026-12-01T16:30:18.922884054Z",
+      "consumed": {},
+      "produced": {
+        "requirements": 1
+      }
+    },
+    "codebase-index": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "codebase-index-agent",
+      "startedAt": "2026-12-01T16:30:18.865338493Z",
+      "finishedAt": "2026-12-01T16:30:18.968312857Z",
+      "consumed": {},
+      "produced": {
+        "codebase-index": 1
+      }
+    },
+    "impact-analysis": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "impact-analysis-agent",
+      "startedAt": "2026-12-01T16:30:18.971779972Z",
+      "finishedAt": "2026-12-01T16:30:19.017043878Z",
+      "consumed": {
+        "requirements": 1,
+        "codebase-index": 1
+      },
+      "produced": {
+        "impact": 1
+      }
+    },
+    "architecture": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 1,
+      "lastError": null,
+      "agentUsed": "architecture-agent",
+      "startedAt": "2026-12-01T16:30:19.020670708Z",
+      "finishedAt": "2026-12-01T16:30:19.028237489Z",
+      "consumed": {
+        "requirements": 1,
+        "impact": 1
+      },
+      "produced": {
+        "design": 2
+      }
+    },
+    "planning": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "planning-agent",
+      "startedAt": "2026-12-01T16:30:19.031555547Z",
+      "finishedAt": "2026-12-01T16:30:19.034709668Z",
+      "consumed": {
+        "requirements": 1,
+        "design": 2
+      },
+      "produced": {
+        "plan": 1
+      }
+    },
+    "tests": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "test-agent",
+      "startedAt": "2026-12-01T16:30:19.072875266Z",
+      "finishedAt": "2026-12-01T16:30:19.085111142Z",
+      "consumed": {
+        "plan": 1,
+        "requirements": 1
+      },
+      "produced": {
+        "test-matrix": 1
+      }
+    },
+    "docs": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "documentation-agent",
+      "startedAt": "2026-12-01T16:30:19.069697746Z",
+      "finishedAt": "2026-12-01T16:30:19.082390952Z",
+      "consumed": {
+        "plan": 1,
+        "design": 2,
+        "requirements": 1
+      },
+      "produced": {
+        "docs": 1
+      }
+    },
+    "validation": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "validation-agent",
+      "startedAt": "2026-12-01T16:30:19.087462760Z",
+      "finishedAt": "2026-12-01T16:30:19.500153440Z",
+      "consumed": {
+        "plan": 1,
+        "test-matrix": 1,
+        "docs": 1
+      },
+      "produced": {
+        "validation-report": 1
+      }
+    },
+    "release-readiness": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "release-readiness-agent",
+      "startedAt": "2026-12-01T16:30:19.504676236Z",
+      "finishedAt": "2026-12-01T16:30:19.536458509Z",
+      "consumed": {
+        "validation-report": 1,
+        "design": 2,
+        "impact": 1,
+        "plan": 1,
+        "test-matrix": 1
+      },
+      "produced": {
+        "release-readiness": 1
+      }
+    },
+    "summary": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "summary-agent",
+      "startedAt": "2026-12-01T16:30:19.541421324Z",
+      "finishedAt": "2026-12-01T16:30:19.545108950Z",
+      "consumed": {
+        "requirements": 1,
+        "design": 2,
+        "plan": 1,
+        "impact": 1,
+        "validation-report": 1,
+        "release-readiness": 1,
+        "test-matrix": 1
+      },
+      "produced": {
+        "summary": 1
+      }
+    },
+    "impl:LH-T1": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:19.048389089Z",
+      "finishedAt": "2026-12-01T16:30:19.053489269Z",
+      "consumed": {
+        "plan": 1,
+        "design": 2
+      },
+      "produced": {
+        "changes:LH-T1": 1
+      }
+    },
+    "impl:LH-T2": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:19.055793022Z",
+      "finishedAt": "2026-12-01T16:30:19.058546204Z",
+      "consumed": {
+        "plan": 1,
+        "design": 2
+      },
+      "produced": {
+        "changes:LH-T2": 1
+      }
+    },
+    "impl:LH-T3": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:19.060920069Z",
+      "finishedAt": "2026-12-01T16:30:19.063462506Z",
+      "consumed": {
+        "plan": 1,
+        "design": 2
+      },
+      "produced": {
+        "changes:LH-T3": 1
+      }
+    },
+    "impl:LH-T4": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:19.065655160Z",
+      "finishedAt": "2026-12-01T16:30:19.067495431Z",
+      "consumed": {
+        "plan": 1,
+        "design": 2
+      },
+      "produced": {
+        "changes:LH-T4": 1
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "key": "requirements",
+      "version": 1,
+      "producedBy": "requirements",
+      "createdAt": "2026-12-01T16:30:18.903437765Z",
+      "hash": "75e84ae6ba7b",
+      "derivedFrom": [],
+      "data": {
+        "title": "Link health monitoring (new bounded context)",
+        "type": "GREENFIELD",
+        "originalText": "Build a new link health monitoring capability: periodically probe each short link's destination, store the latest result, and expose health per link plus a fleet-wide report so operations can find dead links.",
+        "amendments": [],
+        "normalizedProblem": "Deliver: Link health monitoring for short-link destinations.",
+        "intents": [
+          "LINK_HEALTH"
+        ],
+        "functional": [
+          {
+            "text": "Scheduled background job probes active short links' destinations (HTTP HEAD)",
+            "id": "FR-1",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "text": "Persist the latest probe result per link (status, HTTP code, latency, error, consecutive failures)",
+            "id": "FR-2",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "text": "GET /api/v1/urls/{code}/health returns the link's latest health (UNCHECKED when never probed)",
+            "id": "FR-3",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "text": "POST /api/v1/urls/{code}/health/check triggers an on-demand probe",
+            "id": "FR-4",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "text": "GET /api/v1/link-health/report returns counts per status and the list of broken links",
+            "id": "FR-5",
+            "intent": "LINK_HEALTH"
+          }
+        ],
+        "nonFunctional": [
+          "Probing must never block or slow the redirect path",
+          "Each probe has a hard timeout (default 5s) and bounded concurrency (4)",
+          "Feature can be disabled via app.link-health.enabled=false"
+        ],
+        "acceptanceCriteria": [
+          {
+            "text": "2xx/3xx responses are HEALTHY; 401/403/405/429 count as reachable; other 4xx/5xx are BROKEN; network errors are UNREACHABLE",
+            "id": "LH-AC1",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "text": "GET /api/v1/urls/{code}/health returns UNCHECKED for a link that was never probed",
+            "id": "LH-AC2",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "text": "On-demand check records a result and returns it",
+            "id": "LH-AC3",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "text": "GET /api/v1/link-health/report returns totals per status",
+            "id": "LH-AC4",
+            "intent": "LINK_HEALTH"
+          }
+        ],
+        "assumptions": [
+          "Probing every 15 minutes is fresh enough for dashboards",
+          "HEAD is supported by most destinations"
+        ],
+        "outOfScope": [
+          "Alerting / notifications on broken links",
+          "Historical health time series"
+        ],
+        "ambiguity": {
+          "score": 0.0,
+          "vagueTerms": [],
+          "questions": [],
+          "answers": {},
+          "resolved": true
+        },
+        "markdown": "# Requirements: Link health monitoring (new bounded context)\n\n**Original request:** Build a new link health monitoring capability: periodically probe each short link's destination, store the latest result, and expose health per link plus a fleet-wide report so operations can find dead links.\n\n**Normalized problem:** Deliver: Link health monitoring for short-link destinations.\n\n## Ambiguity (score 0.0)\n\nNo vague terms detected.\n\n\n## Functional requirements\n\n- FR-1 [LINK_HEALTH] Scheduled background job probes active short links' destinations (HTTP HEAD)\n- FR-2 [LINK_HEALTH] Persist the latest probe result per link (status, HTTP code, latency, error, consecutive failures)\n- FR-3 [LINK_HEALTH] GET /api/v1/urls/{code}/health returns the link's latest health (UNCHECKED when never probed)\n- FR-4 [LINK_HEALTH] POST /api/v1/urls/{code}/health/check triggers an on-demand probe\n- FR-5 [LINK_HEALTH] GET /api/v1/link-health/report returns counts per status and the list of broken links\n\n## Non-functional requirements\n\n- Probing must never block or slow the redirect path\n- Each probe has a hard timeout (default 5s) and bounded concurrency (4)\n- Feature can be disabled via app.link-health.enabled=false\n\n## Acceptance criteria\n\n- **LH-AC1** 2xx/3xx responses are HEALTHY; 401/403/405/429 count as reachable; other 4xx/5xx are BROKEN; network errors are UNREACHABLE\n- **LH-AC2** GET /api/v1/urls/{code}/health returns UNCHECKED for a link that was never probed\n- **LH-AC3** On-demand check records a result and returns it\n- **LH-AC4** GET /api/v1/link-health/report returns totals per status\n\n## Assumptions\n\n- Probing every 15 minutes is fresh enough for dashboards\n- HEAD is supported by most destinations\n\n## Out of scope\n\n- Alerting / notifications on broken links\n- Historical health time series\n"
+      }
+    },
+    {
+      "key": "codebase-index",
+      "version": 1,
+      "producedBy": "codebase-index",
+      "createdAt": "2026-12-01T16:30:18.967801659Z",
+      "hash": "b1e6543122ed",
+      "derivedFrom": [],
+      "data": {
+        "javaFiles": 21,
+        "mainLoc": 1481,
+        "classes": [
+          {
+            "name": "UrlShortenerApplication",
+            "file": "src/main/java/com/example/urlshortener/UrlShortenerApplication.java",
+            "package": "com.example.urlshortener",
+            "kind": "class",
+            "role": "config",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "AnalyticsService",
+            "file": "src/main/java/com/example/urlshortener/analytics/AnalyticsService.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "service",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ShortUrl",
+              "ApiException",
+              "UrlService"
+            ]
+          },
+          {
+            "name": "ClickBufferHealthIndicator",
+            "file": "src/main/java/com/example/urlshortener/analytics/ClickBufferHealthIndicator.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "health",
+            "endpoints": [],
+            "dependsOn": [
+              "ClickEventBuffer"
+            ]
+          },
+          {
+            "name": "ClickEventBuffer",
+            "file": "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ClickEvent",
+              "ClickEventRepository",
+              "ShortUrlRepository",
+              "ClientInfo"
+            ]
+          },
+          {
+            "name": "AppProperties",
+            "file": "src/main/java/com/example/urlshortener/config/AppProperties.java",
+            "package": "com.example.urlshortener.config",
+            "kind": "record",
+            "role": "config",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ClickEvent",
+            "file": "src/main/java/com/example/urlshortener/domain/ClickEvent.java",
+            "package": "com.example.urlshortener.domain",
+            "kind": "class",
+            "role": "entity",
+            "table": "click_event",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ShortUrl",
+            "file": "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+            "package": "com.example.urlshortener.domain",
+            "kind": "class",
+            "role": "entity",
+            "table": "short_url",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "Dtos",
+            "file": "src/main/java/com/example/urlshortener/dto/Dtos.java",
+            "package": "com.example.urlshortener.dto",
+            "kind": "class",
+            "role": "dto",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ApiException",
+            "file": "src/main/java/com/example/urlshortener/exception/ApiException.java",
+            "package": "com.example.urlshortener.exception",
+            "kind": "class",
+            "role": "util",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "GlobalExceptionHandler",
+            "file": "src/main/java/com/example/urlshortener/exception/GlobalExceptionHandler.java",
+            "package": "com.example.urlshortener.exception",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [],
+            "dependsOn": [
+              "ApiException"
+            ]
+          },
+          {
+            "name": "ClickEventRepository",
+            "file": "src/main/java/com/example/urlshortener/repository/ClickEventRepository.java",
+            "package": "com.example.urlshortener.repository",
+            "kind": "interface",
+            "role": "repository",
+            "entity": "ClickEvent",
+            "endpoints": [],
+            "dependsOn": [
+              "ClickEvent"
+            ]
+          },
+          {
+            "name": "ShortUrlRepository",
+            "file": "src/main/java/com/example/urlshortener/repository/ShortUrlRepository.java",
+            "package": "com.example.urlshortener.repository",
+            "kind": "interface",
+            "role": "repository",
+            "entity": "ShortUrl",
+            "endpoints": [],
+            "dependsOn": [
+              "ShortUrl"
+            ]
+          },
+          {
+            "name": "UrlService",
+            "file": "src/main/java/com/example/urlshortener/service/UrlService.java",
+            "package": "com.example.urlshortener.service",
+            "kind": "class",
+            "role": "service",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ShortUrl",
+              "ApiException",
+              "ClickEventRepository",
+              "ShortUrlRepository",
+              "CodeGenerator",
+              "UrlValidator"
+            ]
+          },
+          {
+            "name": "ClientInfo",
+            "file": "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "util",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "CodeGenerator",
+            "file": "src/main/java/com/example/urlshortener/util/CodeGenerator.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties"
+            ]
+          },
+          {
+            "name": "UrlValidator",
+            "file": "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ApiException"
+            ]
+          },
+          {
+            "name": "RateLimitFilter",
+            "file": "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "filter",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ClientInfo"
+            ]
+          },
+          {
+            "name": "RedirectController",
+            "file": "src/main/java/com/example/urlshortener/web/RedirectController.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [
+              {
+                "path": "/{code:[A-Za-z0-9_-]{3,32}}",
+                "method": "GET",
+                "handler": "RedirectController.redirect"
+              },
+              {
+                "path": "/",
+                "method": "GET",
+                "handler": "RedirectController.home"
+              }
+            ],
+            "dependsOn": [
+              "ClickEventBuffer",
+              "AppProperties",
+              "UrlService"
+            ]
+          },
+          {
+            "name": "RequestIdFilter",
+            "file": "src/main/java/com/example/urlshortener/web/RequestIdFilter.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "filter",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "UrlController",
+            "file": "src/main/java/com/example/urlshortener/web/UrlController.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [
+              {
+                "path": "/api/v1/urls",
+                "method": "POST",
+                "handler": "UrlController.create"
+              },
+              {
+                "path": "/api/v1/urls/bulk",
+                "method": "POST",
+                "handler": "UrlController.bulkCreate"
+              },
+              {
+                "path": "/api/v1/urls",
+                "method": "GET",
+                "handler": "UrlController.list"
+              },
+              {
+                "path": "/api/v1/urls/{code}",
+                "method": "GET",
+                "handler": "UrlController.get"
+              },
+              {
+                "path": "/api/v1/urls/{code}",
+                "method": "PATCH",
+                "handler": "UrlController.update"
+              },
+              {
+                "path": "/api/v1/urls/{code}",
+                "method": "DELETE",
+                "handler": "UrlController.delete"
+              },
+              {
+                "path": "/api/v1/urls/{code}/analytics",
+                "method": "GET",
+                "handler": "UrlController.analytics"
+              }
+            ],
+            "dependsOn": [
+              "AnalyticsService",
+              "UrlService"
+            ]
+          }
+        ],
+        "dependencyEdges": [
+          [
+            "AnalyticsService",
+            "AppProperties"
+          ],
+          [
+            "AnalyticsService",
+            "ShortUrl"
+          ],
+          [
+            "AnalyticsService",
+            "ApiException"
+          ],
+          [
+            "AnalyticsService",
+            "UrlService"
+          ],
+          [
+            "ClickBufferHealthIndicator",
+            "ClickEventBuffer"
+          ],
+          [
+            "ClickEventBuffer",
+            "AppProperties"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClickEvent"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClickEventRepository"
+          ],
+          [
+            "ClickEventBuffer",
+            "ShortUrlRepository"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClientInfo"
+          ],
+          [
+            "GlobalExceptionHandler",
+            "ApiException"
+          ],
+          [
+            "ClickEventRepository",
+            "ClickEvent"
+          ],
+          [
+            "ShortUrlRepository",
+            "ShortUrl"
+          ],
+          [
+            "UrlService",
+            "AppProperties"
+          ],
+          [
+            "UrlService",
+            "ShortUrl"
+          ],
+          [
+            "UrlService",
+            "ApiException"
+          ],
+          [
+            "UrlService",
+            "ClickEventRepository"
+          ],
+          [
+            "UrlService",
+            "ShortUrlRepository"
+          ],
+          [
+            "UrlService",
+            "CodeGenerator"
+          ],
+          [
+            "UrlService",
+            "UrlValidator"
+          ],
+          [
+            "CodeGenerator",
+            "AppProperties"
+          ],
+          [
+            "UrlValidator",
+            "AppProperties"
+          ],
+          [
+            "UrlValidator",
+            "ApiException"
+          ],
+          [
+            "RateLimitFilter",
+            "AppProperties"
+          ],
+          [
+            "RateLimitFilter",
+            "ClientInfo"
+          ],
+          [
+            "RedirectController",
+            "ClickEventBuffer"
+          ],
+          [
+            "RedirectController",
+            "AppProperties"
+          ],
+          [
+            "RedirectController",
+            "UrlService"
+          ],
+          [
+            "UrlController",
+            "AnalyticsService"
+          ],
+          [
+            "UrlController",
+            "UrlService"
+          ]
+        ],
+        "endpoints": [
+          {
+            "path": "/{code:[A-Za-z0-9_-]{3,32}}",
+            "method": "GET",
+            "handler": "RedirectController.redirect"
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "handler": "RedirectController.home"
+          },
+          {
+            "path": "/api/v1/urls",
+            "method": "POST",
+            "handler": "UrlController.create"
+          },
+          {
+            "path": "/api/v1/urls/bulk",
+            "method": "POST",
+            "handler": "UrlController.bulkCreate"
+          },
+          {
+            "path": "/api/v1/urls",
+            "method": "GET",
+            "handler": "UrlController.list"
+          },
+          {
+            "path": "/api/v1/urls/{code}",
+            "method": "GET",
+            "handler": "UrlController.get"
+          },
+          {
+            "path": "/api/v1/urls/{code}",
+            "method": "PATCH",
+            "handler": "UrlController.update"
+          },
+          {
+            "path": "/api/v1/urls/{code}",
+            "method": "DELETE",
+            "handler": "UrlController.delete"
+          },
+          {
+            "path": "/api/v1/urls/{code}/analytics",
+            "method": "GET",
+            "handler": "UrlController.analytics"
+          }
+        ],
+        "tables": [
+          {
+            "columns": [
+              "id",
+              "code",
+              "original_url",
+              "custom_alias",
+              "active",
+              "created_at",
+              "updated_at",
+              "expires_at",
+              "click_count",
+              "last_accessed_at"
+            ],
+            "name": "short_url"
+          },
+          {
+            "columns": [
+              "id",
+              "code",
+              "clicked_at",
+              "ip_hash",
+              "referrer",
+              "browser",
+              "os",
+              "device_type"
+            ],
+            "name": "click_event"
+          }
+        ],
+        "configKeys": [
+          "server.port",
+          "server.shutdown",
+          "spring.application.name",
+          "spring.lifecycle.timeout-per-shutdown-phase",
+          "spring.r2dbc.url",
+          "spring.r2dbc.username",
+          "spring.r2dbc.pool.initial-size",
+          "spring.r2dbc.pool.max-size",
+          "spring.r2dbc.pool.max-idle-time",
+          "spring.r2dbc.pool.validation-query",
+          "spring.sql.init.mode",
+          "spring.jackson.default-property-inclusion",
+          "app.base-url",
+          "app.code-length",
+          "app.redirect-status",
+          "app.db-timeout",
+          "app.rate-limit.enabled",
+          "app.rate-limit.write-per-minute",
+          "app.rate-limit.read-per-minute",
+          "app.rate-limit.redirect-per-minute",
+          "app.cache.max-size",
+          "app.cache.ttl",
+          "app.analytics.queue-capacity",
+          "app.analytics.batch-size",
+          "app.analytics.flush-interval",
+          "app.analytics.ip-salt",
+          "management.endpoints.web.exposure.include",
+          "management.endpoint.health.show-details",
+          "management.metrics.tags.application",
+          "logging.level.com.example.urlshortener",
+          "springdoc.api-docs.path",
+          "springdoc.swagger-ui.path",
+          "springdoc.swagger-ui.urls-primary-name",
+          "springdoc.swagger-ui.urls.url",
+          "springdoc.swagger-ui.urls.url",
+          "springdoc.swagger-ui.try-it-out-enabled",
+          "springdoc.swagger-ui.display-request-duration",
+          "springdoc.swagger-ui.operations-sorter"
+        ],
+        "testFiles": [
+          "src/test/java/com/example/urlshortener/UrlShortenerIntegrationTest.java"
+        ],
+        "markdown": "# Codebase index\n\n21 Java files, 1481 main LOC, 20 types.\n\n## Types\n\n| Type | Role | Depends on |\n|---|---|---|\n| `UrlShortenerApplication` | config |  |\n| `AnalyticsService` | service | AppProperties, ShortUrl, ApiException, UrlService |\n| `ClickBufferHealthIndicator` | health | ClickEventBuffer |\n| `ClickEventBuffer` | component | AppProperties, ClickEvent, ClickEventRepository, ShortUrlRepository, ClientInfo |\n| `AppProperties` | config |  |\n| `ClickEvent` | entity |  |\n| `ShortUrl` | entity |  |\n| `Dtos` | dto |  |\n| `ApiException` | util |  |\n| `GlobalExceptionHandler` | controller | ApiException |\n| `ClickEventRepository` | repository | ClickEvent |\n| `ShortUrlRepository` | repository | ShortUrl |\n| `UrlService` | service | AppProperties, ShortUrl, ApiException, ClickEventRepository, ShortUrlRepository, CodeGenerator, UrlValidator |\n| `ClientInfo` | util |  |\n| `CodeGenerator` | component | AppProperties |\n| `UrlValidator` | component | AppProperties, ApiException |\n| `RateLimitFilter` | filter | AppProperties, ClientInfo |\n| `RedirectController` | controller | ClickEventBuffer, AppProperties, UrlService |\n| `RequestIdFilter` | filter |  |\n| `UrlController` | controller | AnalyticsService, UrlService |\n\n## Endpoints\n\n- `GET /{code:[A-Za-z0-9_-]{3,32}}` → RedirectController.redirect\n- `GET /` → RedirectController.home\n- `POST /api/v1/urls` → UrlController.create\n- `POST /api/v1/urls/bulk` → UrlController.bulkCreate\n- `GET /api/v1/urls` → UrlController.list\n- `GET /api/v1/urls/{code}` → UrlController.get\n- `PATCH /api/v1/urls/{code}` → UrlController.update\n- `DELETE /api/v1/urls/{code}` → UrlController.delete\n- `GET /api/v1/urls/{code}/analytics` → UrlController.analytics\n\n## Tables\n\n- `short_url` [id, code, original_url, custom_alias, active, created_at, updated_at, expires_at, click_count, last_accessed_at]\n- `click_event` [id, code, clicked_at, ip_hash, referrer, browser, os, device_type]\n"
+      }
+    },
+    {
+      "key": "impact",
+      "version": 1,
+      "producedBy": "impact-analysis",
+      "createdAt": "2026-12-01T16:30:19.016615881Z",
+      "hash": "98afc1f30b4f",
+      "derivedFrom": [
+        "requirements@v1",
+        "codebase-index@v1"
+      ],
+      "data": {
+        "perIntent": [
+          {
+            "intent": "LINK_HEALTH",
+            "impactedClasses": [
+              "ShortUrlRepository",
+              "UrlService"
+            ],
+            "dependents": [
+              "ClickEventBuffer",
+              "ClickBufferHealthIndicator",
+              "RedirectController",
+              "AnalyticsService",
+              "UrlController"
+            ],
+            "callSites": [
+              "src/main/java/com/example/urlshortener/analytics/AnalyticsService.java:38  `findOrThrow(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:156  `findOrThrow(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:177  `findOrThrow(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:239  `findOrThrow(`"
+            ],
+            "apiChanges": [
+              "NEW GET /api/v1/urls/{code}/health",
+              "NEW POST /api/v1/urls/{code}/health/check",
+              "NEW GET /api/v1/link-health/report"
+            ],
+            "schemaChange": true,
+            "expectedPolicyAction": "REQUIRE_APPROVAL"
+          }
+        ],
+        "filesModified": [
+          "src/main/resources/schema.sql",
+          "README.md"
+        ],
+        "filesCreated": [
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java",
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java",
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java",
+          "docs/features/link-health.md"
+        ],
+        "blastRadius": [
+          "ClickEventBuffer",
+          "ClickBufferHealthIndicator",
+          "RedirectController",
+          "AnalyticsService",
+          "UrlController"
+        ],
+        "dataFlows": [
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]"
+        ],
+        "schemaChange": true,
+        "publicApiChange": true,
+        "crossIntentConflicts": [],
+        "infeasibleChanges": [],
+        "feasible": true,
+        "expectedPolicyFindings": [
+          {
+            "rule": "CHG-001-protected-path",
+            "category": "change-control",
+            "action": "REQUIRE_APPROVAL",
+            "risk": "HIGH",
+            "path": "src/main/resources/schema.sql",
+            "message": "Protected file (schema / build / runtime config) requires human approval"
+          }
+        ],
+        "riskLevel": "HIGH",
+        "markdown": "# Impact analysis\n\n**Risk:** HIGH · schema change: true · public API change: true · feasible: true\n\n## LINK_HEALTH\n\n- Impacted: [ShortUrlRepository, UrlService]\n- Dependents (blast radius): [ClickEventBuffer, ClickBufferHealthIndicator, RedirectController, AnalyticsService, UrlController]\n- API changes: [NEW GET /api/v1/urls/{code}/health, NEW POST /api/v1/urls/{code}/health/check, NEW GET /api/v1/link-health/report]\n- Expected policy action: REQUIRE_APPROVAL\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/analytics/AnalyticsService.java:38  `findOrThrow(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:156  `findOrThrow(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:177  `findOrThrow(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:239  `findOrThrow(`\n\n## Data flows touched\n\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n\n## Files\n\n- Modified: [src/main/resources/schema.sql, README.md]\n- Created: [src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java, src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java, src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java, docs/features/link-health.md]\n"
+      }
+    },
+    {
+      "key": "design",
+      "version": 1,
+      "producedBy": "architecture",
+      "createdAt": "2026-12-01T16:30:19.022649745Z",
+      "hash": "5359ce913b4d",
+      "derivedFrom": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "data": {
+        "intents": [
+          "LINK_HEALTH"
+        ],
+        "params": {},
+        "components": [
+          {
+            "component": "linkhealth.LinkHealth (entity, table link_health)",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthRepository",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthClassifier (pure function, unit-testable)",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthChecker (scheduler + WebClient prober)",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthController (REST)",
+            "intent": "LINK_HEALTH"
+          }
+        ],
+        "apiChanges": [
+          {
+            "change": "NEW GET /api/v1/urls/{code}/health",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "change": "NEW POST /api/v1/urls/{code}/health/check",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "change": "NEW GET /api/v1/link-health/report",
+            "intent": "LINK_HEALTH"
+          }
+        ],
+        "schemaChanges": [
+          "LINK_HEALTH: additive schema change (see tasks)"
+        ],
+        "adrs": [
+          {
+            "id": "ADR-LH-1",
+            "intent": "LINK_HEALTH",
+            "title": "Separate table instead of columns on short_url",
+            "context": "Health data changes on a different cadence than link metadata and is written by a background job.",
+            "options": [
+              "A: add columns to short_url",
+              "B: new link_health table keyed by code"
+            ],
+            "decision": "B: new link_health table (one row per code, upserted)",
+            "consequences": "No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny)."
+          },
+          {
+            "id": "ADR-LH-2",
+            "intent": "LINK_HEALTH",
+            "title": "Probe with HEAD via the reactive WebClient, no redirect following",
+            "context": "Probing must be cheap for targets and non-blocking for us.",
+            "options": [
+              "A: GET full body",
+              "B: HEAD, treat 405 as reachable"
+            ],
+            "decision": "B: HEAD with 5s timeout, concurrency 4, redirects not followed",
+            "consequences": "Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results."
+          }
+        ],
+        "risks": [
+          {
+            "mitigation": "Do not follow redirects; optional private-address guard (enabled when the design review asks for it)",
+            "id": "R-LH-1",
+            "likelihood": "MEDIUM",
+            "impact": "HIGH",
+            "risk": "Server-side requests to user-supplied URLs (SSRF) could reach internal services"
+          },
+          {
+            "mitigation": "15-minute interval, HEAD only, bounded concurrency",
+            "id": "R-LH-2",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Probing hammers third-party sites"
+          },
+          {
+            "mitigation": "Additive CREATE TABLE IF NOT EXISTS; no existing table altered",
+            "id": "R-LH-3",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Schema change on shared database"
+          },
+          {
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "id": "R-X-2",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Code drift between analysis and implementation"
+          }
+        ],
+        "riskLevel": "HIGH",
+        "dataFlows": [
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]"
+        ],
+        "markdown": "# Design\n\n**Risk level:** HIGH · **Parameters:** {}\n\n## Components\n\n- [LINK_HEALTH] linkhealth.LinkHealth (entity, table link_health)\n- [LINK_HEALTH] linkhealth.LinkHealthRepository\n- [LINK_HEALTH] linkhealth.LinkHealthClassifier (pure function, unit-testable)\n- [LINK_HEALTH] linkhealth.LinkHealthChecker (scheduler + WebClient prober)\n- [LINK_HEALTH] linkhealth.LinkHealthController (REST)\n\n## API / contract changes\n\n- NEW GET /api/v1/urls/{code}/health\n- NEW POST /api/v1/urls/{code}/health/check\n- NEW GET /api/v1/link-health/report\n\n## Schema changes\n\n- LINK_HEALTH: additive schema change (see tasks)\n\n## Data flows\n\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n\n## Architecture decision records\n\n### ADR-LH-1 Separate table instead of columns on short_url\n\n- **Context:** Health data changes on a different cadence than link metadata and is written by a background job.\n- **Options:** [A: add columns to short_url, B: new link_health table keyed by code]\n- **Decision:** B: new link_health table (one row per code, upserted)\n- **Consequences:** No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny).\n\n### ADR-LH-2 Probe with HEAD via the reactive WebClient, no redirect following\n\n- **Context:** Probing must be cheap for targets and non-blocking for us.\n- **Options:** [A: GET full body, B: HEAD, treat 405 as reachable]\n- **Decision:** B: HEAD with 5s timeout, concurrency 4, redirects not followed\n- **Consequences:** Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results.\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-LH-1 | Server-side requests to user-supplied URLs (SSRF) could reach internal services | MEDIUM | HIGH | Do not follow redirects; optional private-address guard (enabled when the design review asks for it) |\n| R-LH-2 | Probing hammers third-party sites | LOW | MEDIUM | 15-minute interval, HEAD only, bounded concurrency |\n| R-LH-3 | Schema change on shared database | LOW | MEDIUM | Additive CREATE TABLE IF NOT EXISTS; no existing table altered |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n"
+      }
+    },
+    {
+      "key": "design",
+      "version": 2,
+      "producedBy": "architecture",
+      "createdAt": "2026-12-01T16:30:19.027012966Z",
+      "hash": "d0f718986618",
+      "derivedFrom": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "data": {
+        "intents": [
+          "LINK_HEALTH"
+        ],
+        "params": {
+          "ssrfGuard": true
+        },
+        "components": [
+          {
+            "component": "linkhealth.LinkHealth (entity, table link_health)",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthRepository",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthClassifier (pure function, unit-testable)",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthChecker (scheduler + WebClient prober)",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "component": "linkhealth.LinkHealthController (REST)",
+            "intent": "LINK_HEALTH"
+          }
+        ],
+        "apiChanges": [
+          {
+            "change": "NEW GET /api/v1/urls/{code}/health",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "change": "NEW POST /api/v1/urls/{code}/health/check",
+            "intent": "LINK_HEALTH"
+          },
+          {
+            "change": "NEW GET /api/v1/link-health/report",
+            "intent": "LINK_HEALTH"
+          }
+        ],
+        "schemaChanges": [
+          "LINK_HEALTH: additive schema change (see tasks)"
+        ],
+        "adrs": [
+          {
+            "id": "ADR-LH-1",
+            "intent": "LINK_HEALTH",
+            "title": "Separate table instead of columns on short_url",
+            "context": "Health data changes on a different cadence than link metadata and is written by a background job.",
+            "options": [
+              "A: add columns to short_url",
+              "B: new link_health table keyed by code"
+            ],
+            "decision": "B: new link_health table (one row per code, upserted)",
+            "consequences": "No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny)."
+          },
+          {
+            "id": "ADR-LH-2",
+            "intent": "LINK_HEALTH",
+            "title": "Probe with HEAD via the reactive WebClient, no redirect following",
+            "context": "Probing must be cheap for targets and non-blocking for us.",
+            "options": [
+              "A: GET full body",
+              "B: HEAD, treat 405 as reachable"
+            ],
+            "decision": "B: HEAD with 5s timeout, concurrency 4, redirects not followed",
+            "consequences": "Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results."
+          },
+          {
+            "id": "ADR-REVIEW-1",
+            "intent": "review",
+            "title": "Design review constraint",
+            "context": "Design review rejected the previous version: Reviewer feedback: Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses.",
+            "options": [
+              "Keep previous design",
+              "Apply reviewer constraint"
+            ],
+            "decision": "Apply reviewer constraint: enable SSRF guard: never probe private/loopback/link-local destinations",
+            "consequences": "Design version superseded; downstream stages consume the new version only"
+          }
+        ],
+        "risks": [
+          {
+            "mitigation": "15-minute interval, HEAD only, bounded concurrency",
+            "id": "R-LH-2",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Probing hammers third-party sites"
+          },
+          {
+            "mitigation": "Additive CREATE TABLE IF NOT EXISTS; no existing table altered",
+            "id": "R-LH-3",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Schema change on shared database"
+          },
+          {
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "id": "R-X-2",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Code drift between analysis and implementation"
+          },
+          {
+            "mitigation": "MITIGATED: private/local addresses skipped, redirects not followed",
+            "id": "R-LH-1",
+            "likelihood": "LOW",
+            "impact": "HIGH",
+            "risk": "SSRF via server-side probing"
+          }
+        ],
+        "riskLevel": "HIGH",
+        "dataFlows": [
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]"
+        ],
+        "markdown": "# Design\n\n**Risk level:** HIGH · **Parameters:** {ssrfGuard=true}\n\n## Components\n\n- [LINK_HEALTH] linkhealth.LinkHealth (entity, table link_health)\n- [LINK_HEALTH] linkhealth.LinkHealthRepository\n- [LINK_HEALTH] linkhealth.LinkHealthClassifier (pure function, unit-testable)\n- [LINK_HEALTH] linkhealth.LinkHealthChecker (scheduler + WebClient prober)\n- [LINK_HEALTH] linkhealth.LinkHealthController (REST)\n\n## API / contract changes\n\n- NEW GET /api/v1/urls/{code}/health\n- NEW POST /api/v1/urls/{code}/health/check\n- NEW GET /api/v1/link-health/report\n\n## Schema changes\n\n- LINK_HEALTH: additive schema change (see tasks)\n\n## Data flows\n\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n\n## Architecture decision records\n\n### ADR-LH-1 Separate table instead of columns on short_url\n\n- **Context:** Health data changes on a different cadence than link metadata and is written by a background job.\n- **Options:** [A: add columns to short_url, B: new link_health table keyed by code]\n- **Decision:** B: new link_health table (one row per code, upserted)\n- **Consequences:** No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny).\n\n### ADR-LH-2 Probe with HEAD via the reactive WebClient, no redirect following\n\n- **Context:** Probing must be cheap for targets and non-blocking for us.\n- **Options:** [A: GET full body, B: HEAD, treat 405 as reachable]\n- **Decision:** B: HEAD with 5s timeout, concurrency 4, redirects not followed\n- **Consequences:** Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results.\n\n### ADR-REVIEW-1 Design review constraint\n\n- **Context:** Design review rejected the previous version: Reviewer feedback: Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses.\n- **Options:** [Keep previous design, Apply reviewer constraint]\n- **Decision:** Apply reviewer constraint: enable SSRF guard: never probe private/loopback/link-local destinations\n- **Consequences:** Design version superseded; downstream stages consume the new version only\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-LH-2 | Probing hammers third-party sites | LOW | MEDIUM | 15-minute interval, HEAD only, bounded concurrency |\n| R-LH-3 | Schema change on shared database | LOW | MEDIUM | Additive CREATE TABLE IF NOT EXISTS; no existing table altered |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n| R-LH-1 | SSRF via server-side probing | LOW | HIGH | MITIGATED: private/local addresses skipped, redirects not followed |\n"
+      }
+    },
+    {
+      "key": "plan",
+      "version": 1,
+      "producedBy": "planning",
+      "createdAt": "2026-12-01T16:30:19.034070275Z",
+      "hash": "f30399d88155",
+      "derivedFrom": [
+        "requirements@v1",
+        "design@v2"
+      ],
+      "data": {
+        "tasks": [
+          {
+            "id": "LH-T1",
+            "intent": "LINK_HEALTH",
+            "title": "Schema: link_health table",
+            "files": [
+              "src/main/resources/schema.sql"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "LH-AC3"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "LH-T2",
+            "intent": "LINK_HEALTH",
+            "title": "Domain + repository + classifier",
+            "files": [
+              "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+              "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+              "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java"
+            ],
+            "dependsOn": [
+              "LH-T1"
+            ],
+            "acceptance": [
+              "LH-AC1"
+            ],
+            "wave": 1
+          },
+          {
+            "id": "LH-T3",
+            "intent": "LINK_HEALTH",
+            "title": "Prober / scheduler",
+            "files": [
+              "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java"
+            ],
+            "dependsOn": [
+              "LH-T2"
+            ],
+            "acceptance": [
+              "LH-AC3"
+            ],
+            "wave": 2
+          },
+          {
+            "id": "LH-T4",
+            "intent": "LINK_HEALTH",
+            "title": "REST API",
+            "files": [
+              "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java"
+            ],
+            "dependsOn": [
+              "LH-T3"
+            ],
+            "acceptance": [
+              "LH-AC2",
+              "LH-AC3",
+              "LH-AC4"
+            ],
+            "wave": 3
+          }
+        ],
+        "testTasks": [
+          "LH-T5"
+        ],
+        "docTasks": [
+          "LH-T6"
+        ],
+        "conflictEdges": [],
+        "parallelWaves": [
+          [
+            "LH-T1"
+          ],
+          [
+            "LH-T2"
+          ],
+          [
+            "LH-T3"
+          ],
+          [
+            "LH-T4"
+          ]
+        ],
+        "uncoveredAcceptance": [],
+        "params": {
+          "ssrfGuard": true
+        },
+        "markdown": "# Implementation plan\n\n| Task | Intent | Title | Depends on | Wave | AC |\n|---|---|---|---|---|---|\n| LH-T1 | LINK_HEALTH | Schema: link_health table | [] | 0 | [LH-AC3] |\n| LH-T2 | LINK_HEALTH | Domain + repository + classifier | [LH-T1] | 1 | [LH-AC1] |\n| LH-T3 | LINK_HEALTH | Prober / scheduler | [LH-T2] | 2 | [LH-AC3] |\n| LH-T4 | LINK_HEALTH | REST API | [LH-T3] | 3 | [LH-AC2, LH-AC3, LH-AC4] |\n\n**Parallel waves:** [[LH-T1], [LH-T2], [LH-T3], [LH-T4]]\n\n**Test tasks:** [LH-T5] · **Doc tasks:** [LH-T6]\n\n**Shared-file serialization:** []\n\n```mermaid\nflowchart LR\n  LH_T1[\"LH-T1: Schema: link_health table\"]\n  LH_T2[\"LH-T2: Domain + repository + classifier\"]\n  LH_T1 --> LH_T2\n  LH_T3[\"LH-T3: Prober / scheduler\"]\n  LH_T2 --> LH_T3\n  LH_T4[\"LH-T4: REST API\"]\n  LH_T3 --> LH_T4\n```\n"
+      }
+    },
+    {
+      "key": "changes:LH-T1",
+      "version": 1,
+      "producedBy": "impl:LH-T1",
+      "createdAt": "2026-12-01T16:30:19.053127874Z",
+      "hash": "34d59c025e8e",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v2"
+      ],
+      "data": {
+        "task": "LH-T1",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/resources/schema.sql"
+        ],
+        "operations": [
+          "APPEND src/main/resources/schema.sql"
+        ],
+        "policyVerdict": "REQUIRE_APPROVAL",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:LH-T2",
+      "version": 1,
+      "producedBy": "impl:LH-T2",
+      "createdAt": "2026-12-01T16:30:19.058362453Z",
+      "hash": "9fa0b97710e5",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v2"
+      ],
+      "data": {
+        "task": "LH-T2",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java"
+        ],
+        "operations": [
+          "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+          "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+          "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:LH-T3",
+      "version": 1,
+      "producedBy": "impl:LH-T3",
+      "createdAt": "2026-12-01T16:30:19.063251144Z",
+      "hash": "b5c8cb7b5fc2",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v2"
+      ],
+      "data": {
+        "task": "LH-T3",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java"
+        ],
+        "operations": [
+          "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:LH-T4",
+      "version": 1,
+      "producedBy": "impl:LH-T4",
+      "createdAt": "2026-12-01T16:30:19.067325486Z",
+      "hash": "ad2936847c4f",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v2"
+      ],
+      "data": {
+        "task": "LH-T4",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java"
+        ],
+        "operations": [
+          "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "docs",
+      "version": 1,
+      "producedBy": "docs",
+      "createdAt": "2026-12-01T16:30:19.081480238Z",
+      "hash": "47b5e4c69d68",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v2",
+        "requirements@v1"
+      ],
+      "data": {
+        "files": [
+          "docs/features/link-health.md",
+          "README.md",
+          "CHANGELOG.md",
+          "docs/changes/greenfield-20261201-103018-777.md"
+        ],
+        "changelogEntry": "## [Unreleased] - 2026-12-01\n\n- **Added:** Link health monitoring for short-link destinations\n\n_Generated by agentic SDLC run `greenfield-20261201-103018-777`._\n\n",
+        "markdown": "# Documentation updates\n\n- CREATE `docs/features/link-health.md`\n- APPEND `README.md`\n- CREATE `CHANGELOG.md`\n- CREATE `docs/changes/greenfield-20261201-103018-777.md`\n\n## [Unreleased] - 2026-12-01\n\n- **Added:** Link health monitoring for short-link destinations\n\n_Generated by agentic SDLC run `greenfield-20261201-103018-777`._\n\n"
+      }
+    },
+    {
+      "key": "test-matrix",
+      "version": 1,
+      "producedBy": "tests",
+      "createdAt": "2026-12-01T16:30:19.084569886Z",
+      "hash": "3f7724118e71",
+      "derivedFrom": [
+        "plan@v1",
+        "requirements@v1"
+      ],
+      "data": {
+        "generatedFiles": [
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java",
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java"
+        ],
+        "rows": [
+          {
+            "text": "2xx/3xx responses are HEALTHY; 401/403/405/429 count as reachable; other 4xx/5xx are BROKEN; network errors are UNREACHABLE",
+            "tests": [
+              "LinkHealthClassifierTest.java#classifiesHttpStatuses",
+              "LinkHealthClassifierTest.java#networkErrorsAreUnreachable",
+              "LinkHealthClassifierTest.java#privateAndLocalHostsAreNeverProbed"
+            ],
+            "ac": "LH-AC1"
+          },
+          {
+            "text": "GET /api/v1/urls/{code}/health returns UNCHECKED for a link that was never probed",
+            "tests": [
+              "LinkHealthApiIntegrationTest.java#neverProbedLinkIsUnchecked"
+            ],
+            "ac": "LH-AC2"
+          },
+          {
+            "text": "On-demand check records a result and returns it",
+            "tests": [
+              "LinkHealthApiIntegrationTest.java#onDemandCheckRecordsResult"
+            ],
+            "ac": "LH-AC3"
+          },
+          {
+            "text": "GET /api/v1/link-health/report returns totals per status",
+            "tests": [
+              "LinkHealthApiIntegrationTest.java#reportReturnsTotals"
+            ],
+            "ac": "LH-AC4"
+          }
+        ],
+        "uncovered": [],
+        "markdown": "# Test traceability matrix\n\n| AC | Criterion | Tests |\n|---|---|---|\n| LH-AC1 | 2xx/3xx responses are HEALTHY; 401/403/405/429 count as reachable; other 4xx/5xx are BROKEN; network errors are UNREACHABLE | LinkHealthClassifierTest.java#classifiesHttpStatuses<br/>LinkHealthClassifierTest.java#networkErrorsAreUnreachable<br/>LinkHealthClassifierTest.java#privateAndLocalHostsAreNeverProbed |\n| LH-AC2 | GET /api/v1/urls/{code}/health returns UNCHECKED for a link that was never probed | LinkHealthApiIntegrationTest.java#neverProbedLinkIsUnchecked |\n| LH-AC3 | On-demand check records a result and returns it | LinkHealthApiIntegrationTest.java#onDemandCheckRecordsResult |\n| LH-AC4 | GET /api/v1/link-health/report returns totals per status | LinkHealthApiIntegrationTest.java#reportReturnsTotals |\n"
+      }
+    },
+    {
+      "key": "validation-report",
+      "version": 1,
+      "producedBy": "validation",
+      "createdAt": "2026-12-01T16:30:19.498395923Z",
+      "hash": "0af090fd3ffd",
+      "derivedFrom": [
+        "plan@v1",
+        "test-matrix@v1",
+        "docs@v1"
+      ],
+      "data": {
+        "passed": true,
+        "buildMode": "PARSE",
+        "checks": [
+          {
+            "name": "java-syntax",
+            "passed": true,
+            "details": "parsed 28 files"
+          },
+          {
+            "name": "maven-build-and-tests",
+            "details": "Skipped (build mode PARSE): run with --build maven to compile and execute the test suite",
+            "skipped": true,
+            "passed": true
+          },
+          {
+            "name": "policy-rescan",
+            "passed": true,
+            "details": "No blocking findings in added lines"
+          },
+          {
+            "name": "acceptance-traceability",
+            "passed": true,
+            "details": "Every acceptance criterion has at least one test"
+          },
+          {
+            "name": "plan-completion",
+            "passed": true,
+            "details": "All planned tasks applied"
+          },
+          {
+            "name": "hygiene",
+            "passed": true,
+            "details": "No conflict markers / agent TODOs"
+          }
+        ],
+        "changedFiles": [
+          "CHANGELOG.md",
+          "README.md",
+          "docs/changes/greenfield-20261201-103018-777.md",
+          "docs/features/link-health.md",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+          "src/main/resources/schema.sql",
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java",
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java"
+        ],
+        "blockingSummary": "",
+        "markdown": "# Validation report: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 28 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n"
+      }
+    },
+    {
+      "key": "release-readiness",
+      "version": 1,
+      "producedBy": "release-readiness",
+      "createdAt": "2026-12-01T16:30:19.535434290Z",
+      "hash": "c84db1c19846",
+      "derivedFrom": [
+        "validation-report@v1",
+        "design@v2",
+        "impact@v1",
+        "plan@v1",
+        "test-matrix@v1"
+      ],
+      "data": {
+        "versionBump": "MINOR",
+        "checklist": [
+          {
+            "ok": true,
+            "item": "Validation gate passed"
+          },
+          {
+            "ok": true,
+            "item": "Every acceptance criterion traced to a test"
+          },
+          {
+            "ok": true,
+            "item": "Design reviewed (ADRs recorded)"
+          },
+          {
+            "ok": true,
+            "item": "Protected changes approved (2 approval decision(s))"
+          },
+          {
+            "ok": true,
+            "item": "No destructive SQL in the change set (additive migration only)"
+          },
+          {
+            "ok": true,
+            "item": "Rollback plan documented"
+          },
+          {
+            "ok": true,
+            "item": "Audit trail hash chain intact"
+          }
+        ],
+        "rollbackPlan": "1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.",
+        "patch": "release/changes.patch",
+        "changedFiles": [
+          "CHANGELOG.md",
+          "README.md",
+          "docs/changes/greenfield-20261201-103018-777.md",
+          "docs/features/link-health.md",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+          "src/main/resources/schema.sql",
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java",
+          "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java"
+        ],
+        "tasks": 4,
+        "openRisks": [
+          {
+            "mitigation": "15-minute interval, HEAD only, bounded concurrency",
+            "id": "R-LH-2",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Probing hammers third-party sites"
+          },
+          {
+            "mitigation": "Additive CREATE TABLE IF NOT EXISTS; no existing table altered",
+            "id": "R-LH-3",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Schema change on shared database"
+          },
+          {
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "id": "R-X-2",
+            "likelihood": "LOW",
+            "impact": "MEDIUM",
+            "risk": "Code drift between analysis and implementation"
+          },
+          {
+            "mitigation": "MITIGATED: private/local addresses skipped, redirects not followed",
+            "id": "R-LH-1",
+            "likelihood": "LOW",
+            "impact": "HIGH",
+            "risk": "SSRF via server-side probing"
+          }
+        ],
+        "markdown": "# Release readiness\n\n**Proposed version bump:** MINOR\n\n## Checklist\n\n- [x] Validation gate passed\n- [x] Every acceptance criterion traced to a test\n- [x] Design reviewed (ADRs recorded)\n- [x] Protected changes approved (2 approval decision(s))\n- [x] No destructive SQL in the change set (additive migration only)\n- [x] Rollback plan documented\n- [x] Audit trail hash chain intact\n\n## Rollback plan\n\n1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.\n\n## Patch\n\n`release/changes.patch` (12 files)\n"
+      }
+    },
+    {
+      "key": "summary",
+      "version": 1,
+      "producedBy": "summary",
+      "createdAt": "2026-12-01T16:30:19.543795037Z",
+      "hash": "066a7fb67404",
+      "derivedFrom": [
+        "requirements@v1",
+        "design@v2",
+        "plan@v1",
+        "impact@v1",
+        "validation-report@v1",
+        "release-readiness@v1",
+        "test-matrix@v1"
+      ],
+      "data": {
+        "file": "SUMMARY.md",
+        "markdown": "# Final engineering summary\n\n| | |\n|---|---|\n| Run | `greenfield-20261201-103018-777` |\n| Scenario | GREENFIELD: Link health monitoring (new bounded context) |\n| Autonomy | GUARDED |\n| Build validation | PARSE |\n| Version bump | MINOR |\n\n## 1. Plan and rationale\n\nDeliver: Link health monitoring for short-link destinations.\n\nIntents: [LINK_HEALTH]. Impact risk: HIGH. Tasks executed in waves [[LH-T1], [LH-T2], [LH-T3], [LH-T4]].\n\n- **ADR-LH-1**: B: new link_health table (one row per code, upserted) _(No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny).)_\n- **ADR-LH-2**: B: HEAD with 5s timeout, concurrency 4, redirects not followed _(Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results.)_\n- **ADR-REVIEW-1**: Apply reviewer constraint: enable SSRF guard: never probe private/loopback/link-local destinations _(Design version superseded; downstream stages consume the new version only)_\n\n## 2. Artifacts\n\n| Artifact | Version | Produced by | Derived from |\n|---|---|---|---|\n| `requirements` | v1 | requirements |  |\n| `codebase-index` | v1 | codebase-index |  |\n| `impact` | v1 | impact-analysis | requirements@v1, codebase-index@v1 |\n| `design` | v2 | architecture | requirements@v1, impact@v1 |\n| `plan` | v1 | planning | requirements@v1, design@v2 |\n| `changes:LH-T1` | v1 | impl:LH-T1 | plan@v1, design@v2 |\n| `changes:LH-T2` | v1 | impl:LH-T2 | plan@v1, design@v2 |\n| `changes:LH-T3` | v1 | impl:LH-T3 | plan@v1, design@v2 |\n| `changes:LH-T4` | v1 | impl:LH-T4 | plan@v1, design@v2 |\n| `docs` | v1 | docs | plan@v1, design@v2, requirements@v1 |\n| `test-matrix` | v1 | tests | plan@v1, requirements@v1 |\n| `validation-report` | v1 | validation | plan@v1, test-matrix@v1, docs@v1 |\n| `release-readiness` | v1 | release-readiness | validation-report@v1, design@v2, impact@v1, plan@v1, test-matrix@v1 |\n\nCode changes: `changes.diff` / `release/changes.patch` (12 files). Sandbox: `workspace/`. Evidence: `audit.jsonl` (hash-chained), `lineage.md`, `graph.mmd`, `metrics.json`.\n\n## 3. Risks, trade-offs and validation\n\n| Risk | L | I | Mitigation |\n|---|---|---|---|\n| R-LH-2 Probing hammers third-party sites | LOW | MEDIUM | 15-minute interval, HEAD only, bounded concurrency |\n| R-LH-3 Schema change on shared database | LOW | MEDIUM | Additive CREATE TABLE IF NOT EXISTS; no existing table altered |\n| R-X-2 Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n| R-LH-1 SSRF via server-side probing | LOW | HIGH | MITIGATED: private/local addresses skipped, redirects not followed |\n\n### Validation: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 28 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n\n### Traceability\n\n| AC | Criterion | Tests |\n|---|---|---|\n| LH-AC1 | 2xx/3xx responses are HEALTHY; 401/403/405/429 count as reachable; other 4xx/5xx are BROKEN; network errors are UNREACHABLE | LinkHealthClassifierTest.java#classifiesHttpStatuses<br/>LinkHealthClassifierTest.java#networkErrorsAreUnreachable<br/>LinkHealthClassifierTest.java#privateAndLocalHostsAreNeverProbed |\n| LH-AC2 | GET /api/v1/urls/{code}/health returns UNCHECKED for a link that was never probed | LinkHealthApiIntegrationTest.java#neverProbedLinkIsUnchecked |\n| LH-AC3 | On-demand check records a result and returns it | LinkHealthApiIntegrationTest.java#onDemandCheckRecordsResult |\n| LH-AC4 | GET /api/v1/link-health/report returns totals per status | LinkHealthApiIntegrationTest.java#reportReturnsTotals |\n\n## 4. Human oversight\n\n| Decision | Stage | Summary | Actor |\n|---|---|---|---|\n| DEC-4 APPROVAL | architecture | Rejected OUTPUT_REVIEW APR-1 | principal-engineer (scripted) (SCRIPTED) |\n| DEC-8 APPROVAL | architecture | Approved OUTPUT_REVIEW APR-2 | principal-engineer (scripted) (SCRIPTED) |\n| DEC-10 APPROVAL | impl:LH-T1 | Approved PROTECTED_CHANGE APR-3 | dba (scripted) (SCRIPTED) |\n| DEC-11 APPROVAL | release-readiness | Approved RELEASE_SIGNOFF APR-4 | release-manager (scripted) (SCRIPTED) |\n\n## 5. Assumptions\n\n- Probing every 15 minutes is fresh enough for dashboards\n- HEAD is supported by most destinations\n\n## 6. Limitations\n\n- Out of scope: Alerting / notifications on broken links\n- Out of scope: Historical health time series\n- Tests were generated and traced but NOT executed in this run (build mode PARSE); run with `--build maven` before merging.\n- Code synthesis used none (deterministic playbook mode).\n\n## 7. Reliability metrics (at summary time)\n\n```json\n{\n  \"endToEndLatencyMs\": 714,\n  \"humanWaitMs\": 0,\n  \"agentLatencyMs\": 714,\n  \"stageExecutions\": 13,\n  \"stageSuccesses\": 13,\n  \"stageFailures\": 0,\n  \"stageSuccessRate\": 1.0,\n  \"retries\": 0,\n  \"retryRate\": 0.0,\n  \"fallbacks\": 0,\n  \"rollbacks\": 0,\n  \"remediationCycles\": 0,\n  \"replans\": 1,\n  \"approvalsRequested\": 4,\n  \"approvalsRejected\": 1,\n  \"policyViolations\": 0,\n  \"incidentsRecovered\": 0,\n  \"incidentsUnrecovered\": 0,\n  \"mttrMs\": null,\n  \"stageLatency\": {\n    \"requirements\": {\n      \"p50Ms\": 42,\n      \"count\": 1,\n      \"p95Ms\": 42\n    },\n    \"codebase-index\": {\n      \"p50Ms\": 98,\n      \"count\": 1,\n      \"p95Ms\": 98\n    },\n    \"impact-analysis\": {\n      \"p50Ms\": 44,\n      \"count\": 1,\n      \"p95Ms\": 44\n    },\n    \"architecture\": {\n      \"p50Ms\": 2,\n      \"count\": 1,\n      \"p95Ms\": 2\n    },\n    \"planning\": {\n      \"p50Ms\": 2,\n      \"count\": 1,\n      \"p95Ms\": 2\n    },\n    \"impl\": {\n      \"p50Ms\": 2,\n      \"count\": 4,\n      \"p95Ms\": 4\n    },\n    \"docs\": {\n      \"p50Ms\": 11,\n      \"count\": 1,\n      \"p95Ms\": 11\n    },\n    \"tests\": {\n      \"p50Ms\": 11,\n      \"count\": 1,\n      \"p95Ms\": 11\n    },\n    \"validation\": {\n      \"p50Ms\": 400,\n      \"count\": 1,\n      \"p95Ms\": 400\n    },\n    \"release-readiness\": {\n      \"p50Ms\": 31,\n      \"count\": 1,\n      \"p95Ms\": 31\n    }\n  }\n}\n```\n"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "stage": "requirements",
+      "type": "REQUIREMENT",
+      "summary": "Normalized into intents [LINK_HEALTH]",
+      "rationale": "Keyword intent detection + clarification answers",
+      "actor": "requirements-agent",
+      "inputs": [],
+      "at": "2026-12-01T16:30:18.901753128Z"
+    },
+    {
+      "id": "DEC-2",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-LH-1: B: new link_health table (one row per code, upserted)",
+      "rationale": "No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny).",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:19.022061957Z"
+    },
+    {
+      "id": "DEC-3",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-LH-2: B: HEAD with 5s timeout, concurrency 4, redirects not followed",
+      "rationale": "Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:19.022073024Z"
+    },
+    {
+      "id": "DEC-4",
+      "stage": "architecture",
+      "type": "APPROVAL",
+      "summary": "Rejected OUTPUT_REVIEW APR-1",
+      "rationale": "Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses.",
+      "actor": "principal-engineer (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:19.025383455Z"
+    },
+    {
+      "id": "DEC-5",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-LH-1: B: new link_health table (one row per code, upserted)",
+      "rationale": "No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny).",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:19.025774276Z"
+    },
+    {
+      "id": "DEC-6",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-LH-2: B: HEAD with 5s timeout, concurrency 4, redirects not followed",
+      "rationale": "Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:19.025782055Z"
+    },
+    {
+      "id": "DEC-7",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "Applied reviewer feedback: enable SSRF guard: never probe private/loopback/link-local destinations",
+      "rationale": "Reviewer feedback: Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:19.026347094Z"
+    },
+    {
+      "id": "DEC-8",
+      "stage": "architecture",
+      "type": "APPROVAL",
+      "summary": "Approved OUTPUT_REVIEW APR-2",
+      "rationale": "SSRF guard is in the design now. Approved.",
+      "actor": "principal-engineer (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:19.027980746Z"
+    },
+    {
+      "id": "DEC-9",
+      "stage": "planning",
+      "type": "PLAN",
+      "summary": "4 implementation task(s) in 4 wave(s); 1 test task(s); 1 doc task(s)",
+      "rationale": "No shared-file conflicts",
+      "actor": "planning-agent",
+      "inputs": [
+        "requirements@v1",
+        "design@v2"
+      ],
+      "at": "2026-12-01T16:30:19.033864908Z"
+    },
+    {
+      "id": "DEC-10",
+      "stage": "impl:LH-T1",
+      "type": "APPROVAL",
+      "summary": "Approved PROTECTED_CHANGE APR-3",
+      "rationale": "Additive CREATE TABLE IF NOT EXISTS, no impact on existing tables.",
+      "actor": "dba (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:19.051788251Z"
+    },
+    {
+      "id": "DEC-11",
+      "stage": "release-readiness",
+      "type": "APPROVAL",
+      "summary": "Approved RELEASE_SIGNOFF APR-4",
+      "rationale": "Go for release.",
+      "actor": "release-manager (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:19.536269151Z"
+    }
+  ],
+  "feedback": {
+    "architecture": "Reviewer feedback: Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses."
+  },
+  "remediationCycles": {},
+  "amendments": []
+}

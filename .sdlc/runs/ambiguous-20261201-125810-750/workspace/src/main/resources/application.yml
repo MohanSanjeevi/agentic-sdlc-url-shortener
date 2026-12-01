@@ -1,0 +1,75 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful            # finish in-flight requests on SIGTERM
+
+spring:
+  application:
+    name: url-shortener
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  r2dbc:
+    # In-memory H2: zero setup, data is lost on restart. Use the "postgres" profile for persistence.
+    url: r2dbc:h2:mem:///shortener?options=DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    pool:
+      initial-size: 5
+      max-size: 20
+      max-idle-time: 30m
+      validation-query: SELECT 1
+  sql:
+    init:
+      mode: always
+  jackson:
+    default-property-inclusion: non_null
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}   # prefix used to build the returned shortUrl
+  code-length: 7                                     # 62^7 ≈ 3.5 trillion codes
+  redirect-status: 302                               # 302 so every click reaches us (301 gets cached by browsers)
+  db-timeout: 3s
+  rate-limit:
+    enabled: true
+    write-per-minute: 30        # POST/PATCH/DELETE on /api per client IP
+    read-per-minute: 120        # GET on /api per client IP
+    redirect-per-minute: 300    # GET /{code} per client IP
+  cache:
+    max-size: 10000
+    ttl: 10m
+  analytics:
+    queue-capacity: 10000
+    batch-size: 500
+    flush-interval: 1s
+    ip-salt: ${APP_IP_SALT:change-me-in-production}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+logging:
+  level:
+    com.example.urlshortener: INFO
+
+# Swagger UI: http://localhost:<port>/swagger-ui.html
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    urls-primary-name: "URL Shortener (curated)"
+    urls:
+      - name: "URL Shortener (curated)"
+        url: /openapi.yaml
+      - name: "Generated from code"
+        url: /v3/api-docs
+    try-it-out-enabled: true
+    display-request-duration: true
+    operations-sorter: method

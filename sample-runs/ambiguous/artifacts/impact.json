@@ -1,0 +1,141 @@
+{
+  "key": "impact",
+  "version": 2,
+  "producedBy": "impact-analysis",
+  "createdAt": "2026-12-01T16:30:21.362797844Z",
+  "hash": "15de3d0721ae",
+  "derivedFrom": [
+    "requirements@v2",
+    "codebase-index@v1"
+  ],
+  "data": {
+    "perIntent": [
+      {
+        "intent": "SSRF_GUARD",
+        "impactedClasses": [
+          "UrlValidator",
+          "UrlService"
+        ],
+        "dependents": [
+          "AnalyticsService",
+          "RedirectController",
+          "UrlController"
+        ],
+        "callSites": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java:92  `urlValidator.normalize(`",
+          "src/main/java/com/example/urlshortener/service/UrlService.java:180  `urlValidator.normalize(`"
+        ],
+        "apiChanges": [
+          "BEHAVIOUR: POST/PATCH reject private destinations with 400"
+        ],
+        "schemaChange": false,
+        "expectedPolicyAction": "ALLOW"
+      },
+      {
+        "intent": "TRUSTED_PROXY",
+        "impactedClasses": [
+          "ClientInfo",
+          "RateLimitFilter",
+          "ClickEventBuffer",
+          "AppProperties"
+        ],
+        "dependents": [
+          "ClickBufferHealthIndicator",
+          "RedirectController",
+          "AnalyticsService",
+          "UrlService",
+          "CodeGenerator",
+          "UrlValidator",
+          "UrlController"
+        ],
+        "callSites": [
+          "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java:95  `ClientInfo.clientIp(`",
+          "src/main/java/com/example/urlshortener/web/RateLimitFilter.java:67  `ClientInfo.clientIp(`"
+        ],
+        "apiChanges": [
+          "BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer"
+        ],
+        "schemaChange": false,
+        "expectedPolicyAction": "REQUIRE_APPROVAL"
+      },
+      {
+        "intent": "NEGATIVE_CACHE",
+        "impactedClasses": [
+          "UrlService"
+        ],
+        "dependents": [
+          "AnalyticsService",
+          "RedirectController",
+          "UrlController"
+        ],
+        "callSites": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java:218  `redirectCache.getIfPresent(`",
+          "src/main/java/com/example/urlshortener/service/UrlService.java:85  `createdCounter.increment(`"
+        ],
+        "apiChanges": [
+          "NEW METRIC cache.gets{cache=missCache}"
+        ],
+        "schemaChange": false,
+        "expectedPolicyAction": "ALLOW"
+      }
+    ],
+    "filesModified": [
+      "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+      "README.md",
+      "src/main/java/com/example/urlshortener/config/AppProperties.java",
+      "src/main/resources/application.yml",
+      "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+      "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+      "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+      "src/main/java/com/example/urlshortener/service/UrlService.java"
+    ],
+    "filesCreated": [
+      "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+      "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+      "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java",
+      "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java"
+    ],
+    "blastRadius": [
+      "AnalyticsService",
+      "RedirectController",
+      "UrlController",
+      "ClickBufferHealthIndicator",
+      "UrlService",
+      "CodeGenerator",
+      "UrlValidator"
+    ],
+    "dataFlows": [
+      "RedirectController → UrlService → UrlValidator",
+      "UrlController → UrlService → UrlValidator",
+      "RedirectController → UrlService → ClickEventRepository → [click_event]",
+      "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ClickEventRepository → [click_event]",
+      "UrlController → UrlService → ShortUrlRepository → [short_url]",
+      "RateLimitFilter → ClientInfo",
+      "RedirectController → ClickEventBuffer → ClientInfo",
+      "RateLimitFilter",
+      "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+      "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+      "RateLimitFilter → AppProperties",
+      "RedirectController → AppProperties",
+      "UrlController → AnalyticsService → AppProperties"
+    ],
+    "schemaChange": false,
+    "publicApiChange": false,
+    "crossIntentConflicts": [],
+    "infeasibleChanges": [],
+    "feasible": true,
+    "expectedPolicyFindings": [
+      {
+        "rule": "CHG-001-protected-path",
+        "category": "change-control",
+        "action": "REQUIRE_APPROVAL",
+        "risk": "HIGH",
+        "path": "src/main/resources/application.yml",
+        "message": "Protected file (schema / build / runtime config) requires human approval"
+      }
+    ],
+    "riskLevel": "MEDIUM",
+    "markdown": "# Impact analysis\n\n**Risk:** MEDIUM · schema change: false · public API change: false · feasible: true\n\n## SSRF_GUARD\n\n- Impacted: [UrlValidator, UrlService]\n- Dependents (blast radius): [AnalyticsService, RedirectController, UrlController]\n- API changes: [BEHAVIOUR: POST/PATCH reject private destinations with 400]\n- Expected policy action: ALLOW\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/service/UrlService.java:92  `urlValidator.normalize(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:180  `urlValidator.normalize(`\n\n## TRUSTED_PROXY\n\n- Impacted: [ClientInfo, RateLimitFilter, ClickEventBuffer, AppProperties]\n- Dependents (blast radius): [ClickBufferHealthIndicator, RedirectController, AnalyticsService, UrlService, CodeGenerator, UrlValidator, UrlController]\n- API changes: [BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer]\n- Expected policy action: REQUIRE_APPROVAL\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java:95  `ClientInfo.clientIp(`\n  - src/main/java/com/example/urlshortener/web/RateLimitFilter.java:67  `ClientInfo.clientIp(`\n\n## NEGATIVE_CACHE\n\n- Impacted: [UrlService]\n- Dependents (blast radius): [AnalyticsService, RedirectController, UrlController]\n- API changes: [NEW METRIC cache.gets{cache=missCache}]\n- Expected policy action: ALLOW\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/service/UrlService.java:218  `redirectCache.getIfPresent(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:85  `createdCounter.increment(`\n\n## Data flows touched\n\n- RedirectController → UrlService → UrlValidator\n- UrlController → UrlService → UrlValidator\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RateLimitFilter → ClientInfo\n- RedirectController → ClickEventBuffer → ClientInfo\n- RateLimitFilter\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- RateLimitFilter → AppProperties\n- RedirectController → AppProperties\n- UrlController → AnalyticsService → AppProperties\n\n## Files\n\n- Modified: [src/main/java/com/example/urlshortener/util/UrlValidator.java, README.md, src/main/java/com/example/urlshortener/config/AppProperties.java, src/main/resources/application.yml, src/main/java/com/example/urlshortener/util/ClientInfo.java, src/main/java/com/example/urlshortener/web/RateLimitFilter.java, src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java, src/main/java/com/example/urlshortener/service/UrlService.java]\n- Created: [src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java, src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java, src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java, src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java]\n"
+  }
+}

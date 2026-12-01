@@ -1,0 +1,35 @@
+# Persistent setup: PostgreSQL + the app (postgres profile).
+# mvn clean package && docker compose up --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: shortener
+      POSTGRES_USER: shortener
+      POSTGRES_PASSWORD: shortener
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shortener"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres
+      DB_URL: r2dbc:postgresql://postgres:5432/shortener
+      DB_USER: shortener
+      DB_PASSWORD: shortener
+      APP_BASE_URL: http://localhost:8080
+      APP_IP_SALT: please-change-me
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

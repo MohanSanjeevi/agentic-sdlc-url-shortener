@@ -1,0 +1,113 @@
+{
+  "key": "design",
+  "version": 1,
+  "producedBy": "architecture",
+  "createdAt": "2026-12-01T16:30:22.382631017Z",
+  "hash": "6b2b4d052766",
+  "derivedFrom": [
+    "requirements@v1",
+    "impact@v1"
+  ],
+  "data": {
+    "intents": [
+      "MAX_CLICKS"
+    ],
+    "params": {},
+    "components": [
+      {
+        "intent": "MAX_CLICKS",
+        "component": "domain.ShortUrl (+maxClicks, isClickLimitReached)"
+      },
+      {
+        "intent": "MAX_CLICKS",
+        "component": "dto.Dtos (request/response fields)"
+      },
+      {
+        "intent": "MAX_CLICKS",
+        "component": "service.UrlService (prepare/update/resolve/toResponse, cache bypass)"
+      },
+      {
+        "intent": "MAX_CLICKS",
+        "component": "schema: short_url.max_clicks"
+      }
+    ],
+    "apiChanges": [
+      {
+        "intent": "MAX_CLICKS",
+        "change": "CHANGED POST /api/v1/urls: optional field maxClicks"
+      },
+      {
+        "intent": "MAX_CLICKS",
+        "change": "CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks"
+      },
+      {
+        "intent": "MAX_CLICKS",
+        "change": "CHANGED UrlResponse: new field maxClicks"
+      },
+      {
+        "intent": "MAX_CLICKS",
+        "change": "CHANGED GET /{code}: 410 when click limit reached"
+      }
+    ],
+    "schemaChanges": [
+      "MAX_CLICKS: additive schema change (see tasks)"
+    ],
+    "adrs": [
+      {
+        "id": "ADR-MC-1",
+        "intent": "MAX_CLICKS",
+        "title": "Enforce the limit from the persisted click_count, bypassing the redirect cache for limited links",
+        "context": "Impact analysis found that (a) the redirect cache stores ShortUrl entities whose clickCount is stale, and (b) ClickEventBuffer persists counts asynchronously in batches (flush interval 1s).",
+        "options": [
+          "A: check the cached entity (fast, but never sees new clicks: limit never enforced)",
+          "B: synchronous atomic UPDATE ... WHERE click_count < max_clicks on every redirect (exact, adds a write to the hot path)",
+          "C: do not cache limited links; check the DB count, which is eventually consistent within one flush interval"
+        ],
+        "decision": "C: limited links are read from the database on each redirect; unlimited links keep the cache path",
+        "consequences": "Limit may be overshot by the clicks of one flush interval under burst load (documented). Unlimited links pay nothing. Option B remains the upgrade path if exactness is required."
+      }
+    ],
+    "risks": [
+      {
+        "likelihood": "MEDIUM",
+        "id": "R-MC-1",
+        "mitigation": "Documented; option B (atomic conditional update) if exactness becomes a requirement",
+        "risk": "Overshoot of the limit by up to one flush interval of clicks",
+        "impact": "LOW"
+      },
+      {
+        "likelihood": "LOW",
+        "id": "R-MC-2",
+        "mitigation": "ALTER TABLE ... ADD COLUMN IF NOT EXISTS, nullable, no backfill",
+        "risk": "Schema migration on existing data",
+        "impact": "MEDIUM"
+      },
+      {
+        "likelihood": "MEDIUM",
+        "id": "R-MC-3",
+        "mitigation": "Impact analysis enumerates every call site; all updated in the same change set",
+        "risk": "Public record constructors changed (UrlResponse/requests)",
+        "impact": "MEDIUM"
+      },
+      {
+        "likelihood": "LOW",
+        "id": "R-X-2",
+        "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+        "risk": "Code drift between analysis and implementation",
+        "impact": "MEDIUM"
+      }
+    ],
+    "riskLevel": "HIGH",
+    "dataFlows": [
+      "RedirectController → UrlService → ShortUrl",
+      "UrlController → AnalyticsService → ShortUrl",
+      "RedirectController → UrlService → ClickEventRepository → [click_event]",
+      "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ClickEventRepository → [click_event]",
+      "UrlController → UrlService → ShortUrlRepository → [short_url]",
+      "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+      "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]"
+    ],
+    "markdown": "# Design\n\n**Risk level:** HIGH · **Parameters:** {}\n\n## Components\n\n- [MAX_CLICKS] domain.ShortUrl (+maxClicks, isClickLimitReached)\n- [MAX_CLICKS] dto.Dtos (request/response fields)\n- [MAX_CLICKS] service.UrlService (prepare/update/resolve/toResponse, cache bypass)\n- [MAX_CLICKS] schema: short_url.max_clicks\n\n## API / contract changes\n\n- CHANGED POST /api/v1/urls: optional field maxClicks\n- CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks\n- CHANGED UrlResponse: new field maxClicks\n- CHANGED GET /{code}: 410 when click limit reached\n\n## Schema changes\n\n- MAX_CLICKS: additive schema change (see tasks)\n\n## Data flows\n\n- RedirectController → UrlService → ShortUrl\n- UrlController → AnalyticsService → ShortUrl\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n\n## Architecture decision records\n\n### ADR-MC-1 Enforce the limit from the persisted click_count, bypassing the redirect cache for limited links\n\n- **Context:** Impact analysis found that (a) the redirect cache stores ShortUrl entities whose clickCount is stale, and (b) ClickEventBuffer persists counts asynchronously in batches (flush interval 1s).\n- **Options:** [A: check the cached entity (fast, but never sees new clicks: limit never enforced), B: synchronous atomic UPDATE ... WHERE click_count < max_clicks on every redirect (exact, adds a write to the hot path), C: do not cache limited links; check the DB count, which is eventually consistent within one flush interval]\n- **Decision:** C: limited links are read from the database on each redirect; unlimited links keep the cache path\n- **Consequences:** Limit may be overshot by the clicks of one flush interval under burst load (documented). Unlimited links pay nothing. Option B remains the upgrade path if exactness is required.\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-MC-1 | Overshoot of the limit by up to one flush interval of clicks | MEDIUM | LOW | Documented; option B (atomic conditional update) if exactness becomes a requirement |\n| R-MC-2 | Schema migration on existing data | LOW | MEDIUM | ALTER TABLE ... ADD COLUMN IF NOT EXISTS, nullable, no backfill |\n| R-MC-3 | Public record constructors changed (UrlResponse/requests) | MEDIUM | MEDIUM | Impact analysis enumerates every call site; all updated in the same change set |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n"
+  }
+}

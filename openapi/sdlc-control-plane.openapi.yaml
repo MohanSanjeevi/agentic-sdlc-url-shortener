@@ -1,0 +1,413 @@
+openapi: 3.0.3
+info:
+  title: Agentic SDLC Control Plane API
+  version: 1.0.0
+  description: |
+    Start agent runs that engineer the URL shortener, act as the **human in the loop** (clarifications,
+    design reviews, protected changes, release sign-off) and inspect the evidence.
+
+    **Typical flow in this page**
+    1. *Runs → POST /api/v1/runs* with the `ambiguous` example (`approvals: api`). Copy `runId`.
+    2. *Human checkpoints → GET /api/v1/runs/{runId}/approvals*. Copy the pending `id` (e.g. `APR-1`).
+    3. *POST /api/v1/runs/{runId}/approvals/{approvalId}*:
+       * `kind = CLARIFICATION` → use the **answers** example
+       * any other kind → use the **approve** (or **reject**) example
+    4. Repeat 2–3 until `GET /api/v1/runs/{runId}` shows `status: COMPLETED`.
+    5. Read *Evidence*: summary, diff, graph, artifacts, audit verification.
+
+    Runs wait for a decision for up to 30 min (`sdlc.approval-timeout`). On timeout, approvals are
+    **rejected** (safe default); clarifications fall back to documented defaults (recorded as assumptions).
+
+    The live event stream (`/events`) is Server-Sent Events: Swagger UI cannot render it, so use
+    `curl -N http://localhost:8090/api/v1/runs/{runId}/events`.
+
+    The agents change a **sandbox copy** of the URL shortener. To use the result, copy
+    `.sdlc/runs/{runId}/workspace/` over `target-app/url-shortener/`, rebuild and restart it.
+servers:
+  - url: /
+    description: This server
+  - url: http://localhost:8090
+    description: Local
+tags:
+  - name: Runs
+  - name: Human checkpoints
+  - name: Evidence
+  - name: Reliability
+
+paths:
+  /api/v1/scenarios:
+    get:
+      tags: [Runs]
+      summary: Scenario files available to start
+      operationId: listScenarios
+      responses:
+        '200':
+          description: Scenario names
+          content:
+            application/json:
+              schema: { type: array, items: { type: string } }
+              example: [ambiguous, brownfield, drill-rollback, drill-safestop, greenfield]
+
+  /api/v1/runs:
+    post:
+      tags: [Runs]
+      summary: Start an agent run (returns immediately; the run continues in the background)
+      operationId: startRun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StartRunRequest' }
+            examples:
+              ambiguous:
+                summary: "Ambiguous requirement: YOU answer clarifications and approvals"
+                value: { scenario: ambiguous, approvals: api, autonomy: GUARDED, build: parse }
+              greenfield:
+                summary: "Greenfield: link health monitoring (you review the design)"
+                value: { scenario: greenfield, approvals: api, build: parse }
+              brownfieldScripted:
+                summary: "Brownfield maxClicks, fully automatic (scripted reviewers + injected faults)"
+                value: { scenario: brownfield, approvals: scripted, build: parse }
+              adhoc:
+                summary: Your own requirement text
+                value:
+                  requirement: "Add a per-link click limit (maxClicks) so marketing links stop after N clicks"
+                  type: BROWNFIELD
+                  title: Click limits
+                  approvals: api
+                  build: parse
+              supervised:
+                summary: "Supervised autonomy: every stage output needs a human"
+                value: { scenario: brownfield, approvals: api, autonomy: SUPERVISED, build: parse }
+              drill:
+                summary: "Failure drill: safe-stop on a leaked secret"
+                value: { scenario: drill-safestop, approvals: scripted, build: parse }
+              fullBuild:
+                summary: "Validate with Maven (compiles + runs the target app's tests; needs Maven)"
+                value: { scenario: brownfield, approvals: scripted, build: maven }
+      responses:
+        '202':
+          description: Run accepted
+          headers:
+            Location: { schema: { type: string }, description: "/api/v1/runs/{runId}" }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StartRunResponse' }
+        '400': { description: Unknown scenario or missing requirement }
+    get:
+      tags: [Runs]
+      summary: Runs started by this server
+      operationId: listRuns
+      responses:
+        '200':
+          description: Runs
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/RunListItem' } }
+
+  /api/v1/runs/{runId}:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    get:
+      tags: [Runs]
+      summary: Run status, stage statuses, pending approvals and live metrics
+      operationId: getRun
+      responses:
+        '200':
+          description: Run
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RunStatus' }
+        '404': { description: Unknown run }
+
+  /api/v1/runs/{runId}/pause:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    post:
+      tags: [Runs]
+      summary: Kill switch. Stops scheduling new stages; in-flight stages finish; the run is checkpointed (resumable via CLI)
+      operationId: pauseRun
+      responses:
+        '200':
+          description: Pause requested
+          content:
+            application/json:
+              example: { runId: "ambiguous-20261201-101500-123", pauseRequested: true }
+
+  /api/v1/runs/{runId}/approvals:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    get:
+      tags: [Human checkpoints]
+      summary: Checkpoints currently waiting for a human
+      operationId: pendingApprovals
+      responses:
+        '200':
+          description: Pending approvals (empty when the agents are working)
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/ApprovalRequest' } }
+
+  /api/v1/runs/{runId}/approvals/{approvalId}:
+    parameters:
+      - { $ref: '#/components/parameters/RunId' }
+      - { name: approvalId, in: path, required: true, schema: { type: string }, example: APR-1 }
+    post:
+      tags: [Human checkpoints]
+      summary: Decide a checkpoint (approve / reject / answer clarification questions)
+      operationId: decide
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DecisionRequest' }
+            examples:
+              answers:
+                summary: "CLARIFICATION: answer the questions (letters from the options; text after ';' is a note)"
+                value:
+                  approver: mohan
+                  answers: { Q-SEC: "a,b", Q-PERF: "a; p99 < 50ms", Q-SCOPE: "c" }
+              approve:
+                summary: Approve
+                value: { approved: true, approver: mohan, comment: "Reviewed, looks good" }
+              reject:
+                summary: "Reject with feedback (design review: the agent re-designs using your comment)"
+                value: { approved: false, approver: mohan, comment: "Never probe private or cloud metadata addresses (SSRF)." }
+      responses:
+        '200':
+          description: Decision recorded (also written to the audit trail and decision lineage)
+          content:
+            application/json:
+              example: { runId: "ambiguous-20261201-101500-123", approvalId: APR-1, approved: true, approver: mohan }
+        '400': { description: "Neither 'approved' nor 'answers' provided" }
+        '409': { description: Approval not pending (already decided, timed out, or the run uses scripted approvals) }
+
+  /api/v1/runs/{runId}/events:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    get:
+      tags: [Evidence]
+      summary: Live audit stream (Server-Sent Events, replayed from the start). Use curl -N
+      operationId: events
+      responses:
+        '200':
+          description: "One SSE per audit event; event name = type (STAGE_STARTED, APPROVAL_REQUESTED, REPLAN, ...)"
+          content:
+            text/event-stream:
+              schema: { $ref: '#/components/schemas/AuditEvent' }
+
+  /api/v1/runs/{runId}/artifacts/{key}:
+    parameters:
+      - { $ref: '#/components/parameters/RunId' }
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [requirements, codebase-index, impact, design, plan, test-matrix, docs, validation-report,
+                 release-readiness, summary]
+    get:
+      tags: [Evidence]
+      summary: Latest version of an artifact, with lineage (producedBy, derivedFrom, hash)
+      operationId: artifact
+      responses:
+        '200':
+          description: Artifact
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Artifact' }
+        '404': { description: Artifact not produced (yet) }
+
+  /api/v1/runs/{runId}/summary:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    get:
+      tags: [Evidence]
+      summary: Final engineering summary (SUMMARY.md), or INCIDENT.md for failed / safe-stopped runs
+      operationId: summary
+      responses:
+        '200': { description: Markdown, content: { text/markdown: { schema: { type: string } } } }
+        '404': { description: Not available yet }
+
+  /api/v1/runs/{runId}/diff:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    get:
+      tags: [Evidence]
+      summary: Unified diff of everything the agents changed vs the original repository
+      operationId: diff
+      responses:
+        '200': { description: Diff, content: { text/plain: { schema: { type: string } } } }
+
+  /api/v1/runs/{runId}/graph:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    get:
+      tags: [Evidence]
+      summary: Workflow graph with stage statuses (Mermaid; paste into https://mermaid.live)
+      operationId: graph
+      responses:
+        '200': { description: Mermaid flowchart, content: { text/plain: { schema: { type: string } } } }
+
+  /api/v1/runs/{runId}/audit/verify:
+    parameters: [ { $ref: '#/components/parameters/RunId' } ]
+    get:
+      tags: [Evidence]
+      summary: Recompute the hash chain of the audit trail (tamper detection)
+      operationId: verifyAudit
+      responses:
+        '200':
+          description: Verification result
+          content:
+            application/json:
+              example: { intact: true, problem: null, events: 155 }
+
+  /api/v1/reliability:
+    get:
+      tags: [Reliability]
+      summary: Reliability across all runs (success rate, retry/rollback frequency, MTTR, latency)
+      operationId: reliability
+      responses:
+        '200':
+          description: Aggregated metrics
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Reliability' }
+
+components:
+  parameters:
+    RunId:
+      name: runId
+      in: path
+      required: true
+      schema: { type: string }
+      example: ambiguous-20261201-101500-123
+
+  schemas:
+    StartRunRequest:
+      type: object
+      description: Provide either `scenario` or `requirement`.
+      properties:
+        scenario: { type: string, description: "Name of a file in scenarios/ (without .json)", example: ambiguous }
+        requirement: { type: string, description: Free-text requirement (ad-hoc run) }
+        type: { type: string, enum: [GREENFIELD, BROWNFIELD, AMBIGUOUS], default: BROWNFIELD }
+        title: { type: string }
+        approvals:
+          type: string
+          enum: [api, scripted]
+          default: api
+          description: "api = humans decide via this API; scripted = decisions replayed from the scenario file (demo)"
+        autonomy:
+          type: string
+          enum: [SUPERVISED, GUARDED, AUTONOMOUS]
+          default: GUARDED
+          description: "When agents must ask a human. Release sign-off and clarifications always need a human."
+        build:
+          type: string
+          enum: [parse, maven, auto]
+          default: auto
+          description: "Validation depth: parse = Java syntax; maven = compile + run the target app's tests"
+        chaos:
+          type: array
+          items: { type: string }
+          description: "Fault injection, e.g. transient:impl, break-build:impl:MC-T3, anchor-drift, leak-secret:impl"
+    StartRunResponse:
+      type: object
+      properties:
+        runId: { type: string }
+        status: { type: string, example: RUNNING }
+        links: { type: object, additionalProperties: { type: string } }
+    RunListItem:
+      type: object
+      properties:
+        runId: { type: string }
+        status: { $ref: '#/components/schemas/RunState' }
+        scenario: { type: string }
+        pendingApprovals: { type: integer }
+    RunState:
+      type: string
+      enum: [RUNNING, PAUSED, COMPLETED, FAILED_ROLLED_BACK, SAFE_STOPPED, REJECTED]
+    RunStatus:
+      type: object
+      properties:
+        runId: { type: string }
+        status: { $ref: '#/components/schemas/RunState' }
+        stopReason: { type: string, nullable: true }
+        scenario: { type: object }
+        stages:
+          type: object
+          additionalProperties:
+            type: string
+            enum: [PENDING, RUNNING, AWAITING_APPROVAL, SUCCEEDED, FAILED, INVALIDATED, SKIPPED, SUPERSEDED, ROLLED_BACK]
+          example:
+            requirements: SUCCEEDED
+            codebase-index: SUCCEEDED
+            impact-analysis: SUCCEEDED
+            architecture: SUCCEEDED
+            planning: SUCCEEDED
+            "impl:TP-T1": AWAITING_APPROVAL
+            tests: PENDING
+        pendingApprovals: { type: array, items: { $ref: '#/components/schemas/ApprovalRequest' } }
+        artifacts: { type: array, items: { type: string }, example: ["requirements@v2", "codebase-index@v1", "plan@v2"] }
+        metrics: { type: object }
+        runDir: { type: string }
+        finished: { type: boolean }
+    ApprovalRequest:
+      type: object
+      properties:
+        id: { type: string, example: APR-1 }
+        runId: { type: string }
+        stage: { type: string, example: requirements }
+        kind: { type: string, enum: [CLARIFICATION, OUTPUT_REVIEW, PROTECTED_CHANGE, RELEASE_SIGNOFF] }
+        risk: { type: string, enum: [LOW, MEDIUM, HIGH, CRITICAL] }
+        summary: { type: string }
+        details:
+          type: object
+          description: "CLARIFICATION: questions[{id, question, options, default}]. Others: preview (diff/markdown) and policy findings."
+          example:
+            questions:
+              - id: Q-SEC
+                question: "'More secure' against what? Pick the threats to address in this iteration."
+                options: ["a) Fix client-IP spoofing via X-Forwarded-For", "b) Block private / cloud-metadata addresses", "c) API-key authentication (needs product decision)"]
+                default: "a,b"
+    DecisionRequest:
+      type: object
+      properties:
+        approved: { type: boolean, description: "Required for non-clarification checkpoints" }
+        approver: { type: string, example: mohan }
+        comment: { type: string, description: "Reviewer feedback; on a rejected design review the agent re-designs with it" }
+        answers:
+          type: object
+          additionalProperties: { type: string }
+          description: "For CLARIFICATION: question id -> chosen option letters (+ optional '; note')"
+    AuditEvent:
+      type: object
+      properties:
+        seq: { type: integer }
+        ts: { type: string, format: date-time }
+        runId: { type: string }
+        type: { type: string, example: STAGE_STARTED }
+        stage: { type: string, nullable: true }
+        actor: { type: string }
+        message: { type: string }
+        data: { type: object }
+        prevHash: { type: string }
+        hash: { type: string }
+    Artifact:
+      type: object
+      properties:
+        key: { type: string }
+        version: { type: integer }
+        producedBy: { type: string }
+        createdAt: { type: string, format: date-time }
+        hash: { type: string }
+        derivedFrom: { type: array, items: { type: string }, example: ["requirements@v2", "impact@v2"] }
+        data: { type: object, description: "Artifact content; most include a 'markdown' rendering" }
+    Reliability:
+      type: object
+      properties:
+        runs: { type: integer }
+        runSuccessRate: { type: number, nullable: true }
+        stageExecutions: { type: integer }
+        retryFrequency: { type: number, nullable: true }
+        fallbacks: { type: integer }
+        remediationCycles: { type: integer }
+        replans: { type: integer }
+        rollbackFrequency: { type: number, nullable: true }
+        mttrMs: { type: integer, nullable: true }
+        agentLatencyP50Ms: { type: integer }
+        agentLatencyP95Ms: { type: integer }
+        perRun: { type: array, items: { type: object } }

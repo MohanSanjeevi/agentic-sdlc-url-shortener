@@ -1,0 +1,38 @@
+server:
+  port: ${PORT:8090}
+  shutdown: graceful
+
+spring:
+  application:
+    name: sdlc-api
+
+# Paths are relative to the directory you start the jar from (the repository root).
+sdlc:
+  target-repo: ${SDLC_TARGET:target-app/url-shortener}
+  runs-dir: ${SDLC_RUNS:.sdlc/runs}
+  scenarios-dir: ${SDLC_SCENARIOS:scenarios}
+  # How long a run waits for a human. On timeout: approvals are REJECTED (safe default),
+  # clarification questions fall back to their documented defaults (recorded as ASSUMPTION decisions).
+  approval-timeout: 30m
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# Swagger UI: http://localhost:<port>/swagger-ui.html
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    urls-primary-name: "Agentic SDLC (curated)"
+    urls:
+      - name: "Agentic SDLC (curated)"
+        url: /openapi.yaml
+      - name: "Generated from code"
+        url: /v3/api-docs
+    try-it-out-enabled: true
+    display-request-duration: true
+    operations-sorter: method

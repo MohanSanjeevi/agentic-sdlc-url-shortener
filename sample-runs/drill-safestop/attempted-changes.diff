@@ -1,0 +1,38 @@
+--- a/src/main/java/com/example/urlshortener/domain/ShortUrl.java
++++ b/src/main/java/com/example/urlshortener/domain/ShortUrl.java
+@@ -39,10 +39,19 @@
+     @Column("last_accessed_at")
+     private OffsetDateTime lastAccessedAt;
+ 
++    /** Optional cap on redirects; null means unlimited. */
++    @Column("max_clicks")
++    private Long maxClicks;
++
+     public boolean isExpired(OffsetDateTime now) {
+         return expiresAt != null && !expiresAt.isAfter(now);
+     }
+ 
++    /** True once the persisted click count has reached the configured cap. */
++    public boolean isClickLimitReached() {
++        return maxClicks != null && clickCount >= maxClicks;
++    }
++
+     public Long getId() { return id; }
+     public void setId(Long id) { this.id = id; }
+     public String getCode() { return code; }
+@@ -63,5 +72,7 @@
+     public void setClickCount(long clickCount) { this.clickCount = clickCount; }
+     public OffsetDateTime getLastAccessedAt() { return lastAccessedAt; }
+     public void setLastAccessedAt(OffsetDateTime lastAccessedAt) { this.lastAccessedAt = lastAccessedAt; }
++    public Long getMaxClicks() { return maxClicks; }
++    public void setMaxClicks(Long maxClicks) { this.maxClicks = maxClicks; }
+ }
+ 
+--- a/src/main/resources/schema.sql
++++ b/src/main/resources/schema.sql
+@@ -27,3 +27,5 @@
+ 
+ CREATE INDEX IF NOT EXISTS idx_click_event_code_time ON click_event (code, clicked_at);
+ 
++ALTER TABLE short_url ADD COLUMN IF NOT EXISTS max_clicks BIGINT;
++

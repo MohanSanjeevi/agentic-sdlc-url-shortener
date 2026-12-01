@@ -1,0 +1,114 @@
+{
+  "key": "plan",
+  "version": 2,
+  "producedBy": "planning",
+  "createdAt": "2026-12-01T16:30:21.377241432Z",
+  "hash": "1b35f76bbc7c",
+  "derivedFrom": [
+    "requirements@v2",
+    "design@v2"
+  ],
+  "data": {
+    "tasks": [
+      {
+        "id": "SG-T1",
+        "intent": "SSRF_GUARD",
+        "title": "Validator: private host guard",
+        "files": [
+          "src/main/java/com/example/urlshortener/util/UrlValidator.java"
+        ],
+        "dependsOn": [],
+        "acceptance": [
+          "SG-AC1",
+          "SG-AC2",
+          "SG-AC3"
+        ],
+        "wave": 0
+      },
+      {
+        "id": "TP-T1",
+        "intent": "TRUSTED_PROXY",
+        "title": "Config: trusted proxies",
+        "files": [
+          "src/main/java/com/example/urlshortener/config/AppProperties.java",
+          "src/main/resources/application.yml"
+        ],
+        "dependsOn": [],
+        "acceptance": [
+          "TP-AC2"
+        ],
+        "wave": 0
+      },
+      {
+        "id": "TP-T2",
+        "intent": "TRUSTED_PROXY",
+        "title": "Resolver: trusted-proxy aware clientIp",
+        "files": [
+          "src/main/java/com/example/urlshortener/util/ClientInfo.java"
+        ],
+        "dependsOn": [],
+        "acceptance": [
+          "TP-AC1",
+          "TP-AC2"
+        ],
+        "wave": 0
+      },
+      {
+        "id": "TP-T3",
+        "intent": "TRUSTED_PROXY",
+        "title": "Callers: rate limiter + analytics",
+        "files": [
+          "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java"
+        ],
+        "dependsOn": [
+          "TP-T1",
+          "TP-T2"
+        ],
+        "acceptance": [
+          "TP-AC3"
+        ],
+        "wave": 1
+      },
+      {
+        "id": "NC-T1",
+        "intent": "NEGATIVE_CACHE",
+        "title": "Service: miss cache",
+        "files": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "dependsOn": [],
+        "acceptance": [
+          "NC-AC1",
+          "NC-AC2"
+        ],
+        "wave": 0
+      }
+    ],
+    "testTasks": [
+      "SG-T2",
+      "TP-T4",
+      "NC-T2"
+    ],
+    "docTasks": [
+      "SG-T3",
+      "TP-T5",
+      "NC-T3"
+    ],
+    "conflictEdges": [],
+    "parallelWaves": [
+      [
+        "SG-T1",
+        "TP-T1",
+        "TP-T2",
+        "NC-T1"
+      ],
+      [
+        "TP-T3"
+      ]
+    ],
+    "uncoveredAcceptance": [],
+    "params": {},
+    "markdown": "# Implementation plan\n\n| Task | Intent | Title | Depends on | Wave | AC |\n|---|---|---|---|---|---|\n| SG-T1 | SSRF_GUARD | Validator: private host guard | [] | 0 | [SG-AC1, SG-AC2, SG-AC3] |\n| TP-T1 | TRUSTED_PROXY | Config: trusted proxies | [] | 0 | [TP-AC2] |\n| TP-T2 | TRUSTED_PROXY | Resolver: trusted-proxy aware clientIp | [] | 0 | [TP-AC1, TP-AC2] |\n| TP-T3 | TRUSTED_PROXY | Callers: rate limiter + analytics | [TP-T1, TP-T2] | 1 | [TP-AC3] |\n| NC-T1 | NEGATIVE_CACHE | Service: miss cache | [] | 0 | [NC-AC1, NC-AC2] |\n\n**Parallel waves:** [[SG-T1, TP-T1, TP-T2, NC-T1], [TP-T3]]\n\n**Test tasks:** [SG-T2, TP-T4, NC-T2] · **Doc tasks:** [SG-T3, TP-T5, NC-T3]\n\n**Shared-file serialization:** []\n\n```mermaid\nflowchart LR\n  SG_T1[\"SG-T1: Validator: private host guard\"]\n  TP_T1[\"TP-T1: Config: trusted proxies\"]\n  TP_T2[\"TP-T2: Resolver: trusted-proxy aware clientIp\"]\n  TP_T3[\"TP-T3: Callers: rate limiter + analytics\"]\n  TP_T1 --> TP_T3\n  TP_T2 --> TP_T3\n  NC_T1[\"NC-T1: Service: miss cache\"]\n```\n"
+  }
+}

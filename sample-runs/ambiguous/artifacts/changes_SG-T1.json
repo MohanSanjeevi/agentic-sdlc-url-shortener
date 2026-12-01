@@ -1,0 +1,24 @@
+{
+  "key": "changes:SG-T1",
+  "version": 1,
+  "producedBy": "impl:SG-T1",
+  "createdAt": "2026-12-01T16:30:21.399461900Z",
+  "hash": "17aa0dad2182",
+  "derivedFrom": [
+    "plan@v2",
+    "design@v2"
+  ],
+  "data": {
+    "task": "SG-T1",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/util/UrlValidator.java"
+    ],
+    "operations": [
+      "INSERT_BEFORE src/main/java/com/example/urlshortener/util/UrlValidator.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/util/UrlValidator.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

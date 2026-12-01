@@ -1,0 +1,30 @@
+{
+  "id": "brownfield",
+  "type": "BROWNFIELD",
+  "title": "Per-link click limit (maxClicks) on the existing service",
+  "requirement": "Add an optional per-link click limit (maxClicks) to the existing URL shortener: once a link has been followed maxClicks times it must stop redirecting. The limit must be settable at creation and raisable via PATCH.",
+  "scriptedApprovals": [
+    {
+      "kind": "OUTPUT_REVIEW",
+      "stage": "architecture",
+      "decision": "APPROVE",
+      "approver": "tech-lead (scripted)",
+      "comment": "Option C accepted: eventual consistency of one flush interval is fine for this use case."
+    },
+    {
+      "kind": "PROTECTED_CHANGE",
+      "decision": "APPROVE",
+      "approver": "dba (scripted)",
+      "comment": "Nullable column via ADD COLUMN IF NOT EXISTS: approved."
+    },
+    {
+      "kind": "RELEASE_SIGNOFF",
+      "decision": "APPROVE",
+      "approver": "release-manager (scripted)",
+      "comment": "Approved after remediation cycle."
+    }
+  ],
+  "scriptedClarifications": {},
+  "events": [],
+  "chaos": ["transient:impl:MC-T3", "break-build:impl:MC-T3"]
+}

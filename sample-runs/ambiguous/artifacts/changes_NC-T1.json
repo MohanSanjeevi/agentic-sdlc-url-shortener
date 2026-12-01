@@ -1,0 +1,27 @@
+{
+  "key": "changes:NC-T1",
+  "version": 1,
+  "producedBy": "impl:NC-T1",
+  "createdAt": "2026-12-01T16:30:21.403053546Z",
+  "hash": "ad0b6eb6ab8d",
+  "derivedFrom": [
+    "plan@v2",
+    "design@v2"
+  ],
+  "data": {
+    "task": "NC-T1",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/service/UrlService.java"
+    ],
+    "operations": [
+      "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+      "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+      "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

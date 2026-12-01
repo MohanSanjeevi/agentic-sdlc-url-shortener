@@ -1,0 +1,24 @@
+{
+  "key": "changes:TP-T2",
+  "version": 1,
+  "producedBy": "impl:TP-T2",
+  "createdAt": "2026-12-01T16:30:21.397425328Z",
+  "hash": "a21c5724b857",
+  "derivedFrom": [
+    "plan@v2",
+    "design@v2"
+  ],
+  "data": {
+    "task": "TP-T2",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/util/ClientInfo.java"
+    ],
+    "operations": [
+      "INSERT_AFTER src/main/java/com/example/urlshortener/util/ClientInfo.java",
+      "REPLACE src/main/java/com/example/urlshortener/util/ClientInfo.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

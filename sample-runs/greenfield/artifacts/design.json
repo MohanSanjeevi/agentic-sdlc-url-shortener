@@ -1,0 +1,135 @@
+{
+  "key": "design",
+  "version": 2,
+  "producedBy": "architecture",
+  "createdAt": "2026-12-01T16:30:19.027012966Z",
+  "hash": "d0f718986618",
+  "derivedFrom": [
+    "requirements@v1",
+    "impact@v1"
+  ],
+  "data": {
+    "intents": [
+      "LINK_HEALTH"
+    ],
+    "params": {
+      "ssrfGuard": true
+    },
+    "components": [
+      {
+        "component": "linkhealth.LinkHealth (entity, table link_health)",
+        "intent": "LINK_HEALTH"
+      },
+      {
+        "component": "linkhealth.LinkHealthRepository",
+        "intent": "LINK_HEALTH"
+      },
+      {
+        "component": "linkhealth.LinkHealthClassifier (pure function, unit-testable)",
+        "intent": "LINK_HEALTH"
+      },
+      {
+        "component": "linkhealth.LinkHealthChecker (scheduler + WebClient prober)",
+        "intent": "LINK_HEALTH"
+      },
+      {
+        "component": "linkhealth.LinkHealthController (REST)",
+        "intent": "LINK_HEALTH"
+      }
+    ],
+    "apiChanges": [
+      {
+        "change": "NEW GET /api/v1/urls/{code}/health",
+        "intent": "LINK_HEALTH"
+      },
+      {
+        "change": "NEW POST /api/v1/urls/{code}/health/check",
+        "intent": "LINK_HEALTH"
+      },
+      {
+        "change": "NEW GET /api/v1/link-health/report",
+        "intent": "LINK_HEALTH"
+      }
+    ],
+    "schemaChanges": [
+      "LINK_HEALTH: additive schema change (see tasks)"
+    ],
+    "adrs": [
+      {
+        "id": "ADR-LH-1",
+        "intent": "LINK_HEALTH",
+        "title": "Separate table instead of columns on short_url",
+        "context": "Health data changes on a different cadence than link metadata and is written by a background job.",
+        "options": [
+          "A: add columns to short_url",
+          "B: new link_health table keyed by code"
+        ],
+        "decision": "B: new link_health table (one row per code, upserted)",
+        "consequences": "No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny)."
+      },
+      {
+        "id": "ADR-LH-2",
+        "intent": "LINK_HEALTH",
+        "title": "Probe with HEAD via the reactive WebClient, no redirect following",
+        "context": "Probing must be cheap for targets and non-blocking for us.",
+        "options": [
+          "A: GET full body",
+          "B: HEAD, treat 405 as reachable"
+        ],
+        "decision": "B: HEAD with 5s timeout, concurrency 4, redirects not followed",
+        "consequences": "Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results."
+      },
+      {
+        "id": "ADR-REVIEW-1",
+        "intent": "review",
+        "title": "Design review constraint",
+        "context": "Design review rejected the previous version: Reviewer feedback: Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses.",
+        "options": [
+          "Keep previous design",
+          "Apply reviewer constraint"
+        ],
+        "decision": "Apply reviewer constraint: enable SSRF guard: never probe private/loopback/link-local destinations",
+        "consequences": "Design version superseded; downstream stages consume the new version only"
+      }
+    ],
+    "risks": [
+      {
+        "mitigation": "15-minute interval, HEAD only, bounded concurrency",
+        "id": "R-LH-2",
+        "likelihood": "LOW",
+        "impact": "MEDIUM",
+        "risk": "Probing hammers third-party sites"
+      },
+      {
+        "mitigation": "Additive CREATE TABLE IF NOT EXISTS; no existing table altered",
+        "id": "R-LH-3",
+        "likelihood": "LOW",
+        "impact": "MEDIUM",
+        "risk": "Schema change on shared database"
+      },
+      {
+        "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+        "id": "R-X-2",
+        "likelihood": "LOW",
+        "impact": "MEDIUM",
+        "risk": "Code drift between analysis and implementation"
+      },
+      {
+        "mitigation": "MITIGATED: private/local addresses skipped, redirects not followed",
+        "id": "R-LH-1",
+        "likelihood": "LOW",
+        "impact": "HIGH",
+        "risk": "SSRF via server-side probing"
+      }
+    ],
+    "riskLevel": "HIGH",
+    "dataFlows": [
+      "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ShortUrlRepository → [short_url]",
+      "RedirectController → UrlService → ClickEventRepository → [click_event]",
+      "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ClickEventRepository → [click_event]"
+    ],
+    "markdown": "# Design\n\n**Risk level:** HIGH · **Parameters:** {ssrfGuard=true}\n\n## Components\n\n- [LINK_HEALTH] linkhealth.LinkHealth (entity, table link_health)\n- [LINK_HEALTH] linkhealth.LinkHealthRepository\n- [LINK_HEALTH] linkhealth.LinkHealthClassifier (pure function, unit-testable)\n- [LINK_HEALTH] linkhealth.LinkHealthChecker (scheduler + WebClient prober)\n- [LINK_HEALTH] linkhealth.LinkHealthController (REST)\n\n## API / contract changes\n\n- NEW GET /api/v1/urls/{code}/health\n- NEW POST /api/v1/urls/{code}/health/check\n- NEW GET /api/v1/link-health/report\n\n## Schema changes\n\n- LINK_HEALTH: additive schema change (see tasks)\n\n## Data flows\n\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n\n## Architecture decision records\n\n### ADR-LH-1 Separate table instead of columns on short_url\n\n- **Context:** Health data changes on a different cadence than link metadata and is written by a background job.\n- **Options:** [A: add columns to short_url, B: new link_health table keyed by code]\n- **Decision:** B: new link_health table (one row per code, upserted)\n- **Consequences:** No write contention with redirects/click counters; additive migration; orphan rows possible after a link is deleted (acceptable, tiny).\n\n### ADR-LH-2 Probe with HEAD via the reactive WebClient, no redirect following\n\n- **Context:** Probing must be cheap for targets and non-blocking for us.\n- **Options:** [A: GET full body, B: HEAD, treat 405 as reachable]\n- **Decision:** B: HEAD with 5s timeout, concurrency 4, redirects not followed\n- **Consequences:** Some servers mishandle HEAD; 405 is treated as reachable to avoid false BROKEN results.\n\n### ADR-REVIEW-1 Design review constraint\n\n- **Context:** Design review rejected the previous version: Reviewer feedback: Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses.\n- **Options:** [Keep previous design, Apply reviewer constraint]\n- **Decision:** Apply reviewer constraint: enable SSRF guard: never probe private/loopback/link-local destinations\n- **Consequences:** Design version superseded; downstream stages consume the new version only\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-LH-2 | Probing hammers third-party sites | LOW | MEDIUM | 15-minute interval, HEAD only, bounded concurrency |\n| R-LH-3 | Schema change on shared database | LOW | MEDIUM | Additive CREATE TABLE IF NOT EXISTS; no existing table altered |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n| R-LH-1 | SSRF via server-side probing | LOW | HIGH | MITIGATED: private/local addresses skipped, redirects not followed |\n"
+  }
+}

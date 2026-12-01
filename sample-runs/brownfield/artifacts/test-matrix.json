@@ -1,0 +1,48 @@
+{
+  "key": "test-matrix",
+  "version": 1,
+  "producedBy": "tests",
+  "createdAt": "2026-12-01T16:30:20.228947201Z",
+  "hash": "2821b3d0fc63",
+  "derivedFrom": [
+    "plan@v1",
+    "requirements@v1"
+  ],
+  "data": {
+    "generatedFiles": [
+      "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+    ],
+    "rows": [
+      {
+        "text": "A link created with maxClicks=1 redirects once and then returns 410",
+        "ac": "MC-AC1",
+        "tests": [
+          "MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks"
+        ]
+      },
+      {
+        "text": "maxClicks is returned in the create/get response",
+        "ac": "MC-AC2",
+        "tests": [
+          "MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks"
+        ]
+      },
+      {
+        "text": "maxClicks <= 0 is rejected with 400",
+        "ac": "MC-AC3",
+        "tests": [
+          "MaxClicksIntegrationTest.java#rejectsNonPositiveMaxClicks"
+        ]
+      },
+      {
+        "text": "Raising maxClicks via PATCH re-enables an exhausted link",
+        "ac": "MC-AC4",
+        "tests": [
+          "MaxClicksIntegrationTest.java#raisingTheLimitReEnablesTheLink"
+        ]
+      }
+    ],
+    "uncovered": [],
+    "markdown": "# Test traceability matrix\n\n| AC | Criterion | Tests |\n|---|---|---|\n| MC-AC1 | A link created with maxClicks=1 redirects once and then returns 410 | MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks |\n| MC-AC2 | maxClicks is returned in the create/get response | MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks |\n| MC-AC3 | maxClicks <= 0 is rejected with 400 | MaxClicksIntegrationTest.java#rejectsNonPositiveMaxClicks |\n| MC-AC4 | Raising maxClicks via PATCH re-enables an exhausted link | MaxClicksIntegrationTest.java#raisingTheLimitReEnablesTheLink |\n"
+  }
+}

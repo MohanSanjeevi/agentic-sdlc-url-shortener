@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.3.5</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>com.example</groupId>
+    <artifactId>agentic-sdlc</artifactId>
+    <version>1.0.0</version>
+    <packaging>pom</packaging>
+    <name>agentic-sdlc</name>
+    <description>Agentic SDLC orchestration system applied to a Spring WebFlux URL shortener</description>
+
+    <properties>
+        <java.version>17</java.version>
+    </properties>
+
+    <!-- The target application (target-app/url-shortener) is intentionally NOT a module:
+         it is the repository the agents work on, built separately inside each run's sandbox. -->
+    <modules>
+        <module>sdlc-core</module>
+        <module>sdlc-api</module>
+    </modules>
+</project>

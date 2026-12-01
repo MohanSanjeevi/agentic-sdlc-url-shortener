@@ -1,0 +1,53 @@
+{
+  "endToEndLatencyMs": 332,
+  "humanWaitMs": 0,
+  "agentLatencyMs": 332,
+  "stageExecutions": 9,
+  "stageSuccesses": 7,
+  "stageFailures": 2,
+  "stageSuccessRate": 0.778,
+  "retries": 0,
+  "retryRate": 0.0,
+  "fallbacks": 1,
+  "rollbacks": 1,
+  "remediationCycles": 0,
+  "replans": 0,
+  "approvalsRequested": 2,
+  "approvalsRejected": 0,
+  "policyViolations": 0,
+  "incidentsRecovered": 0,
+  "incidentsUnrecovered": 1,
+  "mttrMs": null,
+  "stageLatency": {
+    "requirements": {
+      "p50Ms": 41,
+      "p95Ms": 41,
+      "count": 1
+    },
+    "codebase-index": {
+      "p50Ms": 98,
+      "p95Ms": 98,
+      "count": 1
+    },
+    "impact-analysis": {
+      "p50Ms": 50,
+      "p95Ms": 50,
+      "count": 1
+    },
+    "architecture": {
+      "p50Ms": 5,
+      "p95Ms": 5,
+      "count": 1
+    },
+    "planning": {
+      "p50Ms": 6,
+      "p95Ms": 6,
+      "count": 1
+    },
+    "impl": {
+      "p50Ms": 9,
+      "p95Ms": 21,
+      "count": 4
+    }
+  }
+}

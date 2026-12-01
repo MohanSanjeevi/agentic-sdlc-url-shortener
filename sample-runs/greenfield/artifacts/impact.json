@@ -1,0 +1,87 @@
+{
+  "key": "impact",
+  "version": 1,
+  "producedBy": "impact-analysis",
+  "createdAt": "2026-12-01T16:30:19.016615881Z",
+  "hash": "98afc1f30b4f",
+  "derivedFrom": [
+    "requirements@v1",
+    "codebase-index@v1"
+  ],
+  "data": {
+    "perIntent": [
+      {
+        "intent": "LINK_HEALTH",
+        "impactedClasses": [
+          "ShortUrlRepository",
+          "UrlService"
+        ],
+        "dependents": [
+          "ClickEventBuffer",
+          "ClickBufferHealthIndicator",
+          "RedirectController",
+          "AnalyticsService",
+          "UrlController"
+        ],
+        "callSites": [
+          "src/main/java/com/example/urlshortener/analytics/AnalyticsService.java:38  `findOrThrow(`",
+          "src/main/java/com/example/urlshortener/service/UrlService.java:156  `findOrThrow(`",
+          "src/main/java/com/example/urlshortener/service/UrlService.java:177  `findOrThrow(`",
+          "src/main/java/com/example/urlshortener/service/UrlService.java:239  `findOrThrow(`"
+        ],
+        "apiChanges": [
+          "NEW GET /api/v1/urls/{code}/health",
+          "NEW POST /api/v1/urls/{code}/health/check",
+          "NEW GET /api/v1/link-health/report"
+        ],
+        "schemaChange": true,
+        "expectedPolicyAction": "REQUIRE_APPROVAL"
+      }
+    ],
+    "filesModified": [
+      "src/main/resources/schema.sql",
+      "README.md"
+    ],
+    "filesCreated": [
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java",
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java",
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java",
+      "docs/features/link-health.md"
+    ],
+    "blastRadius": [
+      "ClickEventBuffer",
+      "ClickBufferHealthIndicator",
+      "RedirectController",
+      "AnalyticsService",
+      "UrlController"
+    ],
+    "dataFlows": [
+      "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ShortUrlRepository → [short_url]",
+      "RedirectController → UrlService → ClickEventRepository → [click_event]",
+      "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ClickEventRepository → [click_event]"
+    ],
+    "schemaChange": true,
+    "publicApiChange": true,
+    "crossIntentConflicts": [],
+    "infeasibleChanges": [],
+    "feasible": true,
+    "expectedPolicyFindings": [
+      {
+        "rule": "CHG-001-protected-path",
+        "category": "change-control",
+        "action": "REQUIRE_APPROVAL",
+        "risk": "HIGH",
+        "path": "src/main/resources/schema.sql",
+        "message": "Protected file (schema / build / runtime config) requires human approval"
+      }
+    ],
+    "riskLevel": "HIGH",
+    "markdown": "# Impact analysis\n\n**Risk:** HIGH · schema change: true · public API change: true · feasible: true\n\n## LINK_HEALTH\n\n- Impacted: [ShortUrlRepository, UrlService]\n- Dependents (blast radius): [ClickEventBuffer, ClickBufferHealthIndicator, RedirectController, AnalyticsService, UrlController]\n- API changes: [NEW GET /api/v1/urls/{code}/health, NEW POST /api/v1/urls/{code}/health/check, NEW GET /api/v1/link-health/report]\n- Expected policy action: REQUIRE_APPROVAL\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/analytics/AnalyticsService.java:38  `findOrThrow(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:156  `findOrThrow(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:177  `findOrThrow(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:239  `findOrThrow(`\n\n## Data flows touched\n\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n\n## Files\n\n- Modified: [src/main/resources/schema.sql, README.md]\n- Created: [src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java, src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java, src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java, src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java, docs/features/link-health.md]\n"
+  }
+}

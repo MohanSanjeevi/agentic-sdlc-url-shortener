@@ -1,0 +1,66 @@
+flowchart TD
+  requirements["requirements<br/><small>SUCCEEDED</small>"]
+  codebase_index["codebase-index<br/><small>SUCCEEDED</small>"]
+  impact_analysis["impact-analysis<br/><small>SUCCEEDED</small>"]
+  architecture["architecture<br/><small>SUCCEEDED</small>"]
+  planning["planning<br/><small>SUCCEEDED</small>"]
+  tests["tests<br/><small>SUCCEEDED</small>"]
+  docs["docs<br/><small>SUCCEEDED</small>"]
+  validation["validation<br/><small>SUCCEEDED</small>"]
+  release_readiness["release-readiness<br/><small>SUCCEEDED</small>"]
+  summary["summary<br/><small>SUCCEEDED</small>"]
+  impl_TP_T1["impl:TP-T1<br/><small>SUCCEEDED</small>"]
+  impl_TP_T2["impl:TP-T2<br/><small>SUCCEEDED</small>"]
+  impl_TP_T3["impl:TP-T3<br/><small>SUCCEEDED</small>"]
+  impl_NC_T1["impl:NC-T1<br/><small>SUCCEEDED</small>"]
+  impl_SG_T1["impl:SG-T1<br/><small>SUCCEEDED</small>"]
+  requirements --> impact_analysis
+  codebase_index --> impact_analysis
+  impact_analysis --> architecture
+  architecture --> planning
+  planning --> tests
+  impl_SG_T1 --> tests
+  impl_TP_T1 --> tests
+  impl_TP_T2 --> tests
+  impl_TP_T3 --> tests
+  impl_NC_T1 --> tests
+  planning --> docs
+  impl_SG_T1 --> docs
+  impl_TP_T1 --> docs
+  impl_TP_T2 --> docs
+  impl_TP_T3 --> docs
+  impl_NC_T1 --> docs
+  tests --> validation
+  docs --> validation
+  validation -. remediate .-> impl_TP_T1
+  validation -. remediate .-> impl_TP_T2
+  validation -. remediate .-> impl_TP_T3
+  validation -. remediate .-> impl_NC_T1
+  validation -. remediate .-> impl_SG_T1
+  validation --> release_readiness
+  release_readiness --> summary
+  planning --> impl_TP_T1
+  planning --> impl_TP_T2
+  planning --> impl_TP_T3
+  impl_TP_T1 --> impl_TP_T3
+  impl_TP_T2 --> impl_TP_T3
+  planning --> impl_NC_T1
+  planning --> impl_SG_T1
+  classDef ok fill:#d3f9d8,stroke:#2b8a3e;
+  classDef bad fill:#ffe3e3,stroke:#c92a2a;
+  classDef wait fill:#fff3bf,stroke:#e67700;
+  class requirements ok;
+  class codebase_index ok;
+  class impact_analysis ok;
+  class architecture ok;
+  class planning ok;
+  class tests ok;
+  class docs ok;
+  class validation ok;
+  class release_readiness ok;
+  class summary ok;
+  class impl_TP_T1 ok;
+  class impl_TP_T2 ok;
+  class impl_TP_T3 ok;
+  class impl_NC_T1 ok;
+  class impl_SG_T1 ok;

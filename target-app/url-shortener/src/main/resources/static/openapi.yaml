@@ -1,0 +1,463 @@
+openapi: 3.0.3
+info:
+  title: URL Shortener API
+  version: 1.0.0
+  description: |
+    Reactive URL shortener (Spring Boot 3 WebFlux + R2DBC) with click analytics and reliability features.
+
+    **Quick start in this page:** open *Short URLs → POST /api/v1/urls*, click **Try it out**, then **Execute**.
+    Copy the `code` from the response and use it in the other operations.
+
+    **Notes**
+    * Errors use RFC 7807 `application/problem+json`; validation errors include an `errors` map per field.
+    * Every response carries `X-Request-Id`. Rate-limited responses (`429`) carry `Retry-After`.
+    * Rate limits per client IP: writes 30/min, API reads 120/min, redirects 300/min.
+    * The redirect endpoint (`GET /{code}`) returns `302` to an external site; browsers follow it, so "Try it out"
+      may show *Failed to fetch* (CORS on the destination). Use `curl -i http://localhost:8080/{code}` to see the 302.
+    * Operations tagged **Agent-built** exist only after you apply the changes produced by the agentic SDLC runs
+      (greenfield → link health, brownfield → `maxClicks`). On the baseline app they return 404 / are ignored.
+servers:
+  - url: /
+    description: This server
+  - url: http://localhost:8080
+    description: Local
+tags:
+  - name: Short URLs
+    description: Create, read, update and delete short links
+  - name: Redirect
+    description: The hot path. Resolves a code and redirects
+  - name: Analytics
+    description: Click analytics per link
+  - name: Operations
+    description: Health, metrics, Prometheus
+  - name: Agent-built
+    description: Features added by the agentic SDLC runs (apply the run's patch first)
+
+paths:
+  /api/v1/urls:
+    post:
+      tags: [Short URLs]
+      summary: Create a short URL
+      operationId: createUrl
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateUrlRequest' }
+            examples:
+              random:
+                summary: Random 7-character code
+                value: { url: "https://spring.io/projects/spring-boot" }
+              alias:
+                summary: Custom alias + 1 day TTL
+                value: { url: "https://docs.spring.io", customAlias: "spring-docs", ttlSeconds: 86400 }
+              expiresAt:
+                summary: Fixed expiry date
+                value: { url: "https://github.com", customAlias: "gh", expiresAt: "2030-01-01T00:00:00Z" }
+              maxClicks:
+                summary: "Agent-built: click limit (after brownfield run)"
+                value: { url: "https://example.com/promo", customAlias: "promo", maxClicks: 100 }
+              invalid:
+                summary: Invalid (returns 400)
+                value: { url: "ftp://example.com", customAlias: "x", ttlSeconds: -5 }
+      responses:
+        '201':
+          description: Created
+          headers:
+            Location: { schema: { type: string }, description: "/api/v1/urls/{code}" }
+            X-Request-Id: { $ref: '#/components/headers/X-Request-Id' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UrlResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    get:
+      tags: [Short URLs]
+      summary: List short URLs (paged, newest first)
+      operationId: listUrls
+      parameters:
+        - { name: page, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+        - { name: size, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+      responses:
+        '200':
+          description: One page of links
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PageOfUrls' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /api/v1/urls/bulk:
+    post:
+      tags: [Short URLs]
+      summary: Create up to 100 short URLs; each item succeeds or fails independently
+      operationId: bulkCreate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BulkCreateRequest' }
+            example:
+              items:
+                - { url: "https://github.com" }
+                - { url: "https://stackoverflow.com", expiresAt: "2030-01-01T00:00:00Z" }
+                - { url: "not-a-url" }
+      responses:
+        '200':
+          description: Per-item results
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BulkCreateResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /api/v1/urls/{code}:
+    parameters:
+      - $ref: '#/components/parameters/Code'
+    get:
+      tags: [Short URLs]
+      summary: Get link metadata (incl. lifetime click count)
+      operationId: getUrl
+      responses:
+        '200':
+          description: The link
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UrlResponse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Short URLs]
+      summary: Update target URL, active flag or expiry
+      operationId: updateUrl
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateUrlRequest' }
+            examples:
+              retarget:
+                summary: Change destination and expiry
+                value: { url: "https://docs.spring.io/spring-boot/index.html", expiresAt: "2030-12-31T23:59:59Z" }
+              disable:
+                summary: Disable (redirect returns 410)
+                value: { active: false }
+              enable:
+                summary: Re-enable
+                value: { active: true }
+              noExpiry:
+                summary: Remove expiry
+                value: { removeExpiry: true }
+              raiseLimit:
+                summary: "Agent-built: raise click limit"
+                value: { maxClicks: 500 }
+      responses:
+        '200':
+          description: Updated link
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UrlResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [Short URLs]
+      summary: Delete a link and its click history
+      operationId: deleteUrl
+      responses:
+        '204': { description: Deleted }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/urls/{code}/analytics:
+    parameters:
+      - $ref: '#/components/parameters/Code'
+    get:
+      tags: [Analytics]
+      summary: Click analytics for a period
+      operationId: analytics
+      parameters:
+        - { name: days, in: query, schema: { type: integer, minimum: 1, maximum: 365, default: 30 } }
+      responses:
+        '200':
+          description: Analytics
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AnalyticsResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /{code}:
+    get:
+      tags: [Redirect]
+      summary: Redirect to the original URL (records a click)
+      description: |
+        `302 Found` with `Location`. `404` unknown code, `410` disabled / expired / click limit reached.
+        Codes match `[A-Za-z0-9_-]{3,32}`. Try with curl: `curl -i http://localhost:8080/{code}`.
+      operationId: redirect
+      parameters:
+        - $ref: '#/components/parameters/Code'
+        - { name: Referer, in: header, required: false, schema: { type: string }, example: "https://www.linkedin.com/feed/" }
+      responses:
+        '302':
+          description: Redirect
+          headers:
+            Location: { schema: { type: string, format: uri } }
+            Cache-Control: { schema: { type: string, example: no-store } }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '410': { $ref: '#/components/responses/Gone' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /api/v1/urls/{code}/health:
+    parameters:
+      - $ref: '#/components/parameters/Code'
+    get:
+      tags: [Agent-built]
+      summary: "Latest destination health (greenfield run: link health monitoring)"
+      operationId: linkHealth
+      responses:
+        '200':
+          description: Health (status UNCHECKED when never probed)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LinkHealth' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/urls/{code}/health/check:
+    parameters:
+      - $ref: '#/components/parameters/Code'
+    post:
+      tags: [Agent-built]
+      summary: "Probe the destination now (greenfield run)"
+      operationId: linkHealthCheck
+      responses:
+        '200':
+          description: Probe result
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LinkHealth' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/v1/link-health/report:
+    get:
+      tags: [Agent-built]
+      summary: "Fleet health report (greenfield run)"
+      operationId: linkHealthReport
+      responses:
+        '200':
+          description: Totals per status and non-healthy codes
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total: { type: integer, example: 42 }
+                  byStatus: { type: object, additionalProperties: { type: integer }, example: { HEALTHY: 39, BROKEN: 2, UNREACHABLE: 1 } }
+                  brokenCodes: { type: array, items: { type: string }, example: ["aZ3kP9q", "old-promo"] }
+
+  /actuator/health:
+    get:
+      tags: [Operations]
+      summary: Health (DB, disk, analytics click buffer)
+      operationId: health
+      responses:
+        '200':
+          description: UP
+          content:
+            application/json:
+              schema: { type: object }
+  /actuator/metrics/{name}:
+    get:
+      tags: [Operations]
+      summary: One metric
+      operationId: metric
+      parameters:
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [shortener.redirects, shortener.urls.created, shortener.clicks.accepted, shortener.clicks.dropped,
+                   shortener.clicks.persisted, shortener.clicks.queue.size, shortener.ratelimit.rejected, cache.gets,
+                   http.server.requests]
+        - name: tag
+          in: query
+          required: false
+          schema: { type: string }
+          example: "cache:redirectCache"
+      responses:
+        '200': { description: Metric, content: { application/json: { schema: { type: object } } } }
+  /actuator/prometheus:
+    get:
+      tags: [Operations]
+      summary: Prometheus scrape endpoint
+      operationId: prometheus
+      responses:
+        '200': { description: Metrics in Prometheus text format, content: { text/plain: { schema: { type: string } } } }
+
+components:
+  parameters:
+    Code:
+      name: code
+      in: path
+      required: true
+      schema: { type: string, pattern: '^[A-Za-z0-9_-]{3,32}$' }
+      example: spring-docs
+  headers:
+    X-Request-Id:
+      description: Correlation id (echoed from the request or generated)
+      schema: { type: string }
+  responses:
+    BadRequest:
+      description: Validation error
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example:
+            type: about:blank
+            title: Bad Request
+            status: 400
+            detail: Validation failed
+            instance: /api/v1/urls
+            errors: { url: "url is required", customAlias: "customAlias must be 3-32 characters" }
+    NotFound:
+      description: Unknown code
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { type: about:blank, title: Not Found, status: 404, detail: "Short URL 'nope404' not found" }
+    Gone:
+      description: Disabled, expired or click limit reached
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { type: about:blank, title: Gone, status: 410, detail: "Short URL 'spring-docs' has expired" }
+    Conflict:
+      description: Custom alias already taken
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+          example: { type: about:blank, title: Conflict, status: 409, detail: "customAlias 'spring-docs' is already taken" }
+    TooManyRequests:
+      description: Rate limit exceeded
+      headers:
+        Retry-After: { schema: { type: integer }, description: Seconds to wait }
+        X-RateLimit-Limit: { schema: { type: integer } }
+        X-RateLimit-Remaining: { schema: { type: integer } }
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unavailable:
+      description: Storage slow or code space exhausted; retry
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+
+  schemas:
+    CreateUrlRequest:
+      type: object
+      required: [url]
+      properties:
+        url: { type: string, maxLength: 2048, description: "http/https only", example: "https://spring.io/projects/spring-boot" }
+        customAlias: { type: string, minLength: 3, maxLength: 32, pattern: '^[A-Za-z0-9_-]{3,32}$', description: "Reserved words (api, actuator, …) are rejected", example: spring }
+        ttlSeconds: { type: integer, format: int64, minimum: 1, description: "Mutually exclusive with expiresAt", example: 86400 }
+        expiresAt: { type: string, format: date-time, description: "Must be in the future", example: "2030-01-01T00:00:00Z" }
+        maxClicks: { type: integer, format: int64, minimum: 1, description: "Agent-built (brownfield run). Ignored by the baseline app" }
+    UpdateUrlRequest:
+      type: object
+      properties:
+        url: { type: string, maxLength: 2048 }
+        active: { type: boolean }
+        expiresAt: { type: string, format: date-time }
+        removeExpiry: { type: boolean }
+        maxClicks: { type: integer, format: int64, minimum: 1, description: "Agent-built (brownfield run)" }
+    BulkCreateRequest:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 1
+          maxItems: 100
+          items: { $ref: '#/components/schemas/CreateUrlRequest' }
+    UrlResponse:
+      type: object
+      properties:
+        code: { type: string, example: spring }
+        shortUrl: { type: string, example: "http://localhost:8080/spring" }
+        originalUrl: { type: string, example: "https://spring.io/projects/spring-boot" }
+        customAlias: { type: boolean }
+        active: { type: boolean }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time, nullable: true }
+        clickCount: { type: integer, format: int64 }
+        lastAccessedAt: { type: string, format: date-time, nullable: true }
+        maxClicks: { type: integer, format: int64, nullable: true, description: "Agent-built (brownfield run)" }
+    BulkItemResult:
+      type: object
+      properties:
+        index: { type: integer }
+        success: { type: boolean }
+        result: { $ref: '#/components/schemas/UrlResponse' }
+        error: { type: string, example: "Only http and https URLs are allowed" }
+    BulkCreateResponse:
+      type: object
+      properties:
+        succeeded: { type: integer }
+        failed: { type: integer }
+        results: { type: array, items: { $ref: '#/components/schemas/BulkItemResult' } }
+    PageOfUrls:
+      type: object
+      properties:
+        content: { type: array, items: { $ref: '#/components/schemas/UrlResponse' } }
+        page: { type: integer }
+        size: { type: integer }
+        totalElements: { type: integer, format: int64 }
+        totalPages: { type: integer }
+    NamedCount:
+      type: object
+      properties:
+        name: { type: string, example: www.linkedin.com }
+        clicks: { type: integer, format: int64 }
+    DailyCount:
+      type: object
+      properties:
+        date: { type: string, format: date }
+        clicks: { type: integer, format: int64 }
+    AnalyticsResponse:
+      type: object
+      properties:
+        code: { type: string }
+        originalUrl: { type: string }
+        lifetimeClicks: { type: integer, format: int64 }
+        lastAccessedAt: { type: string, format: date-time, nullable: true }
+        periodDays: { type: integer }
+        from: { type: string, format: date-time }
+        to: { type: string, format: date-time }
+        clicksInPeriod: { type: integer, format: int64 }
+        uniqueVisitorsInPeriod: { type: integer, format: int64 }
+        clicksByDay: { type: array, items: { $ref: '#/components/schemas/DailyCount' } }
+        topReferrers: { type: array, items: { $ref: '#/components/schemas/NamedCount' } }
+        browsers: { type: array, items: { $ref: '#/components/schemas/NamedCount' } }
+        operatingSystems: { type: array, items: { $ref: '#/components/schemas/NamedCount' } }
+        devices: { type: array, items: { $ref: '#/components/schemas/NamedCount' } }
+    LinkHealth:
+      type: object
+      properties:
+        code: { type: string }
+        status: { type: string, enum: [HEALTHY, BROKEN, UNREACHABLE, SKIPPED, UNCHECKED] }
+        httpStatus: { type: integer, nullable: true }
+        latencyMs: { type: integer, format: int64, nullable: true }
+        error: { type: string, nullable: true }
+        checkedAt: { type: string, format: date-time, nullable: true }
+        consecutiveFailures: { type: integer }
+    Problem:
+      type: object
+      description: RFC 7807 problem detail
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        errors: { type: object, additionalProperties: { type: string } }

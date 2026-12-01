@@ -1,0 +1,67 @@
+{
+  "key": "validation-report",
+  "version": 1,
+  "producedBy": "validation",
+  "createdAt": "2026-12-01T16:30:21.908997514Z",
+  "hash": "d49dd2a1b25c",
+  "derivedFrom": [
+    "plan@v2",
+    "test-matrix@v1",
+    "docs@v1"
+  ],
+  "data": {
+    "passed": true,
+    "buildMode": "PARSE",
+    "checks": [
+      {
+        "passed": true,
+        "details": "parsed 25 files",
+        "name": "java-syntax"
+      },
+      {
+        "details": "Skipped (build mode PARSE): run with --build maven to compile and execute the test suite",
+        "skipped": true,
+        "passed": true,
+        "name": "maven-build-and-tests"
+      },
+      {
+        "passed": true,
+        "details": "No blocking findings in added lines",
+        "name": "policy-rescan"
+      },
+      {
+        "passed": true,
+        "details": "Every acceptance criterion has at least one test",
+        "name": "acceptance-traceability"
+      },
+      {
+        "passed": true,
+        "details": "All planned tasks applied",
+        "name": "plan-completion"
+      },
+      {
+        "passed": true,
+        "details": "No conflict markers / agent TODOs",
+        "name": "hygiene"
+      }
+    ],
+    "changedFiles": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/changes/ambiguous-20261201-103020-985.md",
+      "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+      "src/main/java/com/example/urlshortener/config/AppProperties.java",
+      "src/main/java/com/example/urlshortener/service/UrlService.java",
+      "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+      "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+      "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+      "src/main/resources/application.yml",
+      "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java",
+      "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+      "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+      "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java"
+    ],
+    "blockingSummary": "",
+    "markdown": "# Validation report: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 25 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n"
+  }
+}

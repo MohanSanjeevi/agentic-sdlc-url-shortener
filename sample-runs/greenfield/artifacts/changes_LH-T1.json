@@ -1,0 +1,23 @@
+{
+  "key": "changes:LH-T1",
+  "version": 1,
+  "producedBy": "impl:LH-T1",
+  "createdAt": "2026-12-01T16:30:19.053127874Z",
+  "hash": "34d59c025e8e",
+  "derivedFrom": [
+    "plan@v1",
+    "design@v2"
+  ],
+  "data": {
+    "task": "LH-T1",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/resources/schema.sql"
+    ],
+    "operations": [
+      "APPEND src/main/resources/schema.sql"
+    ],
+    "policyVerdict": "REQUIRE_APPROVAL",
+    "attempt": 1
+  }
+}

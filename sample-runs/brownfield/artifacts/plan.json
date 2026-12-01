@@ -1,0 +1,80 @@
+{
+  "key": "plan",
+  "version": 1,
+  "producedBy": "planning",
+  "createdAt": "2026-12-01T16:30:19.956714109Z",
+  "hash": "e020dd93680c",
+  "derivedFrom": [
+    "requirements@v1",
+    "design@v1"
+  ],
+  "data": {
+    "tasks": [
+      {
+        "id": "MC-T1",
+        "intent": "MAX_CLICKS",
+        "title": "Schema + entity: max_clicks",
+        "files": [
+          "src/main/resources/schema.sql",
+          "src/main/java/com/example/urlshortener/domain/ShortUrl.java"
+        ],
+        "dependsOn": [],
+        "acceptance": [
+          "MC-AC1"
+        ],
+        "wave": 0
+      },
+      {
+        "id": "MC-T2",
+        "intent": "MAX_CLICKS",
+        "title": "API contract: DTO fields",
+        "files": [
+          "src/main/java/com/example/urlshortener/dto/Dtos.java"
+        ],
+        "dependsOn": [],
+        "acceptance": [
+          "MC-AC2",
+          "MC-AC3"
+        ],
+        "wave": 0
+      },
+      {
+        "id": "MC-T3",
+        "intent": "MAX_CLICKS",
+        "title": "Service: persist, update, enforce, expose",
+        "files": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "dependsOn": [
+          "MC-T1",
+          "MC-T2"
+        ],
+        "acceptance": [
+          "MC-AC1",
+          "MC-AC2",
+          "MC-AC4"
+        ],
+        "wave": 1
+      }
+    ],
+    "testTasks": [
+      "MC-T4"
+    ],
+    "docTasks": [
+      "MC-T5"
+    ],
+    "conflictEdges": [],
+    "parallelWaves": [
+      [
+        "MC-T1",
+        "MC-T2"
+      ],
+      [
+        "MC-T3"
+      ]
+    ],
+    "uncoveredAcceptance": [],
+    "params": {},
+    "markdown": "# Implementation plan\n\n| Task | Intent | Title | Depends on | Wave | AC |\n|---|---|---|---|---|---|\n| MC-T1 | MAX_CLICKS | Schema + entity: max_clicks | [] | 0 | [MC-AC1] |\n| MC-T2 | MAX_CLICKS | API contract: DTO fields | [] | 0 | [MC-AC2, MC-AC3] |\n| MC-T3 | MAX_CLICKS | Service: persist, update, enforce, expose | [MC-T1, MC-T2] | 1 | [MC-AC1, MC-AC2, MC-AC4] |\n\n**Parallel waves:** [[MC-T1, MC-T2], [MC-T3]]\n\n**Test tasks:** [MC-T4] · **Doc tasks:** [MC-T5]\n\n**Shared-file serialization:** []\n\n```mermaid\nflowchart LR\n  MC_T1[\"MC-T1: Schema + entity: max_clicks\"]\n  MC_T2[\"MC-T2: API contract: DTO fields\"]\n  MC_T3[\"MC-T3: Service: persist, update, enforce, expose\"]\n  MC_T1 --> MC_T3\n  MC_T2 --> MC_T3\n```\n"
+  }
+}

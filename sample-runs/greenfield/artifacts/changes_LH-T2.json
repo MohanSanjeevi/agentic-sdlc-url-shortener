@@ -1,0 +1,27 @@
+{
+  "key": "changes:LH-T2",
+  "version": 1,
+  "producedBy": "impl:LH-T2",
+  "createdAt": "2026-12-01T16:30:19.058362453Z",
+  "hash": "9fa0b97710e5",
+  "derivedFrom": [
+    "plan@v1",
+    "design@v2"
+  ],
+  "data": {
+    "task": "LH-T2",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java"
+    ],
+    "operations": [
+      "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+      "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+      "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

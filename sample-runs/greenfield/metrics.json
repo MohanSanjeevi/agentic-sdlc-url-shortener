@@ -1,0 +1,78 @@
+{
+  "endToEndLatencyMs": 724,
+  "humanWaitMs": 0,
+  "agentLatencyMs": 724,
+  "stageExecutions": 14,
+  "stageSuccesses": 14,
+  "stageFailures": 0,
+  "stageSuccessRate": 1.0,
+  "retries": 0,
+  "retryRate": 0.0,
+  "fallbacks": 0,
+  "rollbacks": 0,
+  "remediationCycles": 0,
+  "replans": 1,
+  "approvalsRequested": 4,
+  "approvalsRejected": 1,
+  "policyViolations": 0,
+  "incidentsRecovered": 0,
+  "incidentsUnrecovered": 0,
+  "mttrMs": null,
+  "stageLatency": {
+    "requirements": {
+      "p50Ms": 42,
+      "count": 1,
+      "p95Ms": 42
+    },
+    "codebase-index": {
+      "p50Ms": 98,
+      "count": 1,
+      "p95Ms": 98
+    },
+    "impact-analysis": {
+      "p50Ms": 44,
+      "count": 1,
+      "p95Ms": 44
+    },
+    "architecture": {
+      "p50Ms": 2,
+      "count": 1,
+      "p95Ms": 2
+    },
+    "planning": {
+      "p50Ms": 2,
+      "count": 1,
+      "p95Ms": 2
+    },
+    "impl": {
+      "p50Ms": 2,
+      "count": 4,
+      "p95Ms": 4
+    },
+    "docs": {
+      "p50Ms": 11,
+      "count": 1,
+      "p95Ms": 11
+    },
+    "tests": {
+      "p50Ms": 11,
+      "count": 1,
+      "p95Ms": 11
+    },
+    "validation": {
+      "p50Ms": 400,
+      "count": 1,
+      "p95Ms": 400
+    },
+    "release-readiness": {
+      "p50Ms": 31,
+      "count": 1,
+      "p95Ms": 31
+    },
+    "summary": {
+      "p50Ms": 2,
+      "count": 1,
+      "p95Ms": 2
+    }
+  }
+}

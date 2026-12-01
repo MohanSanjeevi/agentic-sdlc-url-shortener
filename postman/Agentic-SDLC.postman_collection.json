@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Agentic SDLC control plane (WebFlux)",
+    "description": "Start a run with approvals=api, then poll 'Pending approvals' and answer each checkpoint. The first pending approval id is saved to {{approvalId}} automatically. Clarifications take 'answers', other checkpoints take 'approved'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8090" },
+    { "key": "runId", "value": "" },
+    { "key": "approvalId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Start runs",
+      "item": [
+        {
+          "name": "List scenarios",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/scenarios", "host": ["{{baseUrl}}"], "path": ["api", "v1", "scenarios"] } }
+        },
+        {
+          "name": "Start AMBIGUOUS run (you are the human)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('202 Accepted', () => pm.response.to.have.status(202));",
+            "pm.collectionVariables.set('runId', pm.response.json().runId);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"scenario\": \"ambiguous\",\n  \"approvals\": \"api\",\n  \"autonomy\": \"GUARDED\",\n  \"build\": \"parse\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/runs", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs"] }
+          }
+        },
+        {
+          "name": "Start BROWNFIELD run with chaos (scripted reviewers)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.collectionVariables.set('runId', pm.response.json().runId);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"scenario\": \"brownfield\",\n  \"approvals\": \"scripted\",\n  \"build\": \"parse\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/runs", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs"] }
+          }
+        },
+        {
+          "name": "Start AD-HOC requirement",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.collectionVariables.set('runId', pm.response.json().runId);"
+          ]}}],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"requirement\": \"Add a per-link click limit (maxClicks) so marketing links stop after N clicks\",\n  \"type\": \"BROWNFIELD\",\n  \"title\": \"Click limits\",\n  \"approvals\": \"api\",\n  \"build\": \"parse\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/runs", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Human checkpoints",
+      "item": [
+        {
+          "name": "Pending approvals",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "const p = pm.response.json();",
+            "if (p.length) { pm.collectionVariables.set('approvalId', p[0].id); console.log(p[0].kind, p[0].summary); }"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/approvals", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "approvals"] } }
+        },
+        {
+          "name": "Answer clarification (ambiguous run)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"approver\": \"mohan\",\n  \"answers\": {\n    \"Q-SEC\": \"a,b\",\n    \"Q-PERF\": \"a; p99 < 50ms\",\n    \"Q-SCOPE\": \"c\"\n  }\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/approvals/{{approvalId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "approvals", "{{approvalId}}"] }
+          }
+        },
+        {
+          "name": "Approve",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"approved\": true,\n  \"approver\": \"mohan\",\n  \"comment\": \"Reviewed, looks good\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/approvals/{{approvalId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "approvals", "{{approvalId}}"] }
+          }
+        },
+        {
+          "name": "Reject with feedback",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"approved\": false,\n  \"approver\": \"mohan\",\n  \"comment\": \"Never probe private or cloud metadata addresses (SSRF).\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/approvals/{{approvalId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "approvals", "{{approvalId}}"] }
+          }
+        },
+        {
+          "name": "Pause run (kill switch)",
+          "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/pause", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "pause"] } }
+        }
+      ]
+    },
+    {
+      "name": "3. Observe & evidence",
+      "item": [
+        {
+          "name": "Run status (stages, pending approvals, metrics)",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}"] } }
+        },
+        {
+          "name": "Live audit stream (SSE)",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "text/event-stream" }], "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/events", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "events"] } }
+        },
+        {
+          "name": "Artifact: requirements",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/artifacts/requirements", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "artifacts", "requirements"] } }
+        },
+        {
+          "name": "Artifact: impact",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/artifacts/impact", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "artifacts", "impact"] } }
+        },
+        {
+          "name": "Artifact: design",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/artifacts/design", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "artifacts", "design"] } }
+        },
+        {
+          "name": "Artifact: plan",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/artifacts/plan", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "artifacts", "plan"] } }
+        },
+        {
+          "name": "Graph (Mermaid)",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/graph", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "graph"] } }
+        },
+        {
+          "name": "Diff",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/diff", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "diff"] } }
+        },
+        {
+          "name": "Final engineering summary",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/summary", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "summary"] } }
+        },
+        {
+          "name": "Verify audit chain",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('audit chain intact', () => pm.expect(pm.response.json().intact).to.eql(true));"
+          ]}}],
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs/{{runId}}/audit/verify", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs", "{{runId}}", "audit", "verify"] } }
+        },
+        {
+          "name": "Reliability report (all runs)",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/reliability", "host": ["{{baseUrl}}"], "path": ["api", "v1", "reliability"] } }
+        },
+        {
+          "name": "All runs",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/v1/runs", "host": ["{{baseUrl}}"], "path": ["api", "v1", "runs"] } }
+        }
+      ]
+    }
+  ]
+}

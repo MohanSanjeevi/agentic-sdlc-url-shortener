@@ -1,0 +1,103 @@
+{
+  "key": "plan",
+  "version": 1,
+  "producedBy": "planning",
+  "createdAt": "2026-12-01T16:30:19.034070275Z",
+  "hash": "f30399d88155",
+  "derivedFrom": [
+    "requirements@v1",
+    "design@v2"
+  ],
+  "data": {
+    "tasks": [
+      {
+        "id": "LH-T1",
+        "intent": "LINK_HEALTH",
+        "title": "Schema: link_health table",
+        "files": [
+          "src/main/resources/schema.sql"
+        ],
+        "dependsOn": [],
+        "acceptance": [
+          "LH-AC3"
+        ],
+        "wave": 0
+      },
+      {
+        "id": "LH-T2",
+        "intent": "LINK_HEALTH",
+        "title": "Domain + repository + classifier",
+        "files": [
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java"
+        ],
+        "dependsOn": [
+          "LH-T1"
+        ],
+        "acceptance": [
+          "LH-AC1"
+        ],
+        "wave": 1
+      },
+      {
+        "id": "LH-T3",
+        "intent": "LINK_HEALTH",
+        "title": "Prober / scheduler",
+        "files": [
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java"
+        ],
+        "dependsOn": [
+          "LH-T2"
+        ],
+        "acceptance": [
+          "LH-AC3"
+        ],
+        "wave": 2
+      },
+      {
+        "id": "LH-T4",
+        "intent": "LINK_HEALTH",
+        "title": "REST API",
+        "files": [
+          "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java"
+        ],
+        "dependsOn": [
+          "LH-T3"
+        ],
+        "acceptance": [
+          "LH-AC2",
+          "LH-AC3",
+          "LH-AC4"
+        ],
+        "wave": 3
+      }
+    ],
+    "testTasks": [
+      "LH-T5"
+    ],
+    "docTasks": [
+      "LH-T6"
+    ],
+    "conflictEdges": [],
+    "parallelWaves": [
+      [
+        "LH-T1"
+      ],
+      [
+        "LH-T2"
+      ],
+      [
+        "LH-T3"
+      ],
+      [
+        "LH-T4"
+      ]
+    ],
+    "uncoveredAcceptance": [],
+    "params": {
+      "ssrfGuard": true
+    },
+    "markdown": "# Implementation plan\n\n| Task | Intent | Title | Depends on | Wave | AC |\n|---|---|---|---|---|---|\n| LH-T1 | LINK_HEALTH | Schema: link_health table | [] | 0 | [LH-AC3] |\n| LH-T2 | LINK_HEALTH | Domain + repository + classifier | [LH-T1] | 1 | [LH-AC1] |\n| LH-T3 | LINK_HEALTH | Prober / scheduler | [LH-T2] | 2 | [LH-AC3] |\n| LH-T4 | LINK_HEALTH | REST API | [LH-T3] | 3 | [LH-AC2, LH-AC3, LH-AC4] |\n\n**Parallel waves:** [[LH-T1], [LH-T2], [LH-T3], [LH-T4]]\n\n**Test tasks:** [LH-T5] · **Doc tasks:** [LH-T6]\n\n**Shared-file serialization:** []\n\n```mermaid\nflowchart LR\n  LH_T1[\"LH-T1: Schema: link_health table\"]\n  LH_T2[\"LH-T2: Domain + repository + classifier\"]\n  LH_T1 --> LH_T2\n  LH_T3[\"LH-T3: Prober / scheduler\"]\n  LH_T2 --> LH_T3\n  LH_T4[\"LH-T4: REST API\"]\n  LH_T3 --> LH_T4\n```\n"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "key": "changes:MC-T3",
+  "version": 2,
+  "producedBy": "impl:MC-T3",
+  "createdAt": "2026-12-01T16:30:20.699205032Z",
+  "hash": "ed278fc75394",
+  "derivedFrom": [
+    "plan@v1",
+    "design@v1"
+  ],
+  "data": {
+    "task": "MC-T3",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/service/UrlService.java"
+    ],
+    "operations": [
+      "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+      "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+      "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+      "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+      "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+      "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

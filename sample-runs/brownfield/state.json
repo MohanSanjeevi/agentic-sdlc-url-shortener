@@ -1,0 +1,1653 @@
+{
+  "runId": "brownfield-20261201-103019-716",
+  "status": "COMPLETED",
+  "stopReason": null,
+  "savedAt": "2026-12-01T16:30:20.855238345Z",
+  "scenario": {
+    "id": "brownfield",
+    "type": "BROWNFIELD",
+    "title": "Per-link click limit (maxClicks) on the existing service",
+    "requirement": "Add an optional per-link click limit (maxClicks) to the existing URL shortener: once a link has been followed maxClicks times it must stop redirecting. The limit must be settable at creation and raisable via PATCH.",
+    "scriptedApprovals": [
+      {
+        "kind": "OUTPUT_REVIEW",
+        "stage": "architecture",
+        "decision": "APPROVE",
+        "approver": "tech-lead (scripted)",
+        "comment": "Option C accepted: eventual consistency of one flush interval is fine for this use case."
+      },
+      {
+        "kind": "PROTECTED_CHANGE",
+        "decision": "APPROVE",
+        "approver": "dba (scripted)",
+        "comment": "Nullable column via ADD COLUMN IF NOT EXISTS: approved."
+      },
+      {
+        "kind": "RELEASE_SIGNOFF",
+        "decision": "APPROVE",
+        "approver": "release-manager (scripted)",
+        "comment": "Approved after remediation cycle."
+      }
+    ],
+    "scriptedClarifications": {},
+    "events": [],
+    "chaos": [
+      "transient:impl:MC-T3",
+      "break-build:impl:MC-T3"
+    ]
+  },
+  "options": {
+    "targetRepo": "/home/claude/agentic-sdlc/target-app/url-shortener",
+    "runsDir": "/home/claude/agentic-sdlc/.sdlc/runs",
+    "autonomy": "GUARDED",
+    "buildMode": "PARSE",
+    "parallelism": 4,
+    "maxStageExecutions": 80,
+    "maxWallClockSeconds": 1800,
+    "haltAfterStage": null
+  },
+  "stages": {
+    "requirements": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "requirements-agent",
+      "startedAt": "2026-12-01T16:30:19.793794336Z",
+      "finishedAt": "2026-12-01T16:30:19.866036301Z",
+      "consumed": {},
+      "produced": {
+        "requirements": 1
+      }
+    },
+    "codebase-index": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "codebase-index-agent",
+      "startedAt": "2026-12-01T16:30:19.793790993Z",
+      "finishedAt": "2026-12-01T16:30:19.885880877Z",
+      "consumed": {},
+      "produced": {
+        "codebase-index": 1
+      }
+    },
+    "impact-analysis": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "impact-analysis-agent",
+      "startedAt": "2026-12-01T16:30:19.889564642Z",
+      "finishedAt": "2026-12-01T16:30:19.934274018Z",
+      "consumed": {
+        "requirements": 1,
+        "codebase-index": 1
+      },
+      "produced": {
+        "impact": 1
+      }
+    },
+    "architecture": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "architecture-agent",
+      "startedAt": "2026-12-01T16:30:19.938405481Z",
+      "finishedAt": "2026-12-01T16:30:19.946962874Z",
+      "consumed": {
+        "requirements": 1,
+        "impact": 1
+      },
+      "produced": {
+        "design": 1
+      }
+    },
+    "planning": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "planning-agent",
+      "startedAt": "2026-12-01T16:30:19.954247548Z",
+      "finishedAt": "2026-12-01T16:30:19.957424419Z",
+      "consumed": {
+        "requirements": 1,
+        "design": 1
+      },
+      "produced": {
+        "plan": 1
+      }
+    },
+    "tests": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "test-agent",
+      "startedAt": "2026-12-01T16:30:20.705348294Z",
+      "finishedAt": "2026-12-01T16:30:20.714130534Z",
+      "consumed": {
+        "plan": 1,
+        "requirements": 1
+      },
+      "produced": {
+        "test-matrix": 1
+      }
+    },
+    "docs": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "documentation-agent",
+      "startedAt": "2026-12-01T16:30:20.706219570Z",
+      "finishedAt": "2026-12-01T16:30:20.711459253Z",
+      "consumed": {
+        "plan": 1,
+        "design": 1,
+        "requirements": 1
+      },
+      "produced": {
+        "docs": 1
+      }
+    },
+    "validation": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "validation-agent",
+      "startedAt": "2026-12-01T16:30:20.716536038Z",
+      "finishedAt": "2026-12-01T16:30:20.800730705Z",
+      "consumed": {
+        "plan": 1,
+        "test-matrix": 1,
+        "docs": 1
+      },
+      "produced": {
+        "validation-report": 2
+      }
+    },
+    "release-readiness": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "release-readiness-agent",
+      "startedAt": "2026-12-01T16:30:20.804201472Z",
+      "finishedAt": "2026-12-01T16:30:20.821088883Z",
+      "consumed": {
+        "validation-report": 2,
+        "design": 1,
+        "impact": 1,
+        "plan": 1,
+        "test-matrix": 1
+      },
+      "produced": {
+        "release-readiness": 1
+      }
+    },
+    "summary": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "summary-agent",
+      "startedAt": "2026-12-01T16:30:20.823694382Z",
+      "finishedAt": "2026-12-01T16:30:20.830616188Z",
+      "consumed": {
+        "requirements": 1,
+        "design": 1,
+        "plan": 1,
+        "impact": 1,
+        "validation-report": 2,
+        "release-readiness": 1,
+        "test-matrix": 1
+      },
+      "produced": {
+        "summary": 1
+      }
+    },
+    "impl:MC-T1": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:19.966248230Z",
+      "finishedAt": "2026-12-01T16:30:19.982285853Z",
+      "consumed": {
+        "plan": 1,
+        "design": 1
+      },
+      "produced": {
+        "changes:MC-T1": 1
+      }
+    },
+    "impl:MC-T2": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:19.967003367Z",
+      "finishedAt": "2026-12-01T16:30:19.979080021Z",
+      "consumed": {
+        "plan": 1,
+        "design": 1
+      },
+      "produced": {
+        "changes:MC-T2": 1
+      }
+    },
+    "impl:MC-T3": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:20.685698587Z",
+      "finishedAt": "2026-12-01T16:30:20.701726557Z",
+      "consumed": {
+        "plan": 1,
+        "design": 1
+      },
+      "produced": {
+        "changes:MC-T3": 2
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "key": "requirements",
+      "version": 1,
+      "producedBy": "requirements",
+      "createdAt": "2026-12-01T16:30:19.858735222Z",
+      "hash": "0628c404a310",
+      "derivedFrom": [],
+      "data": {
+        "title": "Per-link click limit (maxClicks) on the existing service",
+        "type": "BROWNFIELD",
+        "originalText": "Add an optional per-link click limit (maxClicks) to the existing URL shortener: once a link has been followed maxClicks times it must stop redirecting. The limit must be settable at creation and raisable via PATCH.",
+        "amendments": [],
+        "normalizedProblem": "Deliver: Per-link maximum click limit.",
+        "intents": [
+          "MAX_CLICKS"
+        ],
+        "functional": [
+          {
+            "id": "FR-1",
+            "text": "POST /api/v1/urls accepts optional positive maxClicks",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "id": "FR-2",
+            "text": "PATCH /api/v1/urls/{code} can set/raise maxClicks",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "id": "FR-3",
+            "text": "Responses expose maxClicks",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "id": "FR-4",
+            "text": "Redirect returns 410 Gone once clickCount >= maxClicks",
+            "intent": "MAX_CLICKS"
+          }
+        ],
+        "nonFunctional": [
+          "No extra database round-trip for links without a limit (cache path unchanged)",
+          "Backward compatible: existing clients and rows unaffected (column nullable)"
+        ],
+        "acceptanceCriteria": [
+          {
+            "id": "MC-AC1",
+            "text": "A link created with maxClicks=1 redirects once and then returns 410",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "id": "MC-AC2",
+            "text": "maxClicks is returned in the create/get response",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "id": "MC-AC3",
+            "text": "maxClicks <= 0 is rejected with 400",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "id": "MC-AC4",
+            "text": "Raising maxClicks via PATCH re-enables an exhausted link",
+            "intent": "MAX_CLICKS"
+          }
+        ],
+        "assumptions": [
+          "Eventual consistency of the limit (one flush interval) is acceptable for marketing links"
+        ],
+        "outOfScope": [
+          "Per-visitor limits",
+          "Exact (transactional) enforcement"
+        ],
+        "ambiguity": {
+          "score": 0.0,
+          "vagueTerms": [],
+          "questions": [],
+          "answers": {},
+          "resolved": true
+        },
+        "markdown": "# Requirements: Per-link click limit (maxClicks) on the existing service\n\n**Original request:** Add an optional per-link click limit (maxClicks) to the existing URL shortener: once a link has been followed maxClicks times it must stop redirecting. The limit must be settable at creation and raisable via PATCH.\n\n**Normalized problem:** Deliver: Per-link maximum click limit.\n\n## Ambiguity (score 0.0)\n\nNo vague terms detected.\n\n\n## Functional requirements\n\n- FR-1 [MAX_CLICKS] POST /api/v1/urls accepts optional positive maxClicks\n- FR-2 [MAX_CLICKS] PATCH /api/v1/urls/{code} can set/raise maxClicks\n- FR-3 [MAX_CLICKS] Responses expose maxClicks\n- FR-4 [MAX_CLICKS] Redirect returns 410 Gone once clickCount >= maxClicks\n\n## Non-functional requirements\n\n- No extra database round-trip for links without a limit (cache path unchanged)\n- Backward compatible: existing clients and rows unaffected (column nullable)\n\n## Acceptance criteria\n\n- **MC-AC1** A link created with maxClicks=1 redirects once and then returns 410\n- **MC-AC2** maxClicks is returned in the create/get response\n- **MC-AC3** maxClicks <= 0 is rejected with 400\n- **MC-AC4** Raising maxClicks via PATCH re-enables an exhausted link\n\n## Assumptions\n\n- Eventual consistency of the limit (one flush interval) is acceptable for marketing links\n\n## Out of scope\n\n- Per-visitor limits\n- Exact (transactional) enforcement\n"
+      }
+    },
+    {
+      "key": "codebase-index",
+      "version": 1,
+      "producedBy": "codebase-index",
+      "createdAt": "2026-12-01T16:30:19.885360481Z",
+      "hash": "5512bfcdf2cd",
+      "derivedFrom": [],
+      "data": {
+        "javaFiles": 21,
+        "mainLoc": 1481,
+        "classes": [
+          {
+            "name": "UrlShortenerApplication",
+            "file": "src/main/java/com/example/urlshortener/UrlShortenerApplication.java",
+            "package": "com.example.urlshortener",
+            "kind": "class",
+            "role": "config",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "AnalyticsService",
+            "file": "src/main/java/com/example/urlshortener/analytics/AnalyticsService.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "service",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ShortUrl",
+              "ApiException",
+              "UrlService"
+            ]
+          },
+          {
+            "name": "ClickBufferHealthIndicator",
+            "file": "src/main/java/com/example/urlshortener/analytics/ClickBufferHealthIndicator.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "health",
+            "endpoints": [],
+            "dependsOn": [
+              "ClickEventBuffer"
+            ]
+          },
+          {
+            "name": "ClickEventBuffer",
+            "file": "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ClickEvent",
+              "ClickEventRepository",
+              "ShortUrlRepository",
+              "ClientInfo"
+            ]
+          },
+          {
+            "name": "AppProperties",
+            "file": "src/main/java/com/example/urlshortener/config/AppProperties.java",
+            "package": "com.example.urlshortener.config",
+            "kind": "record",
+            "role": "config",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ClickEvent",
+            "file": "src/main/java/com/example/urlshortener/domain/ClickEvent.java",
+            "package": "com.example.urlshortener.domain",
+            "kind": "class",
+            "role": "entity",
+            "table": "click_event",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ShortUrl",
+            "file": "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+            "package": "com.example.urlshortener.domain",
+            "kind": "class",
+            "role": "entity",
+            "table": "short_url",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "Dtos",
+            "file": "src/main/java/com/example/urlshortener/dto/Dtos.java",
+            "package": "com.example.urlshortener.dto",
+            "kind": "class",
+            "role": "dto",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ApiException",
+            "file": "src/main/java/com/example/urlshortener/exception/ApiException.java",
+            "package": "com.example.urlshortener.exception",
+            "kind": "class",
+            "role": "util",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "GlobalExceptionHandler",
+            "file": "src/main/java/com/example/urlshortener/exception/GlobalExceptionHandler.java",
+            "package": "com.example.urlshortener.exception",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [],
+            "dependsOn": [
+              "ApiException"
+            ]
+          },
+          {
+            "name": "ClickEventRepository",
+            "file": "src/main/java/com/example/urlshortener/repository/ClickEventRepository.java",
+            "package": "com.example.urlshortener.repository",
+            "kind": "interface",
+            "role": "repository",
+            "entity": "ClickEvent",
+            "endpoints": [],
+            "dependsOn": [
+              "ClickEvent"
+            ]
+          },
+          {
+            "name": "ShortUrlRepository",
+            "file": "src/main/java/com/example/urlshortener/repository/ShortUrlRepository.java",
+            "package": "com.example.urlshortener.repository",
+            "kind": "interface",
+            "role": "repository",
+            "entity": "ShortUrl",
+            "endpoints": [],
+            "dependsOn": [
+              "ShortUrl"
+            ]
+          },
+          {
+            "name": "UrlService",
+            "file": "src/main/java/com/example/urlshortener/service/UrlService.java",
+            "package": "com.example.urlshortener.service",
+            "kind": "class",
+            "role": "service",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ShortUrl",
+              "ApiException",
+              "ClickEventRepository",
+              "ShortUrlRepository",
+              "CodeGenerator",
+              "UrlValidator"
+            ]
+          },
+          {
+            "name": "ClientInfo",
+            "file": "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "util",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "CodeGenerator",
+            "file": "src/main/java/com/example/urlshortener/util/CodeGenerator.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties"
+            ]
+          },
+          {
+            "name": "UrlValidator",
+            "file": "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ApiException"
+            ]
+          },
+          {
+            "name": "RateLimitFilter",
+            "file": "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "filter",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ClientInfo"
+            ]
+          },
+          {
+            "name": "RedirectController",
+            "file": "src/main/java/com/example/urlshortener/web/RedirectController.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [
+              {
+                "method": "GET",
+                "path": "/{code:[A-Za-z0-9_-]{3,32}}",
+                "handler": "RedirectController.redirect"
+              },
+              {
+                "method": "GET",
+                "path": "/",
+                "handler": "RedirectController.home"
+              }
+            ],
+            "dependsOn": [
+              "ClickEventBuffer",
+              "AppProperties",
+              "UrlService"
+            ]
+          },
+          {
+            "name": "RequestIdFilter",
+            "file": "src/main/java/com/example/urlshortener/web/RequestIdFilter.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "filter",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "UrlController",
+            "file": "src/main/java/com/example/urlshortener/web/UrlController.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [
+              {
+                "method": "POST",
+                "path": "/api/v1/urls",
+                "handler": "UrlController.create"
+              },
+              {
+                "method": "POST",
+                "path": "/api/v1/urls/bulk",
+                "handler": "UrlController.bulkCreate"
+              },
+              {
+                "method": "GET",
+                "path": "/api/v1/urls",
+                "handler": "UrlController.list"
+              },
+              {
+                "method": "GET",
+                "path": "/api/v1/urls/{code}",
+                "handler": "UrlController.get"
+              },
+              {
+                "method": "PATCH",
+                "path": "/api/v1/urls/{code}",
+                "handler": "UrlController.update"
+              },
+              {
+                "method": "DELETE",
+                "path": "/api/v1/urls/{code}",
+                "handler": "UrlController.delete"
+              },
+              {
+                "method": "GET",
+                "path": "/api/v1/urls/{code}/analytics",
+                "handler": "UrlController.analytics"
+              }
+            ],
+            "dependsOn": [
+              "AnalyticsService",
+              "UrlService"
+            ]
+          }
+        ],
+        "dependencyEdges": [
+          [
+            "AnalyticsService",
+            "AppProperties"
+          ],
+          [
+            "AnalyticsService",
+            "ShortUrl"
+          ],
+          [
+            "AnalyticsService",
+            "ApiException"
+          ],
+          [
+            "AnalyticsService",
+            "UrlService"
+          ],
+          [
+            "ClickBufferHealthIndicator",
+            "ClickEventBuffer"
+          ],
+          [
+            "ClickEventBuffer",
+            "AppProperties"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClickEvent"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClickEventRepository"
+          ],
+          [
+            "ClickEventBuffer",
+            "ShortUrlRepository"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClientInfo"
+          ],
+          [
+            "GlobalExceptionHandler",
+            "ApiException"
+          ],
+          [
+            "ClickEventRepository",
+            "ClickEvent"
+          ],
+          [
+            "ShortUrlRepository",
+            "ShortUrl"
+          ],
+          [
+            "UrlService",
+            "AppProperties"
+          ],
+          [
+            "UrlService",
+            "ShortUrl"
+          ],
+          [
+            "UrlService",
+            "ApiException"
+          ],
+          [
+            "UrlService",
+            "ClickEventRepository"
+          ],
+          [
+            "UrlService",
+            "ShortUrlRepository"
+          ],
+          [
+            "UrlService",
+            "CodeGenerator"
+          ],
+          [
+            "UrlService",
+            "UrlValidator"
+          ],
+          [
+            "CodeGenerator",
+            "AppProperties"
+          ],
+          [
+            "UrlValidator",
+            "AppProperties"
+          ],
+          [
+            "UrlValidator",
+            "ApiException"
+          ],
+          [
+            "RateLimitFilter",
+            "AppProperties"
+          ],
+          [
+            "RateLimitFilter",
+            "ClientInfo"
+          ],
+          [
+            "RedirectController",
+            "ClickEventBuffer"
+          ],
+          [
+            "RedirectController",
+            "AppProperties"
+          ],
+          [
+            "RedirectController",
+            "UrlService"
+          ],
+          [
+            "UrlController",
+            "AnalyticsService"
+          ],
+          [
+            "UrlController",
+            "UrlService"
+          ]
+        ],
+        "endpoints": [
+          {
+            "method": "GET",
+            "path": "/{code:[A-Za-z0-9_-]{3,32}}",
+            "handler": "RedirectController.redirect"
+          },
+          {
+            "method": "GET",
+            "path": "/",
+            "handler": "RedirectController.home"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/urls",
+            "handler": "UrlController.create"
+          },
+          {
+            "method": "POST",
+            "path": "/api/v1/urls/bulk",
+            "handler": "UrlController.bulkCreate"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/urls",
+            "handler": "UrlController.list"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/urls/{code}",
+            "handler": "UrlController.get"
+          },
+          {
+            "method": "PATCH",
+            "path": "/api/v1/urls/{code}",
+            "handler": "UrlController.update"
+          },
+          {
+            "method": "DELETE",
+            "path": "/api/v1/urls/{code}",
+            "handler": "UrlController.delete"
+          },
+          {
+            "method": "GET",
+            "path": "/api/v1/urls/{code}/analytics",
+            "handler": "UrlController.analytics"
+          }
+        ],
+        "tables": [
+          {
+            "columns": [
+              "id",
+              "code",
+              "original_url",
+              "custom_alias",
+              "active",
+              "created_at",
+              "updated_at",
+              "expires_at",
+              "click_count",
+              "last_accessed_at"
+            ],
+            "name": "short_url"
+          },
+          {
+            "columns": [
+              "id",
+              "code",
+              "clicked_at",
+              "ip_hash",
+              "referrer",
+              "browser",
+              "os",
+              "device_type"
+            ],
+            "name": "click_event"
+          }
+        ],
+        "configKeys": [
+          "server.port",
+          "server.shutdown",
+          "spring.application.name",
+          "spring.lifecycle.timeout-per-shutdown-phase",
+          "spring.r2dbc.url",
+          "spring.r2dbc.username",
+          "spring.r2dbc.pool.initial-size",
+          "spring.r2dbc.pool.max-size",
+          "spring.r2dbc.pool.max-idle-time",
+          "spring.r2dbc.pool.validation-query",
+          "spring.sql.init.mode",
+          "spring.jackson.default-property-inclusion",
+          "app.base-url",
+          "app.code-length",
+          "app.redirect-status",
+          "app.db-timeout",
+          "app.rate-limit.enabled",
+          "app.rate-limit.write-per-minute",
+          "app.rate-limit.read-per-minute",
+          "app.rate-limit.redirect-per-minute",
+          "app.cache.max-size",
+          "app.cache.ttl",
+          "app.analytics.queue-capacity",
+          "app.analytics.batch-size",
+          "app.analytics.flush-interval",
+          "app.analytics.ip-salt",
+          "management.endpoints.web.exposure.include",
+          "management.endpoint.health.show-details",
+          "management.metrics.tags.application",
+          "logging.level.com.example.urlshortener",
+          "springdoc.api-docs.path",
+          "springdoc.swagger-ui.path",
+          "springdoc.swagger-ui.urls-primary-name",
+          "springdoc.swagger-ui.urls.url",
+          "springdoc.swagger-ui.urls.url",
+          "springdoc.swagger-ui.try-it-out-enabled",
+          "springdoc.swagger-ui.display-request-duration",
+          "springdoc.swagger-ui.operations-sorter"
+        ],
+        "testFiles": [
+          "src/test/java/com/example/urlshortener/UrlShortenerIntegrationTest.java"
+        ],
+        "markdown": "# Codebase index\n\n21 Java files, 1481 main LOC, 20 types.\n\n## Types\n\n| Type | Role | Depends on |\n|---|---|---|\n| `UrlShortenerApplication` | config |  |\n| `AnalyticsService` | service | AppProperties, ShortUrl, ApiException, UrlService |\n| `ClickBufferHealthIndicator` | health | ClickEventBuffer |\n| `ClickEventBuffer` | component | AppProperties, ClickEvent, ClickEventRepository, ShortUrlRepository, ClientInfo |\n| `AppProperties` | config |  |\n| `ClickEvent` | entity |  |\n| `ShortUrl` | entity |  |\n| `Dtos` | dto |  |\n| `ApiException` | util |  |\n| `GlobalExceptionHandler` | controller | ApiException |\n| `ClickEventRepository` | repository | ClickEvent |\n| `ShortUrlRepository` | repository | ShortUrl |\n| `UrlService` | service | AppProperties, ShortUrl, ApiException, ClickEventRepository, ShortUrlRepository, CodeGenerator, UrlValidator |\n| `ClientInfo` | util |  |\n| `CodeGenerator` | component | AppProperties |\n| `UrlValidator` | component | AppProperties, ApiException |\n| `RateLimitFilter` | filter | AppProperties, ClientInfo |\n| `RedirectController` | controller | ClickEventBuffer, AppProperties, UrlService |\n| `RequestIdFilter` | filter |  |\n| `UrlController` | controller | AnalyticsService, UrlService |\n\n## Endpoints\n\n- `GET /{code:[A-Za-z0-9_-]{3,32}}` → RedirectController.redirect\n- `GET /` → RedirectController.home\n- `POST /api/v1/urls` → UrlController.create\n- `POST /api/v1/urls/bulk` → UrlController.bulkCreate\n- `GET /api/v1/urls` → UrlController.list\n- `GET /api/v1/urls/{code}` → UrlController.get\n- `PATCH /api/v1/urls/{code}` → UrlController.update\n- `DELETE /api/v1/urls/{code}` → UrlController.delete\n- `GET /api/v1/urls/{code}/analytics` → UrlController.analytics\n\n## Tables\n\n- `short_url` [id, code, original_url, custom_alias, active, created_at, updated_at, expires_at, click_count, last_accessed_at]\n- `click_event` [id, code, clicked_at, ip_hash, referrer, browser, os, device_type]\n"
+      }
+    },
+    {
+      "key": "impact",
+      "version": 1,
+      "producedBy": "impact-analysis",
+      "createdAt": "2026-12-01T16:30:19.933543310Z",
+      "hash": "b9383e41ddf4",
+      "derivedFrom": [
+        "requirements@v1",
+        "codebase-index@v1"
+      ],
+      "data": {
+        "perIntent": [
+          {
+            "intent": "MAX_CLICKS",
+            "impactedClasses": [
+              "ShortUrl",
+              "Dtos",
+              "UrlService",
+              "ClickEventBuffer",
+              "RedirectController"
+            ],
+            "dependents": [
+              "AnalyticsService",
+              "ShortUrlRepository",
+              "UrlController",
+              "ClickBufferHealthIndicator"
+            ],
+            "callSites": [
+              "src/main/java/com/example/urlshortener/service/UrlService.java:246  `new UrlResponse(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:116  `new Prepared(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:221  `redirectCache.put(`"
+            ],
+            "apiChanges": [
+              "CHANGED POST /api/v1/urls: optional field maxClicks",
+              "CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks",
+              "CHANGED UrlResponse: new field maxClicks",
+              "CHANGED GET /{code}: 410 when click limit reached"
+            ],
+            "schemaChange": true,
+            "expectedPolicyAction": "REQUIRE_APPROVAL"
+          }
+        ],
+        "filesModified": [
+          "src/main/resources/schema.sql",
+          "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+          "src/main/java/com/example/urlshortener/dto/Dtos.java",
+          "src/main/java/com/example/urlshortener/service/UrlService.java",
+          "README.md"
+        ],
+        "filesCreated": [
+          "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+        ],
+        "blastRadius": [
+          "AnalyticsService",
+          "ShortUrlRepository",
+          "UrlController",
+          "ClickBufferHealthIndicator"
+        ],
+        "dataFlows": [
+          "RedirectController → UrlService → ShortUrl",
+          "UrlController → AnalyticsService → ShortUrl",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]",
+          "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]"
+        ],
+        "schemaChange": true,
+        "publicApiChange": true,
+        "crossIntentConflicts": [],
+        "infeasibleChanges": [],
+        "feasible": true,
+        "expectedPolicyFindings": [
+          {
+            "rule": "CHG-001-protected-path",
+            "category": "change-control",
+            "action": "REQUIRE_APPROVAL",
+            "risk": "HIGH",
+            "path": "src/main/resources/schema.sql",
+            "message": "Protected file (schema / build / runtime config) requires human approval"
+          }
+        ],
+        "riskLevel": "HIGH",
+        "markdown": "# Impact analysis\n\n**Risk:** HIGH · schema change: true · public API change: true · feasible: true\n\n## MAX_CLICKS\n\n- Impacted: [ShortUrl, Dtos, UrlService, ClickEventBuffer, RedirectController]\n- Dependents (blast radius): [AnalyticsService, ShortUrlRepository, UrlController, ClickBufferHealthIndicator]\n- API changes: [CHANGED POST /api/v1/urls: optional field maxClicks, CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks, CHANGED UrlResponse: new field maxClicks, CHANGED GET /{code}: 410 when click limit reached]\n- Expected policy action: REQUIRE_APPROVAL\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/service/UrlService.java:246  `new UrlResponse(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:116  `new Prepared(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:221  `redirectCache.put(`\n\n## Data flows touched\n\n- RedirectController → UrlService → ShortUrl\n- UrlController → AnalyticsService → ShortUrl\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n\n## Files\n\n- Modified: [src/main/resources/schema.sql, src/main/java/com/example/urlshortener/domain/ShortUrl.java, src/main/java/com/example/urlshortener/dto/Dtos.java, src/main/java/com/example/urlshortener/service/UrlService.java, README.md]\n- Created: [src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java]\n"
+      }
+    },
+    {
+      "key": "design",
+      "version": 1,
+      "producedBy": "architecture",
+      "createdAt": "2026-12-01T16:30:19.942326576Z",
+      "hash": "da840a3f7d7e",
+      "derivedFrom": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "data": {
+        "intents": [
+          "MAX_CLICKS"
+        ],
+        "params": {},
+        "components": [
+          {
+            "component": "domain.ShortUrl (+maxClicks, isClickLimitReached)",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "component": "dto.Dtos (request/response fields)",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "component": "service.UrlService (prepare/update/resolve/toResponse, cache bypass)",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "component": "schema: short_url.max_clicks",
+            "intent": "MAX_CLICKS"
+          }
+        ],
+        "apiChanges": [
+          {
+            "change": "CHANGED POST /api/v1/urls: optional field maxClicks",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "change": "CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "change": "CHANGED UrlResponse: new field maxClicks",
+            "intent": "MAX_CLICKS"
+          },
+          {
+            "change": "CHANGED GET /{code}: 410 when click limit reached",
+            "intent": "MAX_CLICKS"
+          }
+        ],
+        "schemaChanges": [
+          "MAX_CLICKS: additive schema change (see tasks)"
+        ],
+        "adrs": [
+          {
+            "id": "ADR-MC-1",
+            "intent": "MAX_CLICKS",
+            "title": "Enforce the limit from the persisted click_count, bypassing the redirect cache for limited links",
+            "context": "Impact analysis found that (a) the redirect cache stores ShortUrl entities whose clickCount is stale, and (b) ClickEventBuffer persists counts asynchronously in batches (flush interval 1s).",
+            "options": [
+              "A: check the cached entity (fast, but never sees new clicks: limit never enforced)",
+              "B: synchronous atomic UPDATE ... WHERE click_count < max_clicks on every redirect (exact, adds a write to the hot path)",
+              "C: do not cache limited links; check the DB count, which is eventually consistent within one flush interval"
+            ],
+            "decision": "C: limited links are read from the database on each redirect; unlimited links keep the cache path",
+            "consequences": "Limit may be overshot by the clicks of one flush interval under burst load (documented). Unlimited links pay nothing. Option B remains the upgrade path if exactness is required."
+          }
+        ],
+        "risks": [
+          {
+            "impact": "LOW",
+            "likelihood": "MEDIUM",
+            "id": "R-MC-1",
+            "mitigation": "Documented; option B (atomic conditional update) if exactness becomes a requirement",
+            "risk": "Overshoot of the limit by up to one flush interval of clicks"
+          },
+          {
+            "impact": "MEDIUM",
+            "likelihood": "LOW",
+            "id": "R-MC-2",
+            "mitigation": "ALTER TABLE ... ADD COLUMN IF NOT EXISTS, nullable, no backfill",
+            "risk": "Schema migration on existing data"
+          },
+          {
+            "impact": "MEDIUM",
+            "likelihood": "MEDIUM",
+            "id": "R-MC-3",
+            "mitigation": "Impact analysis enumerates every call site; all updated in the same change set",
+            "risk": "Public record constructors changed (UrlResponse/requests)"
+          },
+          {
+            "impact": "MEDIUM",
+            "likelihood": "LOW",
+            "id": "R-X-2",
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "risk": "Code drift between analysis and implementation"
+          }
+        ],
+        "riskLevel": "HIGH",
+        "dataFlows": [
+          "RedirectController → UrlService → ShortUrl",
+          "UrlController → AnalyticsService → ShortUrl",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]",
+          "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]"
+        ],
+        "markdown": "# Design\n\n**Risk level:** HIGH · **Parameters:** {}\n\n## Components\n\n- [MAX_CLICKS] domain.ShortUrl (+maxClicks, isClickLimitReached)\n- [MAX_CLICKS] dto.Dtos (request/response fields)\n- [MAX_CLICKS] service.UrlService (prepare/update/resolve/toResponse, cache bypass)\n- [MAX_CLICKS] schema: short_url.max_clicks\n\n## API / contract changes\n\n- CHANGED POST /api/v1/urls: optional field maxClicks\n- CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks\n- CHANGED UrlResponse: new field maxClicks\n- CHANGED GET /{code}: 410 when click limit reached\n\n## Schema changes\n\n- MAX_CLICKS: additive schema change (see tasks)\n\n## Data flows\n\n- RedirectController → UrlService → ShortUrl\n- UrlController → AnalyticsService → ShortUrl\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n\n## Architecture decision records\n\n### ADR-MC-1 Enforce the limit from the persisted click_count, bypassing the redirect cache for limited links\n\n- **Context:** Impact analysis found that (a) the redirect cache stores ShortUrl entities whose clickCount is stale, and (b) ClickEventBuffer persists counts asynchronously in batches (flush interval 1s).\n- **Options:** [A: check the cached entity (fast, but never sees new clicks: limit never enforced), B: synchronous atomic UPDATE ... WHERE click_count < max_clicks on every redirect (exact, adds a write to the hot path), C: do not cache limited links; check the DB count, which is eventually consistent within one flush interval]\n- **Decision:** C: limited links are read from the database on each redirect; unlimited links keep the cache path\n- **Consequences:** Limit may be overshot by the clicks of one flush interval under burst load (documented). Unlimited links pay nothing. Option B remains the upgrade path if exactness is required.\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-MC-1 | Overshoot of the limit by up to one flush interval of clicks | MEDIUM | LOW | Documented; option B (atomic conditional update) if exactness becomes a requirement |\n| R-MC-2 | Schema migration on existing data | LOW | MEDIUM | ALTER TABLE ... ADD COLUMN IF NOT EXISTS, nullable, no backfill |\n| R-MC-3 | Public record constructors changed (UrlResponse/requests) | MEDIUM | MEDIUM | Impact analysis enumerates every call site; all updated in the same change set |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n"
+      }
+    },
+    {
+      "key": "plan",
+      "version": 1,
+      "producedBy": "planning",
+      "createdAt": "2026-12-01T16:30:19.956714109Z",
+      "hash": "e020dd93680c",
+      "derivedFrom": [
+        "requirements@v1",
+        "design@v1"
+      ],
+      "data": {
+        "tasks": [
+          {
+            "id": "MC-T1",
+            "intent": "MAX_CLICKS",
+            "title": "Schema + entity: max_clicks",
+            "files": [
+              "src/main/resources/schema.sql",
+              "src/main/java/com/example/urlshortener/domain/ShortUrl.java"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "MC-AC1"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "MC-T2",
+            "intent": "MAX_CLICKS",
+            "title": "API contract: DTO fields",
+            "files": [
+              "src/main/java/com/example/urlshortener/dto/Dtos.java"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "MC-AC2",
+              "MC-AC3"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "MC-T3",
+            "intent": "MAX_CLICKS",
+            "title": "Service: persist, update, enforce, expose",
+            "files": [
+              "src/main/java/com/example/urlshortener/service/UrlService.java"
+            ],
+            "dependsOn": [
+              "MC-T1",
+              "MC-T2"
+            ],
+            "acceptance": [
+              "MC-AC1",
+              "MC-AC2",
+              "MC-AC4"
+            ],
+            "wave": 1
+          }
+        ],
+        "testTasks": [
+          "MC-T4"
+        ],
+        "docTasks": [
+          "MC-T5"
+        ],
+        "conflictEdges": [],
+        "parallelWaves": [
+          [
+            "MC-T1",
+            "MC-T2"
+          ],
+          [
+            "MC-T3"
+          ]
+        ],
+        "uncoveredAcceptance": [],
+        "params": {},
+        "markdown": "# Implementation plan\n\n| Task | Intent | Title | Depends on | Wave | AC |\n|---|---|---|---|---|---|\n| MC-T1 | MAX_CLICKS | Schema + entity: max_clicks | [] | 0 | [MC-AC1] |\n| MC-T2 | MAX_CLICKS | API contract: DTO fields | [] | 0 | [MC-AC2, MC-AC3] |\n| MC-T3 | MAX_CLICKS | Service: persist, update, enforce, expose | [MC-T1, MC-T2] | 1 | [MC-AC1, MC-AC2, MC-AC4] |\n\n**Parallel waves:** [[MC-T1, MC-T2], [MC-T3]]\n\n**Test tasks:** [MC-T4] · **Doc tasks:** [MC-T5]\n\n**Shared-file serialization:** []\n\n```mermaid\nflowchart LR\n  MC_T1[\"MC-T1: Schema + entity: max_clicks\"]\n  MC_T2[\"MC-T2: API contract: DTO fields\"]\n  MC_T3[\"MC-T3: Service: persist, update, enforce, expose\"]\n  MC_T1 --> MC_T3\n  MC_T2 --> MC_T3\n```\n"
+      }
+    },
+    {
+      "key": "changes:MC-T2",
+      "version": 1,
+      "producedBy": "impl:MC-T2",
+      "createdAt": "2026-12-01T16:30:19.978572480Z",
+      "hash": "b153e561fdd0",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v1"
+      ],
+      "data": {
+        "task": "MC-T2",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/dto/Dtos.java"
+        ],
+        "operations": [
+          "REPLACE src/main/java/com/example/urlshortener/dto/Dtos.java",
+          "REPLACE src/main/java/com/example/urlshortener/dto/Dtos.java",
+          "REPLACE src/main/java/com/example/urlshortener/dto/Dtos.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:MC-T1",
+      "version": 1,
+      "producedBy": "impl:MC-T1",
+      "createdAt": "2026-12-01T16:30:19.979810992Z",
+      "hash": "74e0f352f6fc",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v1"
+      ],
+      "data": {
+        "task": "MC-T1",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/resources/schema.sql",
+          "src/main/java/com/example/urlshortener/domain/ShortUrl.java"
+        ],
+        "operations": [
+          "APPEND src/main/resources/schema.sql",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/domain/ShortUrl.java"
+        ],
+        "policyVerdict": "REQUIRE_APPROVAL",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:MC-T3",
+      "version": 1,
+      "producedBy": "impl:MC-T3",
+      "createdAt": "2026-12-01T16:30:20.213324295Z",
+      "hash": "67f3812cabbe",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v1"
+      ],
+      "data": {
+        "task": "MC-T3",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "operations": [
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 2
+      }
+    },
+    {
+      "key": "test-matrix",
+      "version": 1,
+      "producedBy": "tests",
+      "createdAt": "2026-12-01T16:30:20.228947201Z",
+      "hash": "2821b3d0fc63",
+      "derivedFrom": [
+        "plan@v1",
+        "requirements@v1"
+      ],
+      "data": {
+        "generatedFiles": [
+          "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+        ],
+        "rows": [
+          {
+            "text": "A link created with maxClicks=1 redirects once and then returns 410",
+            "ac": "MC-AC1",
+            "tests": [
+              "MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks"
+            ]
+          },
+          {
+            "text": "maxClicks is returned in the create/get response",
+            "ac": "MC-AC2",
+            "tests": [
+              "MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks"
+            ]
+          },
+          {
+            "text": "maxClicks <= 0 is rejected with 400",
+            "ac": "MC-AC3",
+            "tests": [
+              "MaxClicksIntegrationTest.java#rejectsNonPositiveMaxClicks"
+            ]
+          },
+          {
+            "text": "Raising maxClicks via PATCH re-enables an exhausted link",
+            "ac": "MC-AC4",
+            "tests": [
+              "MaxClicksIntegrationTest.java#raisingTheLimitReEnablesTheLink"
+            ]
+          }
+        ],
+        "uncovered": [],
+        "markdown": "# Test traceability matrix\n\n| AC | Criterion | Tests |\n|---|---|---|\n| MC-AC1 | A link created with maxClicks=1 redirects once and then returns 410 | MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks |\n| MC-AC2 | maxClicks is returned in the create/get response | MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks |\n| MC-AC3 | maxClicks <= 0 is rejected with 400 | MaxClicksIntegrationTest.java#rejectsNonPositiveMaxClicks |\n| MC-AC4 | Raising maxClicks via PATCH re-enables an exhausted link | MaxClicksIntegrationTest.java#raisingTheLimitReEnablesTheLink |\n"
+      }
+    },
+    {
+      "key": "docs",
+      "version": 1,
+      "producedBy": "docs",
+      "createdAt": "2026-12-01T16:30:20.239916459Z",
+      "hash": "f3b18d55b40c",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v1",
+        "requirements@v1"
+      ],
+      "data": {
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "docs/changes/brownfield-20261201-103019-716.md"
+        ],
+        "changelogEntry": "## [Unreleased] - 2026-12-01\n\n- **Changed:** Per-link maximum click limit\n\n_Generated by agentic SDLC run `brownfield-20261201-103019-716`._\n\n",
+        "markdown": "# Documentation updates\n\n- APPEND `README.md`\n- CREATE `CHANGELOG.md`\n- CREATE `docs/changes/brownfield-20261201-103019-716.md`\n\n## [Unreleased] - 2026-12-01\n\n- **Changed:** Per-link maximum click limit\n\n_Generated by agentic SDLC run `brownfield-20261201-103019-716`._\n\n"
+      }
+    },
+    {
+      "key": "validation-report",
+      "version": 1,
+      "producedBy": "validation",
+      "createdAt": "2026-12-01T16:30:20.676450772Z",
+      "hash": "529361beca9d",
+      "derivedFrom": [
+        "plan@v1",
+        "test-matrix@v1",
+        "docs@v1"
+      ],
+      "data": {
+        "passed": false,
+        "buildMode": "PARSE",
+        "checks": [
+          {
+            "name": "java-syntax",
+            "details": "src/main/java/com/example/urlshortener/service/UrlService.java:116: ';' expected",
+            "passed": false
+          },
+          {
+            "skipped": true,
+            "details": "Skipped (build mode PARSE): run with --build maven to compile and execute the test suite",
+            "name": "maven-build-and-tests",
+            "passed": true
+          },
+          {
+            "name": "policy-rescan",
+            "details": "No blocking findings in added lines",
+            "passed": true
+          },
+          {
+            "name": "acceptance-traceability",
+            "details": "Every acceptance criterion has at least one test",
+            "passed": true
+          },
+          {
+            "name": "plan-completion",
+            "details": "All planned tasks applied",
+            "passed": true
+          },
+          {
+            "name": "hygiene",
+            "details": "No conflict markers / agent TODOs",
+            "passed": true
+          }
+        ],
+        "changedFiles": [
+          "CHANGELOG.md",
+          "README.md",
+          "docs/changes/brownfield-20261201-103019-716.md",
+          "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+          "src/main/java/com/example/urlshortener/dto/Dtos.java",
+          "src/main/java/com/example/urlshortener/service/UrlService.java",
+          "src/main/resources/schema.sql",
+          "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+        ],
+        "blockingSummary": "java-syntax: src/main/java/com/example/urlshortener/service/UrlService.java:116: ';' expected",
+        "markdown": "# Validation report: FAILED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | **FAIL** | src/main/java/com/example/urlshortener/service/UrlService.java:116: ';' expected |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n"
+      }
+    },
+    {
+      "key": "changes:MC-T3",
+      "version": 2,
+      "producedBy": "impl:MC-T3",
+      "createdAt": "2026-12-01T16:30:20.699205032Z",
+      "hash": "ed278fc75394",
+      "derivedFrom": [
+        "plan@v1",
+        "design@v1"
+      ],
+      "data": {
+        "task": "MC-T3",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "operations": [
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "validation-report",
+      "version": 2,
+      "producedBy": "validation",
+      "createdAt": "2026-12-01T16:30:20.800469676Z",
+      "hash": "a4b54c8e78ab",
+      "derivedFrom": [
+        "plan@v1",
+        "test-matrix@v1",
+        "docs@v1"
+      ],
+      "data": {
+        "passed": true,
+        "buildMode": "PARSE",
+        "checks": [
+          {
+            "name": "java-syntax",
+            "details": "parsed 22 files",
+            "passed": true
+          },
+          {
+            "skipped": true,
+            "details": "Skipped (build mode PARSE): run with --build maven to compile and execute the test suite",
+            "name": "maven-build-and-tests",
+            "passed": true
+          },
+          {
+            "name": "policy-rescan",
+            "details": "No blocking findings in added lines",
+            "passed": true
+          },
+          {
+            "name": "acceptance-traceability",
+            "details": "Every acceptance criterion has at least one test",
+            "passed": true
+          },
+          {
+            "name": "plan-completion",
+            "details": "All planned tasks applied",
+            "passed": true
+          },
+          {
+            "name": "hygiene",
+            "details": "No conflict markers / agent TODOs",
+            "passed": true
+          }
+        ],
+        "changedFiles": [
+          "CHANGELOG.md",
+          "README.md",
+          "docs/changes/brownfield-20261201-103019-716.md",
+          "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+          "src/main/java/com/example/urlshortener/dto/Dtos.java",
+          "src/main/java/com/example/urlshortener/service/UrlService.java",
+          "src/main/resources/schema.sql",
+          "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+        ],
+        "blockingSummary": "",
+        "markdown": "# Validation report: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 22 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n"
+      }
+    },
+    {
+      "key": "release-readiness",
+      "version": 1,
+      "producedBy": "release-readiness",
+      "createdAt": "2026-12-01T16:30:20.820575087Z",
+      "hash": "959889e7b811",
+      "derivedFrom": [
+        "validation-report@v2",
+        "design@v1",
+        "impact@v1",
+        "plan@v1",
+        "test-matrix@v1"
+      ],
+      "data": {
+        "versionBump": "PATCH",
+        "checklist": [
+          {
+            "item": "Validation gate passed",
+            "ok": true
+          },
+          {
+            "item": "Every acceptance criterion traced to a test",
+            "ok": true
+          },
+          {
+            "item": "Design reviewed (ADRs recorded)",
+            "ok": true
+          },
+          {
+            "item": "Protected changes approved (2 approval decision(s))",
+            "ok": true
+          },
+          {
+            "item": "No destructive SQL in the change set (additive migration only)",
+            "ok": true
+          },
+          {
+            "item": "Rollback plan documented",
+            "ok": true
+          },
+          {
+            "item": "Audit trail hash chain intact",
+            "ok": true
+          }
+        ],
+        "rollbackPlan": "1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.",
+        "patch": "release/changes.patch",
+        "changedFiles": [
+          "CHANGELOG.md",
+          "README.md",
+          "docs/changes/brownfield-20261201-103019-716.md",
+          "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+          "src/main/java/com/example/urlshortener/dto/Dtos.java",
+          "src/main/java/com/example/urlshortener/service/UrlService.java",
+          "src/main/resources/schema.sql",
+          "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+        ],
+        "tasks": 3,
+        "openRisks": [
+          {
+            "impact": "LOW",
+            "likelihood": "MEDIUM",
+            "id": "R-MC-1",
+            "mitigation": "Documented; option B (atomic conditional update) if exactness becomes a requirement",
+            "risk": "Overshoot of the limit by up to one flush interval of clicks"
+          },
+          {
+            "impact": "MEDIUM",
+            "likelihood": "LOW",
+            "id": "R-MC-2",
+            "mitigation": "ALTER TABLE ... ADD COLUMN IF NOT EXISTS, nullable, no backfill",
+            "risk": "Schema migration on existing data"
+          },
+          {
+            "impact": "MEDIUM",
+            "likelihood": "MEDIUM",
+            "id": "R-MC-3",
+            "mitigation": "Impact analysis enumerates every call site; all updated in the same change set",
+            "risk": "Public record constructors changed (UrlResponse/requests)"
+          },
+          {
+            "impact": "MEDIUM",
+            "likelihood": "LOW",
+            "id": "R-X-2",
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "risk": "Code drift between analysis and implementation"
+          }
+        ],
+        "markdown": "# Release readiness\n\n**Proposed version bump:** PATCH\n\n## Checklist\n\n- [x] Validation gate passed\n- [x] Every acceptance criterion traced to a test\n- [x] Design reviewed (ADRs recorded)\n- [x] Protected changes approved (2 approval decision(s))\n- [x] No destructive SQL in the change set (additive migration only)\n- [x] Rollback plan documented\n- [x] Audit trail hash chain intact\n\n## Rollback plan\n\n1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.\n\n## Patch\n\n`release/changes.patch` (8 files)\n"
+      }
+    },
+    {
+      "key": "summary",
+      "version": 1,
+      "producedBy": "summary",
+      "createdAt": "2026-12-01T16:30:20.830300448Z",
+      "hash": "6f80aaa981b0",
+      "derivedFrom": [
+        "requirements@v1",
+        "design@v1",
+        "plan@v1",
+        "impact@v1",
+        "validation-report@v2",
+        "release-readiness@v1",
+        "test-matrix@v1"
+      ],
+      "data": {
+        "markdown": "# Final engineering summary\n\n| | |\n|---|---|\n| Run | `brownfield-20261201-103019-716` |\n| Scenario | BROWNFIELD: Per-link click limit (maxClicks) on the existing service |\n| Autonomy | GUARDED |\n| Build validation | PARSE |\n| Version bump | PATCH |\n\n## 1. Plan and rationale\n\nDeliver: Per-link maximum click limit.\n\nIntents: [MAX_CLICKS]. Impact risk: HIGH. Tasks executed in waves [[MC-T1, MC-T2], [MC-T3]].\n\n- **ADR-MC-1**: C: limited links are read from the database on each redirect; unlimited links keep the cache path _(Limit may be overshot by the clicks of one flush interval under burst load (documented). Unlimited links pay nothing. Option B remains the upgrade path if exactness is required.)_\n\n## 2. Artifacts\n\n| Artifact | Version | Produced by | Derived from |\n|---|---|---|---|\n| `requirements` | v1 | requirements |  |\n| `codebase-index` | v1 | codebase-index |  |\n| `impact` | v1 | impact-analysis | requirements@v1, codebase-index@v1 |\n| `design` | v1 | architecture | requirements@v1, impact@v1 |\n| `plan` | v1 | planning | requirements@v1, design@v1 |\n| `changes:MC-T2` | v1 | impl:MC-T2 | plan@v1, design@v1 |\n| `changes:MC-T1` | v1 | impl:MC-T1 | plan@v1, design@v1 |\n| `changes:MC-T3` | v2 | impl:MC-T3 | plan@v1, design@v1 |\n| `test-matrix` | v1 | tests | plan@v1, requirements@v1 |\n| `docs` | v1 | docs | plan@v1, design@v1, requirements@v1 |\n| `validation-report` | v2 | validation | plan@v1, test-matrix@v1, docs@v1 |\n| `release-readiness` | v1 | release-readiness | validation-report@v2, design@v1, impact@v1, plan@v1, test-matrix@v1 |\n\nCode changes: `changes.diff` / `release/changes.patch` (8 files). Sandbox: `workspace/`. Evidence: `audit.jsonl` (hash-chained), `lineage.md`, `graph.mmd`, `metrics.json`.\n\n## 3. Risks, trade-offs and validation\n\n| Risk | L | I | Mitigation |\n|---|---|---|---|\n| R-MC-1 Overshoot of the limit by up to one flush interval of clicks | MEDIUM | LOW | Documented; option B (atomic conditional update) if exactness becomes a requirement |\n| R-MC-2 Schema migration on existing data | LOW | MEDIUM | ALTER TABLE ... ADD COLUMN IF NOT EXISTS, nullable, no backfill |\n| R-MC-3 Public record constructors changed (UrlResponse/requests) | MEDIUM | MEDIUM | Impact analysis enumerates every call site; all updated in the same change set |\n| R-X-2 Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n\n### Validation: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 22 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n\n### Traceability\n\n| AC | Criterion | Tests |\n|---|---|---|\n| MC-AC1 | A link created with maxClicks=1 redirects once and then returns 410 | MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks |\n| MC-AC2 | maxClicks is returned in the create/get response | MaxClicksIntegrationTest.java#linkStopsRedirectingAfterMaxClicks |\n| MC-AC3 | maxClicks <= 0 is rejected with 400 | MaxClicksIntegrationTest.java#rejectsNonPositiveMaxClicks |\n| MC-AC4 | Raising maxClicks via PATCH re-enables an exhausted link | MaxClicksIntegrationTest.java#raisingTheLimitReEnablesTheLink |\n\n## 4. Human oversight\n\n| Decision | Stage | Summary | Actor |\n|---|---|---|---|\n| DEC-3 APPROVAL | architecture | Approved OUTPUT_REVIEW APR-1 | tech-lead (scripted) (SCRIPTED) |\n| DEC-5 APPROVAL | impl:MC-T1 | Approved PROTECTED_CHANGE APR-2 | dba (scripted) (SCRIPTED) |\n| DEC-6 REPLAN | validation | Remediation cycle 1 for [impl:MC-T3] | orchestrator |\n| DEC-7 APPROVAL | release-readiness | Approved RELEASE_SIGNOFF APR-3 | release-manager (scripted) (SCRIPTED) |\n\n## 5. Assumptions\n\n- Eventual consistency of the limit (one flush interval) is acceptable for marketing links\n\n## 6. Limitations\n\n- Out of scope: Per-visitor limits\n- Out of scope: Exact (transactional) enforcement\n- Tests were generated and traced but NOT executed in this run (build mode PARSE); run with `--build maven` before merging.\n- Code synthesis used none (deterministic playbook mode).\n\n## 7. Reliability metrics (at summary time)\n\n```json\n{\n  \"endToEndLatencyMs\": 1073,\n  \"humanWaitMs\": 0,\n  \"agentLatencyMs\": 1073,\n  \"stageExecutions\": 17,\n  \"stageSuccesses\": 15,\n  \"stageFailures\": 2,\n  \"stageSuccessRate\": 0.882,\n  \"retries\": 1,\n  \"retryRate\": 0.059,\n  \"fallbacks\": 0,\n  \"rollbacks\": 0,\n  \"remediationCycles\": 1,\n  \"replans\": 0,\n  \"approvalsRequested\": 3,\n  \"approvalsRejected\": 0,\n  \"policyViolations\": 0,\n  \"incidentsRecovered\": 3,\n  \"incidentsUnrecovered\": 0,\n  \"mttrMs\": 156,\n  \"stageLatency\": {\n    \"requirements\": {\n      \"count\": 1,\n      \"p50Ms\": 48,\n      \"p95Ms\": 48\n    },\n    \"codebase-index\": {\n      \"count\": 1,\n      \"p50Ms\": 87,\n      \"p95Ms\": 87\n    },\n    \"impact-analysis\": {\n      \"count\": 1,\n      \"p50Ms\": 43,\n      \"p95Ms\": 43\n    },\n    \"architecture\": {\n      \"count\": 1,\n      \"p50Ms\": 7,\n      \"p95Ms\": 7\n    },\n    \"planning\": {\n      \"count\": 1,\n      \"p50Ms\": 2,\n      \"p95Ms\": 2\n    },\n    \"impl\": {\n      \"count\": 5,\n      \"p50Ms\": 11,\n      \"p95Ms\": 13\n    },\n    \"tests\": {\n      \"count\": 2,\n      \"p50Ms\": 7,\n      \"p95Ms\": 9\n    },\n    \"docs\": {\n      \"count\": 2,\n      \"p50Ms\": 3,\n      \"p95Ms\": 19\n    },\n    \"validation\": {\n      \"count\": 2,\n      \"p50Ms\": 80,\n      \"p95Ms\": 417\n    },\n    \"release-readiness\": {\n      \"count\": 1,\n      \"p50Ms\": 16,\n      \"p95Ms\": 16\n    }\n  }\n}\n```\n",
+        "file": "SUMMARY.md"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "stage": "requirements",
+      "type": "REQUIREMENT",
+      "summary": "Normalized into intents [MAX_CLICKS]",
+      "rationale": "Keyword intent detection + clarification answers",
+      "actor": "requirements-agent",
+      "inputs": [],
+      "at": "2026-12-01T16:30:19.857416108Z"
+    },
+    {
+      "id": "DEC-2",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-MC-1: C: limited links are read from the database on each redirect; unlimited links keep the cache path",
+      "rationale": "Limit may be overshot by the clicks of one flush interval under burst load (documented). Unlimited links pay nothing. Option B remains the upgrade path if exactness is required.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:19.941577042Z"
+    },
+    {
+      "id": "DEC-3",
+      "stage": "architecture",
+      "type": "APPROVAL",
+      "summary": "Approved OUTPUT_REVIEW APR-1",
+      "rationale": "Option C accepted: eventual consistency of one flush interval is fine for this use case.",
+      "actor": "tech-lead (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:19.946647479Z"
+    },
+    {
+      "id": "DEC-4",
+      "stage": "planning",
+      "type": "PLAN",
+      "summary": "3 implementation task(s) in 2 wave(s); 1 test task(s); 1 doc task(s)",
+      "rationale": "No shared-file conflicts",
+      "actor": "planning-agent",
+      "inputs": [
+        "requirements@v1",
+        "design@v1"
+      ],
+      "at": "2026-12-01T16:30:19.956548410Z"
+    },
+    {
+      "id": "DEC-5",
+      "stage": "impl:MC-T1",
+      "type": "APPROVAL",
+      "summary": "Approved PROTECTED_CHANGE APR-2",
+      "rationale": "Nullable column via ADD COLUMN IF NOT EXISTS: approved.",
+      "actor": "dba (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:19.972886864Z"
+    },
+    {
+      "id": "DEC-6",
+      "stage": "validation",
+      "type": "REPLAN",
+      "summary": "Remediation cycle 1 for [impl:MC-T3]",
+      "rationale": "java-syntax: src/main/java/com/example/urlshortener/service/UrlService.java:116: ';' expected",
+      "actor": "orchestrator",
+      "inputs": [],
+      "at": "2026-12-01T16:30:20.681890272Z"
+    },
+    {
+      "id": "DEC-7",
+      "stage": "release-readiness",
+      "type": "APPROVAL",
+      "summary": "Approved RELEASE_SIGNOFF APR-3",
+      "rationale": "Approved after remediation cycle.",
+      "actor": "release-manager (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:20.820940571Z"
+    }
+  ],
+  "feedback": {
+    "impl:MC-T3": "Validation findings to fix: java-syntax: src/main/java/com/example/urlshortener/service/UrlService.java:116: ';' expected"
+  },
+  "remediationCycles": {
+    "validation": 1
+  },
+  "amendments": []
+}

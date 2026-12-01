@@ -1,0 +1,23 @@
+{
+  "key": "changes:LH-T4",
+  "version": 1,
+  "producedBy": "impl:LH-T4",
+  "createdAt": "2026-12-01T16:30:19.067325486Z",
+  "hash": "ad2936847c4f",
+  "derivedFrom": [
+    "plan@v1",
+    "design@v2"
+  ],
+  "data": {
+    "task": "LH-T4",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java"
+    ],
+    "operations": [
+      "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

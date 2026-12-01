@@ -1,0 +1,79 @@
+{
+  "key": "test-matrix",
+  "version": 1,
+  "producedBy": "tests",
+  "createdAt": "2026-12-01T16:30:21.431628183Z",
+  "hash": "cfe76b7f8747",
+  "derivedFrom": [
+    "plan@v2",
+    "requirements@v2"
+  ],
+  "data": {
+    "generatedFiles": [
+      "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+      "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+      "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java",
+      "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java"
+    ],
+    "rows": [
+      {
+        "tests": [
+          "UrlValidatorSsrfTest.java#privateHostsAreDetected"
+        ],
+        "ac": "SG-AC1",
+        "text": "Private, loopback, link-local and metadata hosts are classified as private"
+      },
+      {
+        "tests": [
+          "UrlValidatorSsrfTest.java#publicHostsAreAllowed"
+        ],
+        "ac": "SG-AC2",
+        "text": "Public hosts and IPs are allowed"
+      },
+      {
+        "tests": [
+          "UrlValidatorSsrfTest.java#apiRejectsMetadataAddress"
+        ],
+        "ac": "SG-AC3",
+        "text": "POST /api/v1/urls with http://169.254.169.254/... returns 400"
+      },
+      {
+        "tests": [
+          "ClientIpResolutionTest.java#spoofedHeaderFromUntrustedPeerIsIgnored"
+        ],
+        "ac": "TP-AC1",
+        "text": "A spoofed X-Forwarded-For from an untrusted peer is ignored"
+      },
+      {
+        "tests": [
+          "ClientIpResolutionTest.java#rightMostUntrustedHopIsUsedBehindTrustedProxy"
+        ],
+        "ac": "TP-AC2",
+        "text": "Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used"
+      },
+      {
+        "tests": [
+          "RateLimitSpoofingIntegrationTest.java#rotatingForwardedForDoesNotBypassRateLimit"
+        ],
+        "ac": "TP-AC3",
+        "text": "Rotating X-Forwarded-For values no longer bypasses the write rate limit"
+      },
+      {
+        "tests": [
+          "NegativeCacheIntegrationTest.java#creatingALinkInvalidatesTheCachedMiss"
+        ],
+        "ac": "NC-AC1",
+        "text": "A code that 404'd and is then created redirects immediately (no stale miss)"
+      },
+      {
+        "tests": [
+          "NegativeCacheIntegrationTest.java#repeatedMissesAreServedFromCache"
+        ],
+        "ac": "NC-AC2",
+        "text": "Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)"
+      }
+    ],
+    "uncovered": [],
+    "markdown": "# Test traceability matrix\n\n| AC | Criterion | Tests |\n|---|---|---|\n| SG-AC1 | Private, loopback, link-local and metadata hosts are classified as private | UrlValidatorSsrfTest.java#privateHostsAreDetected |\n| SG-AC2 | Public hosts and IPs are allowed | UrlValidatorSsrfTest.java#publicHostsAreAllowed |\n| SG-AC3 | POST /api/v1/urls with http://169.254.169.254/... returns 400 | UrlValidatorSsrfTest.java#apiRejectsMetadataAddress |\n| TP-AC1 | A spoofed X-Forwarded-For from an untrusted peer is ignored | ClientIpResolutionTest.java#spoofedHeaderFromUntrustedPeerIsIgnored |\n| TP-AC2 | Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used | ClientIpResolutionTest.java#rightMostUntrustedHopIsUsedBehindTrustedProxy |\n| TP-AC3 | Rotating X-Forwarded-For values no longer bypasses the write rate limit | RateLimitSpoofingIntegrationTest.java#rotatingForwardedForDoesNotBypassRateLimit |\n| NC-AC1 | A code that 404'd and is then created redirects immediately (no stale miss) | NegativeCacheIntegrationTest.java#creatingALinkInvalidatesTheCachedMiss |\n| NC-AC2 | Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0) | NegativeCacheIntegrationTest.java#repeatedMissesAreServedFromCache |\n"
+  }
+}

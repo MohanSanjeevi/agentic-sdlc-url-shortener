@@ -1,0 +1,530 @@
+{
+  "key": "codebase-index",
+  "version": 1,
+  "producedBy": "codebase-index",
+  "createdAt": "2026-12-01T16:30:18.967801659Z",
+  "hash": "b1e6543122ed",
+  "derivedFrom": [],
+  "data": {
+    "javaFiles": 21,
+    "mainLoc": 1481,
+    "classes": [
+      {
+        "name": "UrlShortenerApplication",
+        "file": "src/main/java/com/example/urlshortener/UrlShortenerApplication.java",
+        "package": "com.example.urlshortener",
+        "kind": "class",
+        "role": "config",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "AnalyticsService",
+        "file": "src/main/java/com/example/urlshortener/analytics/AnalyticsService.java",
+        "package": "com.example.urlshortener.analytics",
+        "kind": "class",
+        "role": "service",
+        "endpoints": [],
+        "dependsOn": [
+          "AppProperties",
+          "ShortUrl",
+          "ApiException",
+          "UrlService"
+        ]
+      },
+      {
+        "name": "ClickBufferHealthIndicator",
+        "file": "src/main/java/com/example/urlshortener/analytics/ClickBufferHealthIndicator.java",
+        "package": "com.example.urlshortener.analytics",
+        "kind": "class",
+        "role": "health",
+        "endpoints": [],
+        "dependsOn": [
+          "ClickEventBuffer"
+        ]
+      },
+      {
+        "name": "ClickEventBuffer",
+        "file": "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+        "package": "com.example.urlshortener.analytics",
+        "kind": "class",
+        "role": "component",
+        "endpoints": [],
+        "dependsOn": [
+          "AppProperties",
+          "ClickEvent",
+          "ClickEventRepository",
+          "ShortUrlRepository",
+          "ClientInfo"
+        ]
+      },
+      {
+        "name": "AppProperties",
+        "file": "src/main/java/com/example/urlshortener/config/AppProperties.java",
+        "package": "com.example.urlshortener.config",
+        "kind": "record",
+        "role": "config",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "ClickEvent",
+        "file": "src/main/java/com/example/urlshortener/domain/ClickEvent.java",
+        "package": "com.example.urlshortener.domain",
+        "kind": "class",
+        "role": "entity",
+        "table": "click_event",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "ShortUrl",
+        "file": "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+        "package": "com.example.urlshortener.domain",
+        "kind": "class",
+        "role": "entity",
+        "table": "short_url",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "Dtos",
+        "file": "src/main/java/com/example/urlshortener/dto/Dtos.java",
+        "package": "com.example.urlshortener.dto",
+        "kind": "class",
+        "role": "dto",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "ApiException",
+        "file": "src/main/java/com/example/urlshortener/exception/ApiException.java",
+        "package": "com.example.urlshortener.exception",
+        "kind": "class",
+        "role": "util",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "GlobalExceptionHandler",
+        "file": "src/main/java/com/example/urlshortener/exception/GlobalExceptionHandler.java",
+        "package": "com.example.urlshortener.exception",
+        "kind": "class",
+        "role": "controller",
+        "endpoints": [],
+        "dependsOn": [
+          "ApiException"
+        ]
+      },
+      {
+        "name": "ClickEventRepository",
+        "file": "src/main/java/com/example/urlshortener/repository/ClickEventRepository.java",
+        "package": "com.example.urlshortener.repository",
+        "kind": "interface",
+        "role": "repository",
+        "entity": "ClickEvent",
+        "endpoints": [],
+        "dependsOn": [
+          "ClickEvent"
+        ]
+      },
+      {
+        "name": "ShortUrlRepository",
+        "file": "src/main/java/com/example/urlshortener/repository/ShortUrlRepository.java",
+        "package": "com.example.urlshortener.repository",
+        "kind": "interface",
+        "role": "repository",
+        "entity": "ShortUrl",
+        "endpoints": [],
+        "dependsOn": [
+          "ShortUrl"
+        ]
+      },
+      {
+        "name": "UrlService",
+        "file": "src/main/java/com/example/urlshortener/service/UrlService.java",
+        "package": "com.example.urlshortener.service",
+        "kind": "class",
+        "role": "service",
+        "endpoints": [],
+        "dependsOn": [
+          "AppProperties",
+          "ShortUrl",
+          "ApiException",
+          "ClickEventRepository",
+          "ShortUrlRepository",
+          "CodeGenerator",
+          "UrlValidator"
+        ]
+      },
+      {
+        "name": "ClientInfo",
+        "file": "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+        "package": "com.example.urlshortener.util",
+        "kind": "class",
+        "role": "util",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "CodeGenerator",
+        "file": "src/main/java/com/example/urlshortener/util/CodeGenerator.java",
+        "package": "com.example.urlshortener.util",
+        "kind": "class",
+        "role": "component",
+        "endpoints": [],
+        "dependsOn": [
+          "AppProperties"
+        ]
+      },
+      {
+        "name": "UrlValidator",
+        "file": "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+        "package": "com.example.urlshortener.util",
+        "kind": "class",
+        "role": "component",
+        "endpoints": [],
+        "dependsOn": [
+          "AppProperties",
+          "ApiException"
+        ]
+      },
+      {
+        "name": "RateLimitFilter",
+        "file": "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+        "package": "com.example.urlshortener.web",
+        "kind": "class",
+        "role": "filter",
+        "endpoints": [],
+        "dependsOn": [
+          "AppProperties",
+          "ClientInfo"
+        ]
+      },
+      {
+        "name": "RedirectController",
+        "file": "src/main/java/com/example/urlshortener/web/RedirectController.java",
+        "package": "com.example.urlshortener.web",
+        "kind": "class",
+        "role": "controller",
+        "endpoints": [
+          {
+            "path": "/{code:[A-Za-z0-9_-]{3,32}}",
+            "method": "GET",
+            "handler": "RedirectController.redirect"
+          },
+          {
+            "path": "/",
+            "method": "GET",
+            "handler": "RedirectController.home"
+          }
+        ],
+        "dependsOn": [
+          "ClickEventBuffer",
+          "AppProperties",
+          "UrlService"
+        ]
+      },
+      {
+        "name": "RequestIdFilter",
+        "file": "src/main/java/com/example/urlshortener/web/RequestIdFilter.java",
+        "package": "com.example.urlshortener.web",
+        "kind": "class",
+        "role": "filter",
+        "endpoints": [],
+        "dependsOn": []
+      },
+      {
+        "name": "UrlController",
+        "file": "src/main/java/com/example/urlshortener/web/UrlController.java",
+        "package": "com.example.urlshortener.web",
+        "kind": "class",
+        "role": "controller",
+        "endpoints": [
+          {
+            "path": "/api/v1/urls",
+            "method": "POST",
+            "handler": "UrlController.create"
+          },
+          {
+            "path": "/api/v1/urls/bulk",
+            "method": "POST",
+            "handler": "UrlController.bulkCreate"
+          },
+          {
+            "path": "/api/v1/urls",
+            "method": "GET",
+            "handler": "UrlController.list"
+          },
+          {
+            "path": "/api/v1/urls/{code}",
+            "method": "GET",
+            "handler": "UrlController.get"
+          },
+          {
+            "path": "/api/v1/urls/{code}",
+            "method": "PATCH",
+            "handler": "UrlController.update"
+          },
+          {
+            "path": "/api/v1/urls/{code}",
+            "method": "DELETE",
+            "handler": "UrlController.delete"
+          },
+          {
+            "path": "/api/v1/urls/{code}/analytics",
+            "method": "GET",
+            "handler": "UrlController.analytics"
+          }
+        ],
+        "dependsOn": [
+          "AnalyticsService",
+          "UrlService"
+        ]
+      }
+    ],
+    "dependencyEdges": [
+      [
+        "AnalyticsService",
+        "AppProperties"
+      ],
+      [
+        "AnalyticsService",
+        "ShortUrl"
+      ],
+      [
+        "AnalyticsService",
+        "ApiException"
+      ],
+      [
+        "AnalyticsService",
+        "UrlService"
+      ],
+      [
+        "ClickBufferHealthIndicator",
+        "ClickEventBuffer"
+      ],
+      [
+        "ClickEventBuffer",
+        "AppProperties"
+      ],
+      [
+        "ClickEventBuffer",
+        "ClickEvent"
+      ],
+      [
+        "ClickEventBuffer",
+        "ClickEventRepository"
+      ],
+      [
+        "ClickEventBuffer",
+        "ShortUrlRepository"
+      ],
+      [
+        "ClickEventBuffer",
+        "ClientInfo"
+      ],
+      [
+        "GlobalExceptionHandler",
+        "ApiException"
+      ],
+      [
+        "ClickEventRepository",
+        "ClickEvent"
+      ],
+      [
+        "ShortUrlRepository",
+        "ShortUrl"
+      ],
+      [
+        "UrlService",
+        "AppProperties"
+      ],
+      [
+        "UrlService",
+        "ShortUrl"
+      ],
+      [
+        "UrlService",
+        "ApiException"
+      ],
+      [
+        "UrlService",
+        "ClickEventRepository"
+      ],
+      [
+        "UrlService",
+        "ShortUrlRepository"
+      ],
+      [
+        "UrlService",
+        "CodeGenerator"
+      ],
+      [
+        "UrlService",
+        "UrlValidator"
+      ],
+      [
+        "CodeGenerator",
+        "AppProperties"
+      ],
+      [
+        "UrlValidator",
+        "AppProperties"
+      ],
+      [
+        "UrlValidator",
+        "ApiException"
+      ],
+      [
+        "RateLimitFilter",
+        "AppProperties"
+      ],
+      [
+        "RateLimitFilter",
+        "ClientInfo"
+      ],
+      [
+        "RedirectController",
+        "ClickEventBuffer"
+      ],
+      [
+        "RedirectController",
+        "AppProperties"
+      ],
+      [
+        "RedirectController",
+        "UrlService"
+      ],
+      [
+        "UrlController",
+        "AnalyticsService"
+      ],
+      [
+        "UrlController",
+        "UrlService"
+      ]
+    ],
+    "endpoints": [
+      {
+        "path": "/{code:[A-Za-z0-9_-]{3,32}}",
+        "method": "GET",
+        "handler": "RedirectController.redirect"
+      },
+      {
+        "path": "/",
+        "method": "GET",
+        "handler": "RedirectController.home"
+      },
+      {
+        "path": "/api/v1/urls",
+        "method": "POST",
+        "handler": "UrlController.create"
+      },
+      {
+        "path": "/api/v1/urls/bulk",
+        "method": "POST",
+        "handler": "UrlController.bulkCreate"
+      },
+      {
+        "path": "/api/v1/urls",
+        "method": "GET",
+        "handler": "UrlController.list"
+      },
+      {
+        "path": "/api/v1/urls/{code}",
+        "method": "GET",
+        "handler": "UrlController.get"
+      },
+      {
+        "path": "/api/v1/urls/{code}",
+        "method": "PATCH",
+        "handler": "UrlController.update"
+      },
+      {
+        "path": "/api/v1/urls/{code}",
+        "method": "DELETE",
+        "handler": "UrlController.delete"
+      },
+      {
+        "path": "/api/v1/urls/{code}/analytics",
+        "method": "GET",
+        "handler": "UrlController.analytics"
+      }
+    ],
+    "tables": [
+      {
+        "columns": [
+          "id",
+          "code",
+          "original_url",
+          "custom_alias",
+          "active",
+          "created_at",
+          "updated_at",
+          "expires_at",
+          "click_count",
+          "last_accessed_at"
+        ],
+        "name": "short_url"
+      },
+      {
+        "columns": [
+          "id",
+          "code",
+          "clicked_at",
+          "ip_hash",
+          "referrer",
+          "browser",
+          "os",
+          "device_type"
+        ],
+        "name": "click_event"
+      }
+    ],
+    "configKeys": [
+      "server.port",
+      "server.shutdown",
+      "spring.application.name",
+      "spring.lifecycle.timeout-per-shutdown-phase",
+      "spring.r2dbc.url",
+      "spring.r2dbc.username",
+      "spring.r2dbc.pool.initial-size",
+      "spring.r2dbc.pool.max-size",
+      "spring.r2dbc.pool.max-idle-time",
+      "spring.r2dbc.pool.validation-query",
+      "spring.sql.init.mode",
+      "spring.jackson.default-property-inclusion",
+      "app.base-url",
+      "app.code-length",
+      "app.redirect-status",
+      "app.db-timeout",
+      "app.rate-limit.enabled",
+      "app.rate-limit.write-per-minute",
+      "app.rate-limit.read-per-minute",
+      "app.rate-limit.redirect-per-minute",
+      "app.cache.max-size",
+      "app.cache.ttl",
+      "app.analytics.queue-capacity",
+      "app.analytics.batch-size",
+      "app.analytics.flush-interval",
+      "app.analytics.ip-salt",
+      "management.endpoints.web.exposure.include",
+      "management.endpoint.health.show-details",
+      "management.metrics.tags.application",
+      "logging.level.com.example.urlshortener",
+      "springdoc.api-docs.path",
+      "springdoc.swagger-ui.path",
+      "springdoc.swagger-ui.urls-primary-name",
+      "springdoc.swagger-ui.urls.url",
+      "springdoc.swagger-ui.urls.url",
+      "springdoc.swagger-ui.try-it-out-enabled",
+      "springdoc.swagger-ui.display-request-duration",
+      "springdoc.swagger-ui.operations-sorter"
+    ],
+    "testFiles": [
+      "src/test/java/com/example/urlshortener/UrlShortenerIntegrationTest.java"
+    ],
+    "markdown": "# Codebase index\n\n21 Java files, 1481 main LOC, 20 types.\n\n## Types\n\n| Type | Role | Depends on |\n|---|---|---|\n| `UrlShortenerApplication` | config |  |\n| `AnalyticsService` | service | AppProperties, ShortUrl, ApiException, UrlService |\n| `ClickBufferHealthIndicator` | health | ClickEventBuffer |\n| `ClickEventBuffer` | component | AppProperties, ClickEvent, ClickEventRepository, ShortUrlRepository, ClientInfo |\n| `AppProperties` | config |  |\n| `ClickEvent` | entity |  |\n| `ShortUrl` | entity |  |\n| `Dtos` | dto |  |\n| `ApiException` | util |  |\n| `GlobalExceptionHandler` | controller | ApiException |\n| `ClickEventRepository` | repository | ClickEvent |\n| `ShortUrlRepository` | repository | ShortUrl |\n| `UrlService` | service | AppProperties, ShortUrl, ApiException, ClickEventRepository, ShortUrlRepository, CodeGenerator, UrlValidator |\n| `ClientInfo` | util |  |\n| `CodeGenerator` | component | AppProperties |\n| `UrlValidator` | component | AppProperties, ApiException |\n| `RateLimitFilter` | filter | AppProperties, ClientInfo |\n| `RedirectController` | controller | ClickEventBuffer, AppProperties, UrlService |\n| `RequestIdFilter` | filter |  |\n| `UrlController` | controller | AnalyticsService, UrlService |\n\n## Endpoints\n\n- `GET /{code:[A-Za-z0-9_-]{3,32}}` → RedirectController.redirect\n- `GET /` → RedirectController.home\n- `POST /api/v1/urls` → UrlController.create\n- `POST /api/v1/urls/bulk` → UrlController.bulkCreate\n- `GET /api/v1/urls` → UrlController.list\n- `GET /api/v1/urls/{code}` → UrlController.get\n- `PATCH /api/v1/urls/{code}` → UrlController.update\n- `DELETE /api/v1/urls/{code}` → UrlController.delete\n- `GET /api/v1/urls/{code}/analytics` → UrlController.analytics\n\n## Tables\n\n- `short_url` [id, code, original_url, custom_alias, active, created_at, updated_at, expires_at, click_count, last_accessed_at]\n- `click_event` [id, code, clicked_at, ip_hash, referrer, browser, os, device_type]\n"
+  }
+}

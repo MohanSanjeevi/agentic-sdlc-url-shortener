@@ -1,0 +1,54 @@
+flowchart TD
+  requirements["requirements<br/><small>SUCCEEDED</small>"]
+  codebase_index["codebase-index<br/><small>SUCCEEDED</small>"]
+  impact_analysis["impact-analysis<br/><small>SUCCEEDED</small>"]
+  architecture["architecture<br/><small>SUCCEEDED</small>"]
+  planning["planning<br/><small>SUCCEEDED</small>"]
+  tests["tests<br/><small>PENDING</small>"]
+  docs["docs<br/><small>PENDING</small>"]
+  validation["validation<br/><small>PENDING</small>"]
+  release_readiness["release-readiness<br/><small>PENDING</small>"]
+  summary["summary<br/><small>PENDING</small>"]
+  impl_MC_T1["impl:MC-T1<br/><small>ROLLED_BACK</small>"]
+  impl_MC_T2["impl:MC-T2<br/><small>FAILED</small>"]
+  impl_MC_T3["impl:MC-T3<br/><small>PENDING</small>"]
+  requirements --> impact_analysis
+  codebase_index --> impact_analysis
+  impact_analysis --> architecture
+  architecture --> planning
+  planning --> tests
+  impl_MC_T1 --> tests
+  impl_MC_T2 --> tests
+  impl_MC_T3 --> tests
+  planning --> docs
+  impl_MC_T1 --> docs
+  impl_MC_T2 --> docs
+  impl_MC_T3 --> docs
+  tests --> validation
+  docs --> validation
+  validation -. remediate .-> impl_MC_T1
+  validation -. remediate .-> impl_MC_T2
+  validation -. remediate .-> impl_MC_T3
+  validation --> release_readiness
+  release_readiness --> summary
+  planning --> impl_MC_T1
+  planning --> impl_MC_T2
+  planning --> impl_MC_T3
+  impl_MC_T1 --> impl_MC_T3
+  impl_MC_T2 --> impl_MC_T3
+  classDef ok fill:#d3f9d8,stroke:#2b8a3e;
+  classDef bad fill:#ffe3e3,stroke:#c92a2a;
+  classDef wait fill:#fff3bf,stroke:#e67700;
+  class requirements ok;
+  class codebase_index ok;
+  class impact_analysis ok;
+  class architecture ok;
+  class planning ok;
+  class tests wait;
+  class docs wait;
+  class validation wait;
+  class release_readiness wait;
+  class summary wait;
+  class impl_MC_T1 bad;
+  class impl_MC_T2 bad;
+  class impl_MC_T3 wait;

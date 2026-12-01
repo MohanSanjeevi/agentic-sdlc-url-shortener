@@ -1,0 +1,10 @@
+{
+  "id": "drill-rollback",
+  "type": "BROWNFIELD",
+  "title": "Failure drill: code drift during implementation -> fallback -> rollback",
+  "requirement": "Add an optional per-link click limit (maxClicks) to the existing URL shortener: once a link has been followed maxClicks times it must stop redirecting.",
+  "scriptedApprovals": [],
+  "scriptedClarifications": {},
+  "events": [],
+  "chaos": ["anchor-drift:impl:MC-T3"]
+}

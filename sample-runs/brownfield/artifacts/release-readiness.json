@@ -1,0 +1,91 @@
+{
+  "key": "release-readiness",
+  "version": 1,
+  "producedBy": "release-readiness",
+  "createdAt": "2026-12-01T16:30:20.820575087Z",
+  "hash": "959889e7b811",
+  "derivedFrom": [
+    "validation-report@v2",
+    "design@v1",
+    "impact@v1",
+    "plan@v1",
+    "test-matrix@v1"
+  ],
+  "data": {
+    "versionBump": "PATCH",
+    "checklist": [
+      {
+        "item": "Validation gate passed",
+        "ok": true
+      },
+      {
+        "item": "Every acceptance criterion traced to a test",
+        "ok": true
+      },
+      {
+        "item": "Design reviewed (ADRs recorded)",
+        "ok": true
+      },
+      {
+        "item": "Protected changes approved (2 approval decision(s))",
+        "ok": true
+      },
+      {
+        "item": "No destructive SQL in the change set (additive migration only)",
+        "ok": true
+      },
+      {
+        "item": "Rollback plan documented",
+        "ok": true
+      },
+      {
+        "item": "Audit trail hash chain intact",
+        "ok": true
+      }
+    ],
+    "rollbackPlan": "1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.",
+    "patch": "release/changes.patch",
+    "changedFiles": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/changes/brownfield-20261201-103019-716.md",
+      "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+      "src/main/java/com/example/urlshortener/dto/Dtos.java",
+      "src/main/java/com/example/urlshortener/service/UrlService.java",
+      "src/main/resources/schema.sql",
+      "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+    ],
+    "tasks": 3,
+    "openRisks": [
+      {
+        "impact": "LOW",
+        "likelihood": "MEDIUM",
+        "id": "R-MC-1",
+        "mitigation": "Documented; option B (atomic conditional update) if exactness becomes a requirement",
+        "risk": "Overshoot of the limit by up to one flush interval of clicks"
+      },
+      {
+        "impact": "MEDIUM",
+        "likelihood": "LOW",
+        "id": "R-MC-2",
+        "mitigation": "ALTER TABLE ... ADD COLUMN IF NOT EXISTS, nullable, no backfill",
+        "risk": "Schema migration on existing data"
+      },
+      {
+        "impact": "MEDIUM",
+        "likelihood": "MEDIUM",
+        "id": "R-MC-3",
+        "mitigation": "Impact analysis enumerates every call site; all updated in the same change set",
+        "risk": "Public record constructors changed (UrlResponse/requests)"
+      },
+      {
+        "impact": "MEDIUM",
+        "likelihood": "LOW",
+        "id": "R-X-2",
+        "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+        "risk": "Code drift between analysis and implementation"
+      }
+    ],
+    "markdown": "# Release readiness\n\n**Proposed version bump:** PATCH\n\n## Checklist\n\n- [x] Validation gate passed\n- [x] Every acceptance criterion traced to a test\n- [x] Design reviewed (ADRs recorded)\n- [x] Protected changes approved (2 approval decision(s))\n- [x] No destructive SQL in the change set (additive migration only)\n- [x] Rollback plan documented\n- [x] Audit trail hash chain intact\n\n## Rollback plan\n\n1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.\n\n## Patch\n\n`release/changes.patch` (8 files)\n"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "key": "validation-report",
+  "version": 2,
+  "producedBy": "validation",
+  "createdAt": "2026-12-01T16:30:20.800469676Z",
+  "hash": "a4b54c8e78ab",
+  "derivedFrom": [
+    "plan@v1",
+    "test-matrix@v1",
+    "docs@v1"
+  ],
+  "data": {
+    "passed": true,
+    "buildMode": "PARSE",
+    "checks": [
+      {
+        "name": "java-syntax",
+        "details": "parsed 22 files",
+        "passed": true
+      },
+      {
+        "skipped": true,
+        "details": "Skipped (build mode PARSE): run with --build maven to compile and execute the test suite",
+        "name": "maven-build-and-tests",
+        "passed": true
+      },
+      {
+        "name": "policy-rescan",
+        "details": "No blocking findings in added lines",
+        "passed": true
+      },
+      {
+        "name": "acceptance-traceability",
+        "details": "Every acceptance criterion has at least one test",
+        "passed": true
+      },
+      {
+        "name": "plan-completion",
+        "details": "All planned tasks applied",
+        "passed": true
+      },
+      {
+        "name": "hygiene",
+        "details": "No conflict markers / agent TODOs",
+        "passed": true
+      }
+    ],
+    "changedFiles": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/changes/brownfield-20261201-103019-716.md",
+      "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+      "src/main/java/com/example/urlshortener/dto/Dtos.java",
+      "src/main/java/com/example/urlshortener/service/UrlService.java",
+      "src/main/resources/schema.sql",
+      "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+    ],
+    "blockingSummary": "",
+    "markdown": "# Validation report: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 22 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n"
+  }
+}

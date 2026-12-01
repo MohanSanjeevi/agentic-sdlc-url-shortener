@@ -1,0 +1,23 @@
+{
+  "key": "changes:LH-T3",
+  "version": 1,
+  "producedBy": "impl:LH-T3",
+  "createdAt": "2026-12-01T16:30:19.063251144Z",
+  "hash": "b5c8cb7b5fc2",
+  "derivedFrom": [
+    "plan@v1",
+    "design@v2"
+  ],
+  "data": {
+    "task": "LH-T3",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java"
+    ],
+    "operations": [
+      "CREATE src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

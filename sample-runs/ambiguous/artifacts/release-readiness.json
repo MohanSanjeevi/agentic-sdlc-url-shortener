@@ -1,0 +1,97 @@
+{
+  "key": "release-readiness",
+  "version": 1,
+  "producedBy": "release-readiness",
+  "createdAt": "2026-12-01T16:30:21.952500186Z",
+  "hash": "09b77a7eef6f",
+  "derivedFrom": [
+    "validation-report@v1",
+    "design@v2",
+    "impact@v2",
+    "plan@v2",
+    "test-matrix@v1"
+  ],
+  "data": {
+    "versionBump": "MINOR",
+    "checklist": [
+      {
+        "ok": true,
+        "item": "Validation gate passed"
+      },
+      {
+        "ok": true,
+        "item": "Every acceptance criterion traced to a test"
+      },
+      {
+        "ok": true,
+        "item": "Design reviewed (ADRs recorded)"
+      },
+      {
+        "ok": true,
+        "item": "Protected changes approved (1 approval decision(s))"
+      },
+      {
+        "ok": true,
+        "item": "No destructive SQL in the change set (additive migration only)"
+      },
+      {
+        "ok": true,
+        "item": "Rollback plan documented"
+      },
+      {
+        "ok": true,
+        "item": "Audit trail hash chain intact"
+      }
+    ],
+    "rollbackPlan": "1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. No schema change.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.",
+    "patch": "release/changes.patch",
+    "changedFiles": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/changes/ambiguous-20261201-103020-985.md",
+      "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+      "src/main/java/com/example/urlshortener/config/AppProperties.java",
+      "src/main/java/com/example/urlshortener/service/UrlService.java",
+      "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+      "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+      "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+      "src/main/resources/application.yml",
+      "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java",
+      "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+      "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+      "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java"
+    ],
+    "tasks": 5,
+    "openRisks": [
+      {
+        "impact": "LOW",
+        "risk": "Existing links to internal hosts keep working",
+        "mitigation": "Validation applies to new/updated links; a one-off report query can list existing ones",
+        "id": "R-SG-1",
+        "likelihood": "LOW"
+      },
+      {
+        "impact": "MEDIUM",
+        "risk": "Behind an LB without config, all users share one rate-limit bucket",
+        "mitigation": "Release note + config documented; health of 429 rate monitored after deploy",
+        "id": "R-TP-1",
+        "likelihood": "MEDIUM"
+      },
+      {
+        "impact": "LOW",
+        "risk": "Stale miss across instances for up to 30s after creation",
+        "mitigation": "TTL bounded; documented; shared-cache invalidation when scaling out",
+        "id": "R-NC-1",
+        "likelihood": "MEDIUM"
+      },
+      {
+        "impact": "MEDIUM",
+        "risk": "Code drift between analysis and implementation",
+        "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+        "id": "R-X-2",
+        "likelihood": "LOW"
+      }
+    ],
+    "markdown": "# Release readiness\n\n**Proposed version bump:** MINOR\n\n## Checklist\n\n- [x] Validation gate passed\n- [x] Every acceptance criterion traced to a test\n- [x] Design reviewed (ADRs recorded)\n- [x] Protected changes approved (1 approval decision(s))\n- [x] No destructive SQL in the change set (additive migration only)\n- [x] Rollback plan documented\n- [x] Audit trail hash chain intact\n\n## Rollback plan\n\n1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. No schema change.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.\n\n## Patch\n\n`release/changes.patch` (14 files)\n"
+  }
+}

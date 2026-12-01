@@ -1,0 +1,87 @@
+{
+  "key": "impact",
+  "version": 1,
+  "producedBy": "impact-analysis",
+  "createdAt": "2026-12-01T16:30:19.933543310Z",
+  "hash": "b9383e41ddf4",
+  "derivedFrom": [
+    "requirements@v1",
+    "codebase-index@v1"
+  ],
+  "data": {
+    "perIntent": [
+      {
+        "intent": "MAX_CLICKS",
+        "impactedClasses": [
+          "ShortUrl",
+          "Dtos",
+          "UrlService",
+          "ClickEventBuffer",
+          "RedirectController"
+        ],
+        "dependents": [
+          "AnalyticsService",
+          "ShortUrlRepository",
+          "UrlController",
+          "ClickBufferHealthIndicator"
+        ],
+        "callSites": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java:246  `new UrlResponse(`",
+          "src/main/java/com/example/urlshortener/service/UrlService.java:116  `new Prepared(`",
+          "src/main/java/com/example/urlshortener/service/UrlService.java:221  `redirectCache.put(`"
+        ],
+        "apiChanges": [
+          "CHANGED POST /api/v1/urls: optional field maxClicks",
+          "CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks",
+          "CHANGED UrlResponse: new field maxClicks",
+          "CHANGED GET /{code}: 410 when click limit reached"
+        ],
+        "schemaChange": true,
+        "expectedPolicyAction": "REQUIRE_APPROVAL"
+      }
+    ],
+    "filesModified": [
+      "src/main/resources/schema.sql",
+      "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+      "src/main/java/com/example/urlshortener/dto/Dtos.java",
+      "src/main/java/com/example/urlshortener/service/UrlService.java",
+      "README.md"
+    ],
+    "filesCreated": [
+      "src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java"
+    ],
+    "blastRadius": [
+      "AnalyticsService",
+      "ShortUrlRepository",
+      "UrlController",
+      "ClickBufferHealthIndicator"
+    ],
+    "dataFlows": [
+      "RedirectController → UrlService → ShortUrl",
+      "UrlController → AnalyticsService → ShortUrl",
+      "RedirectController → UrlService → ClickEventRepository → [click_event]",
+      "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ClickEventRepository → [click_event]",
+      "UrlController → UrlService → ShortUrlRepository → [short_url]",
+      "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+      "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]"
+    ],
+    "schemaChange": true,
+    "publicApiChange": true,
+    "crossIntentConflicts": [],
+    "infeasibleChanges": [],
+    "feasible": true,
+    "expectedPolicyFindings": [
+      {
+        "rule": "CHG-001-protected-path",
+        "category": "change-control",
+        "action": "REQUIRE_APPROVAL",
+        "risk": "HIGH",
+        "path": "src/main/resources/schema.sql",
+        "message": "Protected file (schema / build / runtime config) requires human approval"
+      }
+    ],
+    "riskLevel": "HIGH",
+    "markdown": "# Impact analysis\n\n**Risk:** HIGH · schema change: true · public API change: true · feasible: true\n\n## MAX_CLICKS\n\n- Impacted: [ShortUrl, Dtos, UrlService, ClickEventBuffer, RedirectController]\n- Dependents (blast radius): [AnalyticsService, ShortUrlRepository, UrlController, ClickBufferHealthIndicator]\n- API changes: [CHANGED POST /api/v1/urls: optional field maxClicks, CHANGED PATCH /api/v1/urls/{code}: optional field maxClicks, CHANGED UrlResponse: new field maxClicks, CHANGED GET /{code}: 410 when click limit reached]\n- Expected policy action: REQUIRE_APPROVAL\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/service/UrlService.java:246  `new UrlResponse(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:116  `new Prepared(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:221  `redirectCache.put(`\n\n## Data flows touched\n\n- RedirectController → UrlService → ShortUrl\n- UrlController → AnalyticsService → ShortUrl\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n\n## Files\n\n- Modified: [src/main/resources/schema.sql, src/main/java/com/example/urlshortener/domain/ShortUrl.java, src/main/java/com/example/urlshortener/dto/Dtos.java, src/main/java/com/example/urlshortener/service/UrlService.java, README.md]\n- Created: [src/test/java/com/example/urlshortener/MaxClicksIntegrationTest.java]\n"
+  }
+}

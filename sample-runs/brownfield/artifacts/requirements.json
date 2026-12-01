@@ -1,0 +1,81 @@
+{
+  "key": "requirements",
+  "version": 1,
+  "producedBy": "requirements",
+  "createdAt": "2026-12-01T16:30:19.858735222Z",
+  "hash": "0628c404a310",
+  "derivedFrom": [],
+  "data": {
+    "title": "Per-link click limit (maxClicks) on the existing service",
+    "type": "BROWNFIELD",
+    "originalText": "Add an optional per-link click limit (maxClicks) to the existing URL shortener: once a link has been followed maxClicks times it must stop redirecting. The limit must be settable at creation and raisable via PATCH.",
+    "amendments": [],
+    "normalizedProblem": "Deliver: Per-link maximum click limit.",
+    "intents": [
+      "MAX_CLICKS"
+    ],
+    "functional": [
+      {
+        "id": "FR-1",
+        "text": "POST /api/v1/urls accepts optional positive maxClicks",
+        "intent": "MAX_CLICKS"
+      },
+      {
+        "id": "FR-2",
+        "text": "PATCH /api/v1/urls/{code} can set/raise maxClicks",
+        "intent": "MAX_CLICKS"
+      },
+      {
+        "id": "FR-3",
+        "text": "Responses expose maxClicks",
+        "intent": "MAX_CLICKS"
+      },
+      {
+        "id": "FR-4",
+        "text": "Redirect returns 410 Gone once clickCount >= maxClicks",
+        "intent": "MAX_CLICKS"
+      }
+    ],
+    "nonFunctional": [
+      "No extra database round-trip for links without a limit (cache path unchanged)",
+      "Backward compatible: existing clients and rows unaffected (column nullable)"
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "MC-AC1",
+        "text": "A link created with maxClicks=1 redirects once and then returns 410",
+        "intent": "MAX_CLICKS"
+      },
+      {
+        "id": "MC-AC2",
+        "text": "maxClicks is returned in the create/get response",
+        "intent": "MAX_CLICKS"
+      },
+      {
+        "id": "MC-AC3",
+        "text": "maxClicks <= 0 is rejected with 400",
+        "intent": "MAX_CLICKS"
+      },
+      {
+        "id": "MC-AC4",
+        "text": "Raising maxClicks via PATCH re-enables an exhausted link",
+        "intent": "MAX_CLICKS"
+      }
+    ],
+    "assumptions": [
+      "Eventual consistency of the limit (one flush interval) is acceptable for marketing links"
+    ],
+    "outOfScope": [
+      "Per-visitor limits",
+      "Exact (transactional) enforcement"
+    ],
+    "ambiguity": {
+      "score": 0.0,
+      "vagueTerms": [],
+      "questions": [],
+      "answers": {},
+      "resolved": true
+    },
+    "markdown": "# Requirements: Per-link click limit (maxClicks) on the existing service\n\n**Original request:** Add an optional per-link click limit (maxClicks) to the existing URL shortener: once a link has been followed maxClicks times it must stop redirecting. The limit must be settable at creation and raisable via PATCH.\n\n**Normalized problem:** Deliver: Per-link maximum click limit.\n\n## Ambiguity (score 0.0)\n\nNo vague terms detected.\n\n\n## Functional requirements\n\n- FR-1 [MAX_CLICKS] POST /api/v1/urls accepts optional positive maxClicks\n- FR-2 [MAX_CLICKS] PATCH /api/v1/urls/{code} can set/raise maxClicks\n- FR-3 [MAX_CLICKS] Responses expose maxClicks\n- FR-4 [MAX_CLICKS] Redirect returns 410 Gone once clickCount >= maxClicks\n\n## Non-functional requirements\n\n- No extra database round-trip for links without a limit (cache path unchanged)\n- Backward compatible: existing clients and rows unaffected (column nullable)\n\n## Acceptance criteria\n\n- **MC-AC1** A link created with maxClicks=1 redirects once and then returns 410\n- **MC-AC2** maxClicks is returned in the create/get response\n- **MC-AC3** maxClicks <= 0 is rejected with 400\n- **MC-AC4** Raising maxClicks via PATCH re-enables an exhausted link\n\n## Assumptions\n\n- Eventual consistency of the limit (one flush interval) is acceptable for marketing links\n\n## Out of scope\n\n- Per-visitor limits\n- Exact (transactional) enforcement\n"
+  }
+}

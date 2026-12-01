@@ -1,0 +1,34 @@
+{
+  "id": "ambiguous",
+  "type": "AMBIGUOUS",
+  "title": "\"Make it more secure and faster for enterprise\"",
+  "requirement": "Make the URL shortener more secure and faster so it is ready for enterprise customers.",
+  "scriptedApprovals": [
+    {
+      "kind": "PROTECTED_CHANGE",
+      "decision": "APPROVE",
+      "approver": "platform-owner (scripted)",
+      "comment": "New trusted-proxies config key with secure empty default: approved."
+    },
+    {
+      "kind": "RELEASE_SIGNOFF",
+      "decision": "APPROVE",
+      "approver": "release-manager (scripted)",
+      "comment": "Approved. Load test for p99 target scheduled post-deploy."
+    }
+  ],
+  "scriptedClarifications": {
+    "Q-SEC": "a",
+    "Q-PERF": "a; p99 redirect latency < 50ms under scanner traffic",
+    "Q-SCOPE": "c"
+  },
+  "events": [
+    {
+      "afterStage": "planning",
+      "type": "AMEND_REQUIREMENT",
+      "by": "security-review (scripted)",
+      "text": "Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition)."
+    }
+  ],
+  "chaos": []
+}

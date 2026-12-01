@@ -1,0 +1,37 @@
+{
+  "id": "greenfield",
+  "type": "GREENFIELD",
+  "title": "Link health monitoring (new bounded context)",
+  "requirement": "Build a new link health monitoring capability: periodically probe each short link's destination, store the latest result, and expose health per link plus a fleet-wide report so operations can find dead links.",
+  "scriptedApprovals": [
+    {
+      "kind": "OUTPUT_REVIEW",
+      "stage": "architecture",
+      "decision": "REJECT",
+      "approver": "principal-engineer (scripted)",
+      "comment": "Probing user-supplied URLs server-side is an SSRF vector. Never probe private, loopback or cloud metadata addresses."
+    },
+    {
+      "kind": "OUTPUT_REVIEW",
+      "stage": "architecture",
+      "decision": "APPROVE",
+      "approver": "principal-engineer (scripted)",
+      "comment": "SSRF guard is in the design now. Approved."
+    },
+    {
+      "kind": "PROTECTED_CHANGE",
+      "decision": "APPROVE",
+      "approver": "dba (scripted)",
+      "comment": "Additive CREATE TABLE IF NOT EXISTS, no impact on existing tables."
+    },
+    {
+      "kind": "RELEASE_SIGNOFF",
+      "decision": "APPROVE",
+      "approver": "release-manager (scripted)",
+      "comment": "Go for release."
+    }
+  ],
+  "scriptedClarifications": {},
+  "events": [],
+  "chaos": []
+}

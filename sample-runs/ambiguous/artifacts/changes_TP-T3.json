@@ -1,0 +1,29 @@
+{
+  "key": "changes:TP-T3",
+  "version": 1,
+  "producedBy": "impl:TP-T3",
+  "createdAt": "2026-12-01T16:30:21.414095198Z",
+  "hash": "680e9f022e4f",
+  "derivedFrom": [
+    "plan@v2",
+    "design@v2"
+  ],
+  "data": {
+    "task": "TP-T3",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+      "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java"
+    ],
+    "operations": [
+      "INSERT_AFTER src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+      "REPLACE src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+      "REPLACE src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

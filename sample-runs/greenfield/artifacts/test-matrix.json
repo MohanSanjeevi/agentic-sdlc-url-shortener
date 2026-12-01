@@ -1,0 +1,51 @@
+{
+  "key": "test-matrix",
+  "version": 1,
+  "producedBy": "tests",
+  "createdAt": "2026-12-01T16:30:19.084569886Z",
+  "hash": "3f7724118e71",
+  "derivedFrom": [
+    "plan@v1",
+    "requirements@v1"
+  ],
+  "data": {
+    "generatedFiles": [
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java",
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java"
+    ],
+    "rows": [
+      {
+        "text": "2xx/3xx responses are HEALTHY; 401/403/405/429 count as reachable; other 4xx/5xx are BROKEN; network errors are UNREACHABLE",
+        "tests": [
+          "LinkHealthClassifierTest.java#classifiesHttpStatuses",
+          "LinkHealthClassifierTest.java#networkErrorsAreUnreachable",
+          "LinkHealthClassifierTest.java#privateAndLocalHostsAreNeverProbed"
+        ],
+        "ac": "LH-AC1"
+      },
+      {
+        "text": "GET /api/v1/urls/{code}/health returns UNCHECKED for a link that was never probed",
+        "tests": [
+          "LinkHealthApiIntegrationTest.java#neverProbedLinkIsUnchecked"
+        ],
+        "ac": "LH-AC2"
+      },
+      {
+        "text": "On-demand check records a result and returns it",
+        "tests": [
+          "LinkHealthApiIntegrationTest.java#onDemandCheckRecordsResult"
+        ],
+        "ac": "LH-AC3"
+      },
+      {
+        "text": "GET /api/v1/link-health/report returns totals per status",
+        "tests": [
+          "LinkHealthApiIntegrationTest.java#reportReturnsTotals"
+        ],
+        "ac": "LH-AC4"
+      }
+    ],
+    "uncovered": [],
+    "markdown": "# Test traceability matrix\n\n| AC | Criterion | Tests |\n|---|---|---|\n| LH-AC1 | 2xx/3xx responses are HEALTHY; 401/403/405/429 count as reachable; other 4xx/5xx are BROKEN; network errors are UNREACHABLE | LinkHealthClassifierTest.java#classifiesHttpStatuses<br/>LinkHealthClassifierTest.java#networkErrorsAreUnreachable<br/>LinkHealthClassifierTest.java#privateAndLocalHostsAreNeverProbed |\n| LH-AC2 | GET /api/v1/urls/{code}/health returns UNCHECKED for a link that was never probed | LinkHealthApiIntegrationTest.java#neverProbedLinkIsUnchecked |\n| LH-AC3 | On-demand check records a result and returns it | LinkHealthApiIntegrationTest.java#onDemandCheckRecordsResult |\n| LH-AC4 | GET /api/v1/link-health/report returns totals per status | LinkHealthApiIntegrationTest.java#reportReturnsTotals |\n"
+  }
+}

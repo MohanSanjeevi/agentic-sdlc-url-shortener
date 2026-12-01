@@ -1,0 +1,2390 @@
+{
+  "runId": "ambiguous-20261201-103020-985",
+  "status": "COMPLETED",
+  "stopReason": null,
+  "savedAt": "2026-12-01T16:30:21.997102473Z",
+  "scenario": {
+    "id": "ambiguous",
+    "type": "AMBIGUOUS",
+    "title": "\"Make it more secure and faster for enterprise\"",
+    "requirement": "Make the URL shortener more secure and faster so it is ready for enterprise customers.",
+    "scriptedApprovals": [
+      {
+        "kind": "PROTECTED_CHANGE",
+        "decision": "APPROVE",
+        "approver": "platform-owner (scripted)",
+        "comment": "New trusted-proxies config key with secure empty default: approved."
+      },
+      {
+        "kind": "RELEASE_SIGNOFF",
+        "decision": "APPROVE",
+        "approver": "release-manager (scripted)",
+        "comment": "Approved. Load test for p99 target scheduled post-deploy."
+      }
+    ],
+    "scriptedClarifications": {
+      "Q-SEC": "a",
+      "Q-PERF": "a; p99 redirect latency < 50ms under scanner traffic",
+      "Q-SCOPE": "c"
+    },
+    "events": [
+      {
+        "afterStage": "planning",
+        "type": "AMEND_REQUIREMENT",
+        "by": "security-review (scripted)",
+        "text": "Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition)."
+      }
+    ],
+    "chaos": []
+  },
+  "options": {
+    "targetRepo": "/home/claude/agentic-sdlc/target-app/url-shortener",
+    "runsDir": "/home/claude/agentic-sdlc/.sdlc/runs",
+    "autonomy": "GUARDED",
+    "buildMode": "PARSE",
+    "parallelism": 4,
+    "maxStageExecutions": 80,
+    "maxWallClockSeconds": 1800,
+    "haltAfterStage": null
+  },
+  "stages": {
+    "requirements": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "requirements-agent",
+      "startedAt": "2026-12-01T16:30:21.292060211Z",
+      "finishedAt": "2026-12-01T16:30:21.302055110Z",
+      "consumed": {},
+      "produced": {
+        "requirements": 2
+      }
+    },
+    "codebase-index": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "codebase-index-agent",
+      "startedAt": "2026-12-01T16:30:21.070891907Z",
+      "finishedAt": "2026-12-01T16:30:21.176575153Z",
+      "consumed": {},
+      "produced": {
+        "codebase-index": 1
+      }
+    },
+    "impact-analysis": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "impact-analysis-agent",
+      "startedAt": "2026-12-01T16:30:21.310011670Z",
+      "finishedAt": "2026-12-01T16:30:21.363225879Z",
+      "consumed": {
+        "requirements": 2,
+        "codebase-index": 1
+      },
+      "produced": {
+        "impact": 2
+      }
+    },
+    "architecture": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "architecture-agent",
+      "startedAt": "2026-12-01T16:30:21.368337511Z",
+      "finishedAt": "2026-12-01T16:30:21.372929584Z",
+      "consumed": {
+        "requirements": 2,
+        "impact": 2
+      },
+      "produced": {
+        "design": 2
+      }
+    },
+    "planning": {
+      "status": "SUCCEEDED",
+      "executions": 2,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "planning-agent",
+      "startedAt": "2026-12-01T16:30:21.376215219Z",
+      "finishedAt": "2026-12-01T16:30:21.378459692Z",
+      "consumed": {
+        "requirements": 2,
+        "design": 2
+      },
+      "produced": {
+        "plan": 2
+      }
+    },
+    "tests": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "test-agent",
+      "startedAt": "2026-12-01T16:30:21.422394227Z",
+      "finishedAt": "2026-12-01T16:30:21.431962944Z",
+      "consumed": {
+        "plan": 2,
+        "requirements": 2
+      },
+      "produced": {
+        "test-matrix": 1
+      }
+    },
+    "docs": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "documentation-agent",
+      "startedAt": "2026-12-01T16:30:21.422443198Z",
+      "finishedAt": "2026-12-01T16:30:21.446785142Z",
+      "consumed": {
+        "plan": 2,
+        "design": 2,
+        "requirements": 2
+      },
+      "produced": {
+        "docs": 1
+      }
+    },
+    "validation": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "validation-agent",
+      "startedAt": "2026-12-01T16:30:21.451622335Z",
+      "finishedAt": "2026-12-01T16:30:21.909552221Z",
+      "consumed": {
+        "plan": 2,
+        "test-matrix": 1,
+        "docs": 1
+      },
+      "produced": {
+        "validation-report": 1
+      }
+    },
+    "release-readiness": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "release-readiness-agent",
+      "startedAt": "2026-12-01T16:30:21.914040489Z",
+      "finishedAt": "2026-12-01T16:30:21.953271291Z",
+      "consumed": {
+        "validation-report": 1,
+        "design": 2,
+        "impact": 2,
+        "plan": 2,
+        "test-matrix": 1
+      },
+      "produced": {
+        "release-readiness": 1
+      }
+    },
+    "summary": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "summary-agent",
+      "startedAt": "2026-12-01T16:30:21.957082500Z",
+      "finishedAt": "2026-12-01T16:30:21.962923613Z",
+      "consumed": {
+        "requirements": 2,
+        "design": 2,
+        "plan": 2,
+        "impact": 2,
+        "validation-report": 1,
+        "release-readiness": 1,
+        "test-matrix": 1
+      },
+      "produced": {
+        "summary": 1
+      }
+    },
+    "impl:TP-T1": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:21.383367278Z",
+      "finishedAt": "2026-12-01T16:30:21.394298917Z",
+      "consumed": {
+        "plan": 2,
+        "design": 2
+      },
+      "produced": {
+        "changes:TP-T1": 1
+      }
+    },
+    "impl:TP-T2": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:21.390041013Z",
+      "finishedAt": "2026-12-01T16:30:21.398411461Z",
+      "consumed": {
+        "plan": 2,
+        "design": 2
+      },
+      "produced": {
+        "changes:TP-T2": 1
+      }
+    },
+    "impl:TP-T3": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:21.402402664Z",
+      "finishedAt": "2026-12-01T16:30:21.414310466Z",
+      "consumed": {
+        "plan": 2,
+        "design": 2
+      },
+      "produced": {
+        "changes:TP-T3": 1
+      }
+    },
+    "impl:NC-T1": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:21.390063800Z",
+      "finishedAt": "2026-12-01T16:30:21.407299356Z",
+      "consumed": {
+        "plan": 2,
+        "design": 2
+      },
+      "produced": {
+        "changes:NC-T1": 1
+      }
+    },
+    "impl:SG-T1": {
+      "status": "SUCCEEDED",
+      "executions": 1,
+      "reviewCycles": 0,
+      "lastError": null,
+      "agentUsed": "implementation-agent",
+      "startedAt": "2026-12-01T16:30:21.390131754Z",
+      "finishedAt": "2026-12-01T16:30:21.403799609Z",
+      "consumed": {
+        "plan": 2,
+        "design": 2
+      },
+      "produced": {
+        "changes:SG-T1": 1
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "key": "requirements",
+      "version": 1,
+      "producedBy": "requirements",
+      "createdAt": "2026-12-01T16:30:21.139718232Z",
+      "hash": "31b7bb215860",
+      "derivedFrom": [],
+      "data": {
+        "title": "\"Make it more secure and faster for enterprise\"",
+        "type": "AMBIGUOUS",
+        "originalText": "Make the URL shortener more secure and faster so it is ready for enterprise customers.",
+        "amendments": [],
+        "normalizedProblem": "Deliver: Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning); Negative cache for unknown short codes.",
+        "intents": [
+          "TRUSTED_PROXY",
+          "NEGATIVE_CACHE"
+        ],
+        "functional": [
+          {
+            "id": "FR-1",
+            "intent": "TRUSTED_PROXY",
+            "text": "New config app.trusted-proxies (list of proxy IPs; default empty = never trust headers)"
+          },
+          {
+            "id": "FR-2",
+            "intent": "TRUSTED_PROXY",
+            "text": "Rate limiting and click analytics use the trusted-proxy aware resolver"
+          },
+          {
+            "id": "FR-3",
+            "intent": "NEGATIVE_CACHE",
+            "text": "Unknown codes are remembered for 30s and answered 404 without a DB query"
+          },
+          {
+            "id": "FR-4",
+            "intent": "NEGATIVE_CACHE",
+            "text": "Creating a link immediately invalidates a cached miss for its code"
+          }
+        ],
+        "nonFunctional": [
+          "Clarified target (Q-PERF): p99 redirect latency < 50ms under scanner traffic",
+          "Secure by default",
+          "No behaviour change for deployments that configure their load balancer IPs",
+          "Redirect p99 latency target < 50 ms under scanner traffic (to be confirmed by load test)",
+          "Bounded memory (same max size as the redirect cache)"
+        ],
+        "acceptanceCriteria": [
+          {
+            "id": "TP-AC1",
+            "intent": "TRUSTED_PROXY",
+            "text": "A spoofed X-Forwarded-For from an untrusted peer is ignored"
+          },
+          {
+            "id": "TP-AC2",
+            "intent": "TRUSTED_PROXY",
+            "text": "Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used"
+          },
+          {
+            "id": "TP-AC3",
+            "intent": "TRUSTED_PROXY",
+            "text": "Rotating X-Forwarded-For values no longer bypasses the write rate limit"
+          },
+          {
+            "id": "NC-AC1",
+            "intent": "NEGATIVE_CACHE",
+            "text": "A code that 404'd and is then created redirects immediately (no stale miss)"
+          },
+          {
+            "id": "NC-AC2",
+            "intent": "NEGATIVE_CACHE",
+            "text": "Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)"
+          }
+        ],
+        "assumptions": [
+          "The deployment knows its load balancer IPs",
+          "Single application instance (or tolerance of a 30s cross-instance window)"
+        ],
+        "outOfScope": [
+          "Enterprise features beyond the selected items (SSO, multi-tenancy): follow-up epic",
+          "CIDR ranges in app.trusted-proxies (exact IPs only in this iteration)",
+          "Distributed cache invalidation"
+        ],
+        "ambiguity": {
+          "score": 1.0,
+          "vagueTerms": [
+            "secure",
+            "faster",
+            "enterprise"
+          ],
+          "questions": [
+            {
+              "assumed": false,
+              "answer": "a",
+              "question": "'More secure' against what? Pick the threats to address in this iteration.",
+              "id": "Q-SEC"
+            },
+            {
+              "assumed": false,
+              "answer": "a; p99 redirect latency < 50ms under scanner traffic",
+              "question": "'Faster' for which path and what target? (e.g. 'a; p99 < 50ms')",
+              "id": "Q-PERF"
+            },
+            {
+              "assumed": false,
+              "answer": "c",
+              "question": "What does 'enterprise-ready' include for this release?",
+              "id": "Q-SCOPE"
+            }
+          ],
+          "answers": {
+            "Q-SEC": "a",
+            "Q-PERF": "a; p99 redirect latency < 50ms under scanner traffic",
+            "Q-SCOPE": "c"
+          },
+          "resolved": true
+        },
+        "markdown": "# Requirements: \"Make it more secure and faster for enterprise\"\n\n**Original request:** Make the URL shortener more secure and faster so it is ready for enterprise customers.\n\n**Normalized problem:** Deliver: Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning); Negative cache for unknown short codes.\n\n## Ambiguity (score 1.0)\n\n- **Q-SEC** 'More secure' against what? Pick the threats to address in this iteration. → `a`\n- **Q-PERF** 'Faster' for which path and what target? (e.g. 'a; p99 < 50ms') → `a; p99 redirect latency < 50ms under scanner traffic`\n- **Q-SCOPE** What does 'enterprise-ready' include for this release? → `c`\n\n## Functional requirements\n\n- FR-1 [TRUSTED_PROXY] New config app.trusted-proxies (list of proxy IPs; default empty = never trust headers)\n- FR-2 [TRUSTED_PROXY] Rate limiting and click analytics use the trusted-proxy aware resolver\n- FR-3 [NEGATIVE_CACHE] Unknown codes are remembered for 30s and answered 404 without a DB query\n- FR-4 [NEGATIVE_CACHE] Creating a link immediately invalidates a cached miss for its code\n\n## Non-functional requirements\n\n- Clarified target (Q-PERF): p99 redirect latency < 50ms under scanner traffic\n- Secure by default\n- No behaviour change for deployments that configure their load balancer IPs\n- Redirect p99 latency target < 50 ms under scanner traffic (to be confirmed by load test)\n- Bounded memory (same max size as the redirect cache)\n\n## Acceptance criteria\n\n- **TP-AC1** A spoofed X-Forwarded-For from an untrusted peer is ignored\n- **TP-AC2** Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used\n- **TP-AC3** Rotating X-Forwarded-For values no longer bypasses the write rate limit\n- **NC-AC1** A code that 404'd and is then created redirects immediately (no stale miss)\n- **NC-AC2** Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)\n\n## Assumptions\n\n- The deployment knows its load balancer IPs\n- Single application instance (or tolerance of a 30s cross-instance window)\n\n## Out of scope\n\n- Enterprise features beyond the selected items (SSO, multi-tenancy): follow-up epic\n- CIDR ranges in app.trusted-proxies (exact IPs only in this iteration)\n- Distributed cache invalidation\n"
+      }
+    },
+    {
+      "key": "codebase-index",
+      "version": 1,
+      "producedBy": "codebase-index",
+      "createdAt": "2026-12-01T16:30:21.173458848Z",
+      "hash": "218f87ee538f",
+      "derivedFrom": [],
+      "data": {
+        "javaFiles": 21,
+        "mainLoc": 1481,
+        "classes": [
+          {
+            "name": "UrlShortenerApplication",
+            "file": "src/main/java/com/example/urlshortener/UrlShortenerApplication.java",
+            "package": "com.example.urlshortener",
+            "kind": "class",
+            "role": "config",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "AnalyticsService",
+            "file": "src/main/java/com/example/urlshortener/analytics/AnalyticsService.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "service",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ShortUrl",
+              "ApiException",
+              "UrlService"
+            ]
+          },
+          {
+            "name": "ClickBufferHealthIndicator",
+            "file": "src/main/java/com/example/urlshortener/analytics/ClickBufferHealthIndicator.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "health",
+            "endpoints": [],
+            "dependsOn": [
+              "ClickEventBuffer"
+            ]
+          },
+          {
+            "name": "ClickEventBuffer",
+            "file": "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+            "package": "com.example.urlshortener.analytics",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ClickEvent",
+              "ClickEventRepository",
+              "ShortUrlRepository",
+              "ClientInfo"
+            ]
+          },
+          {
+            "name": "AppProperties",
+            "file": "src/main/java/com/example/urlshortener/config/AppProperties.java",
+            "package": "com.example.urlshortener.config",
+            "kind": "record",
+            "role": "config",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ClickEvent",
+            "file": "src/main/java/com/example/urlshortener/domain/ClickEvent.java",
+            "package": "com.example.urlshortener.domain",
+            "kind": "class",
+            "role": "entity",
+            "table": "click_event",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ShortUrl",
+            "file": "src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+            "package": "com.example.urlshortener.domain",
+            "kind": "class",
+            "role": "entity",
+            "table": "short_url",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "Dtos",
+            "file": "src/main/java/com/example/urlshortener/dto/Dtos.java",
+            "package": "com.example.urlshortener.dto",
+            "kind": "class",
+            "role": "dto",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "ApiException",
+            "file": "src/main/java/com/example/urlshortener/exception/ApiException.java",
+            "package": "com.example.urlshortener.exception",
+            "kind": "class",
+            "role": "util",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "GlobalExceptionHandler",
+            "file": "src/main/java/com/example/urlshortener/exception/GlobalExceptionHandler.java",
+            "package": "com.example.urlshortener.exception",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [],
+            "dependsOn": [
+              "ApiException"
+            ]
+          },
+          {
+            "name": "ClickEventRepository",
+            "file": "src/main/java/com/example/urlshortener/repository/ClickEventRepository.java",
+            "package": "com.example.urlshortener.repository",
+            "kind": "interface",
+            "role": "repository",
+            "entity": "ClickEvent",
+            "endpoints": [],
+            "dependsOn": [
+              "ClickEvent"
+            ]
+          },
+          {
+            "name": "ShortUrlRepository",
+            "file": "src/main/java/com/example/urlshortener/repository/ShortUrlRepository.java",
+            "package": "com.example.urlshortener.repository",
+            "kind": "interface",
+            "role": "repository",
+            "entity": "ShortUrl",
+            "endpoints": [],
+            "dependsOn": [
+              "ShortUrl"
+            ]
+          },
+          {
+            "name": "UrlService",
+            "file": "src/main/java/com/example/urlshortener/service/UrlService.java",
+            "package": "com.example.urlshortener.service",
+            "kind": "class",
+            "role": "service",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ShortUrl",
+              "ApiException",
+              "ClickEventRepository",
+              "ShortUrlRepository",
+              "CodeGenerator",
+              "UrlValidator"
+            ]
+          },
+          {
+            "name": "ClientInfo",
+            "file": "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "util",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "CodeGenerator",
+            "file": "src/main/java/com/example/urlshortener/util/CodeGenerator.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties"
+            ]
+          },
+          {
+            "name": "UrlValidator",
+            "file": "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+            "package": "com.example.urlshortener.util",
+            "kind": "class",
+            "role": "component",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ApiException"
+            ]
+          },
+          {
+            "name": "RateLimitFilter",
+            "file": "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "filter",
+            "endpoints": [],
+            "dependsOn": [
+              "AppProperties",
+              "ClientInfo"
+            ]
+          },
+          {
+            "name": "RedirectController",
+            "file": "src/main/java/com/example/urlshortener/web/RedirectController.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [
+              {
+                "method": "GET",
+                "handler": "RedirectController.redirect",
+                "path": "/{code:[A-Za-z0-9_-]{3,32}}"
+              },
+              {
+                "method": "GET",
+                "handler": "RedirectController.home",
+                "path": "/"
+              }
+            ],
+            "dependsOn": [
+              "ClickEventBuffer",
+              "AppProperties",
+              "UrlService"
+            ]
+          },
+          {
+            "name": "RequestIdFilter",
+            "file": "src/main/java/com/example/urlshortener/web/RequestIdFilter.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "filter",
+            "endpoints": [],
+            "dependsOn": []
+          },
+          {
+            "name": "UrlController",
+            "file": "src/main/java/com/example/urlshortener/web/UrlController.java",
+            "package": "com.example.urlshortener.web",
+            "kind": "class",
+            "role": "controller",
+            "endpoints": [
+              {
+                "method": "POST",
+                "handler": "UrlController.create",
+                "path": "/api/v1/urls"
+              },
+              {
+                "method": "POST",
+                "handler": "UrlController.bulkCreate",
+                "path": "/api/v1/urls/bulk"
+              },
+              {
+                "method": "GET",
+                "handler": "UrlController.list",
+                "path": "/api/v1/urls"
+              },
+              {
+                "method": "GET",
+                "handler": "UrlController.get",
+                "path": "/api/v1/urls/{code}"
+              },
+              {
+                "method": "PATCH",
+                "handler": "UrlController.update",
+                "path": "/api/v1/urls/{code}"
+              },
+              {
+                "method": "DELETE",
+                "handler": "UrlController.delete",
+                "path": "/api/v1/urls/{code}"
+              },
+              {
+                "method": "GET",
+                "handler": "UrlController.analytics",
+                "path": "/api/v1/urls/{code}/analytics"
+              }
+            ],
+            "dependsOn": [
+              "AnalyticsService",
+              "UrlService"
+            ]
+          }
+        ],
+        "dependencyEdges": [
+          [
+            "AnalyticsService",
+            "AppProperties"
+          ],
+          [
+            "AnalyticsService",
+            "ShortUrl"
+          ],
+          [
+            "AnalyticsService",
+            "ApiException"
+          ],
+          [
+            "AnalyticsService",
+            "UrlService"
+          ],
+          [
+            "ClickBufferHealthIndicator",
+            "ClickEventBuffer"
+          ],
+          [
+            "ClickEventBuffer",
+            "AppProperties"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClickEvent"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClickEventRepository"
+          ],
+          [
+            "ClickEventBuffer",
+            "ShortUrlRepository"
+          ],
+          [
+            "ClickEventBuffer",
+            "ClientInfo"
+          ],
+          [
+            "GlobalExceptionHandler",
+            "ApiException"
+          ],
+          [
+            "ClickEventRepository",
+            "ClickEvent"
+          ],
+          [
+            "ShortUrlRepository",
+            "ShortUrl"
+          ],
+          [
+            "UrlService",
+            "AppProperties"
+          ],
+          [
+            "UrlService",
+            "ShortUrl"
+          ],
+          [
+            "UrlService",
+            "ApiException"
+          ],
+          [
+            "UrlService",
+            "ClickEventRepository"
+          ],
+          [
+            "UrlService",
+            "ShortUrlRepository"
+          ],
+          [
+            "UrlService",
+            "CodeGenerator"
+          ],
+          [
+            "UrlService",
+            "UrlValidator"
+          ],
+          [
+            "CodeGenerator",
+            "AppProperties"
+          ],
+          [
+            "UrlValidator",
+            "AppProperties"
+          ],
+          [
+            "UrlValidator",
+            "ApiException"
+          ],
+          [
+            "RateLimitFilter",
+            "AppProperties"
+          ],
+          [
+            "RateLimitFilter",
+            "ClientInfo"
+          ],
+          [
+            "RedirectController",
+            "ClickEventBuffer"
+          ],
+          [
+            "RedirectController",
+            "AppProperties"
+          ],
+          [
+            "RedirectController",
+            "UrlService"
+          ],
+          [
+            "UrlController",
+            "AnalyticsService"
+          ],
+          [
+            "UrlController",
+            "UrlService"
+          ]
+        ],
+        "endpoints": [
+          {
+            "method": "GET",
+            "handler": "RedirectController.redirect",
+            "path": "/{code:[A-Za-z0-9_-]{3,32}}"
+          },
+          {
+            "method": "GET",
+            "handler": "RedirectController.home",
+            "path": "/"
+          },
+          {
+            "method": "POST",
+            "handler": "UrlController.create",
+            "path": "/api/v1/urls"
+          },
+          {
+            "method": "POST",
+            "handler": "UrlController.bulkCreate",
+            "path": "/api/v1/urls/bulk"
+          },
+          {
+            "method": "GET",
+            "handler": "UrlController.list",
+            "path": "/api/v1/urls"
+          },
+          {
+            "method": "GET",
+            "handler": "UrlController.get",
+            "path": "/api/v1/urls/{code}"
+          },
+          {
+            "method": "PATCH",
+            "handler": "UrlController.update",
+            "path": "/api/v1/urls/{code}"
+          },
+          {
+            "method": "DELETE",
+            "handler": "UrlController.delete",
+            "path": "/api/v1/urls/{code}"
+          },
+          {
+            "method": "GET",
+            "handler": "UrlController.analytics",
+            "path": "/api/v1/urls/{code}/analytics"
+          }
+        ],
+        "tables": [
+          {
+            "name": "short_url",
+            "columns": [
+              "id",
+              "code",
+              "original_url",
+              "custom_alias",
+              "active",
+              "created_at",
+              "updated_at",
+              "expires_at",
+              "click_count",
+              "last_accessed_at"
+            ]
+          },
+          {
+            "name": "click_event",
+            "columns": [
+              "id",
+              "code",
+              "clicked_at",
+              "ip_hash",
+              "referrer",
+              "browser",
+              "os",
+              "device_type"
+            ]
+          }
+        ],
+        "configKeys": [
+          "server.port",
+          "server.shutdown",
+          "spring.application.name",
+          "spring.lifecycle.timeout-per-shutdown-phase",
+          "spring.r2dbc.url",
+          "spring.r2dbc.username",
+          "spring.r2dbc.pool.initial-size",
+          "spring.r2dbc.pool.max-size",
+          "spring.r2dbc.pool.max-idle-time",
+          "spring.r2dbc.pool.validation-query",
+          "spring.sql.init.mode",
+          "spring.jackson.default-property-inclusion",
+          "app.base-url",
+          "app.code-length",
+          "app.redirect-status",
+          "app.db-timeout",
+          "app.rate-limit.enabled",
+          "app.rate-limit.write-per-minute",
+          "app.rate-limit.read-per-minute",
+          "app.rate-limit.redirect-per-minute",
+          "app.cache.max-size",
+          "app.cache.ttl",
+          "app.analytics.queue-capacity",
+          "app.analytics.batch-size",
+          "app.analytics.flush-interval",
+          "app.analytics.ip-salt",
+          "management.endpoints.web.exposure.include",
+          "management.endpoint.health.show-details",
+          "management.metrics.tags.application",
+          "logging.level.com.example.urlshortener",
+          "springdoc.api-docs.path",
+          "springdoc.swagger-ui.path",
+          "springdoc.swagger-ui.urls-primary-name",
+          "springdoc.swagger-ui.urls.url",
+          "springdoc.swagger-ui.urls.url",
+          "springdoc.swagger-ui.try-it-out-enabled",
+          "springdoc.swagger-ui.display-request-duration",
+          "springdoc.swagger-ui.operations-sorter"
+        ],
+        "testFiles": [
+          "src/test/java/com/example/urlshortener/UrlShortenerIntegrationTest.java"
+        ],
+        "markdown": "# Codebase index\n\n21 Java files, 1481 main LOC, 20 types.\n\n## Types\n\n| Type | Role | Depends on |\n|---|---|---|\n| `UrlShortenerApplication` | config |  |\n| `AnalyticsService` | service | AppProperties, ShortUrl, ApiException, UrlService |\n| `ClickBufferHealthIndicator` | health | ClickEventBuffer |\n| `ClickEventBuffer` | component | AppProperties, ClickEvent, ClickEventRepository, ShortUrlRepository, ClientInfo |\n| `AppProperties` | config |  |\n| `ClickEvent` | entity |  |\n| `ShortUrl` | entity |  |\n| `Dtos` | dto |  |\n| `ApiException` | util |  |\n| `GlobalExceptionHandler` | controller | ApiException |\n| `ClickEventRepository` | repository | ClickEvent |\n| `ShortUrlRepository` | repository | ShortUrl |\n| `UrlService` | service | AppProperties, ShortUrl, ApiException, ClickEventRepository, ShortUrlRepository, CodeGenerator, UrlValidator |\n| `ClientInfo` | util |  |\n| `CodeGenerator` | component | AppProperties |\n| `UrlValidator` | component | AppProperties, ApiException |\n| `RateLimitFilter` | filter | AppProperties, ClientInfo |\n| `RedirectController` | controller | ClickEventBuffer, AppProperties, UrlService |\n| `RequestIdFilter` | filter |  |\n| `UrlController` | controller | AnalyticsService, UrlService |\n\n## Endpoints\n\n- `GET /{code:[A-Za-z0-9_-]{3,32}}` → RedirectController.redirect\n- `GET /` → RedirectController.home\n- `POST /api/v1/urls` → UrlController.create\n- `POST /api/v1/urls/bulk` → UrlController.bulkCreate\n- `GET /api/v1/urls` → UrlController.list\n- `GET /api/v1/urls/{code}` → UrlController.get\n- `PATCH /api/v1/urls/{code}` → UrlController.update\n- `DELETE /api/v1/urls/{code}` → UrlController.delete\n- `GET /api/v1/urls/{code}/analytics` → UrlController.analytics\n\n## Tables\n\n- `short_url` [id, code, original_url, custom_alias, active, created_at, updated_at, expires_at, click_count, last_accessed_at]\n- `click_event` [id, code, clicked_at, ip_hash, referrer, browser, os, device_type]\n"
+      }
+    },
+    {
+      "key": "impact",
+      "version": 1,
+      "producedBy": "impact-analysis",
+      "createdAt": "2026-12-01T16:30:21.255656137Z",
+      "hash": "b85735d56dee",
+      "derivedFrom": [
+        "requirements@v1",
+        "codebase-index@v1"
+      ],
+      "data": {
+        "perIntent": [
+          {
+            "intent": "TRUSTED_PROXY",
+            "impactedClasses": [
+              "ClientInfo",
+              "RateLimitFilter",
+              "ClickEventBuffer",
+              "AppProperties"
+            ],
+            "dependents": [
+              "ClickBufferHealthIndicator",
+              "RedirectController",
+              "AnalyticsService",
+              "UrlService",
+              "CodeGenerator",
+              "UrlValidator",
+              "UrlController"
+            ],
+            "callSites": [
+              "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java:95  `ClientInfo.clientIp(`",
+              "src/main/java/com/example/urlshortener/web/RateLimitFilter.java:67  `ClientInfo.clientIp(`"
+            ],
+            "apiChanges": [
+              "BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer"
+            ],
+            "schemaChange": false,
+            "expectedPolicyAction": "REQUIRE_APPROVAL"
+          },
+          {
+            "intent": "NEGATIVE_CACHE",
+            "impactedClasses": [
+              "UrlService"
+            ],
+            "dependents": [
+              "AnalyticsService",
+              "RedirectController",
+              "UrlController"
+            ],
+            "callSites": [
+              "src/main/java/com/example/urlshortener/service/UrlService.java:218  `redirectCache.getIfPresent(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:85  `createdCounter.increment(`"
+            ],
+            "apiChanges": [
+              "NEW METRIC cache.gets{cache=missCache}"
+            ],
+            "schemaChange": false,
+            "expectedPolicyAction": "ALLOW"
+          }
+        ],
+        "filesModified": [
+          "src/main/java/com/example/urlshortener/config/AppProperties.java",
+          "src/main/resources/application.yml",
+          "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+          "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+          "README.md",
+          "src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "filesCreated": [
+          "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+          "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java",
+          "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java"
+        ],
+        "blastRadius": [
+          "ClickBufferHealthIndicator",
+          "RedirectController",
+          "AnalyticsService",
+          "UrlService",
+          "CodeGenerator",
+          "UrlValidator",
+          "UrlController"
+        ],
+        "dataFlows": [
+          "RateLimitFilter → ClientInfo",
+          "RedirectController → ClickEventBuffer → ClientInfo",
+          "RateLimitFilter",
+          "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+          "RateLimitFilter → AppProperties",
+          "RedirectController → AppProperties",
+          "UrlController → AnalyticsService → AppProperties",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]"
+        ],
+        "schemaChange": false,
+        "publicApiChange": false,
+        "crossIntentConflicts": [],
+        "infeasibleChanges": [],
+        "feasible": true,
+        "expectedPolicyFindings": [
+          {
+            "rule": "CHG-001-protected-path",
+            "category": "change-control",
+            "action": "REQUIRE_APPROVAL",
+            "risk": "HIGH",
+            "path": "src/main/resources/application.yml",
+            "message": "Protected file (schema / build / runtime config) requires human approval"
+          }
+        ],
+        "riskLevel": "MEDIUM",
+        "markdown": "# Impact analysis\n\n**Risk:** MEDIUM · schema change: false · public API change: false · feasible: true\n\n## TRUSTED_PROXY\n\n- Impacted: [ClientInfo, RateLimitFilter, ClickEventBuffer, AppProperties]\n- Dependents (blast radius): [ClickBufferHealthIndicator, RedirectController, AnalyticsService, UrlService, CodeGenerator, UrlValidator, UrlController]\n- API changes: [BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer]\n- Expected policy action: REQUIRE_APPROVAL\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java:95  `ClientInfo.clientIp(`\n  - src/main/java/com/example/urlshortener/web/RateLimitFilter.java:67  `ClientInfo.clientIp(`\n\n## NEGATIVE_CACHE\n\n- Impacted: [UrlService]\n- Dependents (blast radius): [AnalyticsService, RedirectController, UrlController]\n- API changes: [NEW METRIC cache.gets{cache=missCache}]\n- Expected policy action: ALLOW\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/service/UrlService.java:218  `redirectCache.getIfPresent(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:85  `createdCounter.increment(`\n\n## Data flows touched\n\n- RateLimitFilter → ClientInfo\n- RedirectController → ClickEventBuffer → ClientInfo\n- RateLimitFilter\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- RateLimitFilter → AppProperties\n- RedirectController → AppProperties\n- UrlController → AnalyticsService → AppProperties\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n\n## Files\n\n- Modified: [src/main/java/com/example/urlshortener/config/AppProperties.java, src/main/resources/application.yml, src/main/java/com/example/urlshortener/util/ClientInfo.java, src/main/java/com/example/urlshortener/web/RateLimitFilter.java, src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java, README.md, src/main/java/com/example/urlshortener/service/UrlService.java]\n- Created: [src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java, src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java, src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java]\n"
+      }
+    },
+    {
+      "key": "design",
+      "version": 1,
+      "producedBy": "architecture",
+      "createdAt": "2026-12-01T16:30:21.267030162Z",
+      "hash": "3b52cfb9f51b",
+      "derivedFrom": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "data": {
+        "intents": [
+          "TRUSTED_PROXY",
+          "NEGATIVE_CACHE"
+        ],
+        "params": {},
+        "components": [
+          {
+            "intent": "TRUSTED_PROXY",
+            "component": "util.ClientInfo (trusted-proxy aware resolution)"
+          },
+          {
+            "intent": "TRUSTED_PROXY",
+            "component": "config.AppProperties (+trustedProxies)"
+          },
+          {
+            "intent": "TRUSTED_PROXY",
+            "component": "web.RateLimitFilter / analytics.ClickEventBuffer (callers)"
+          },
+          {
+            "intent": "NEGATIVE_CACHE",
+            "component": "service.UrlService (+missCache, invalidation on create)"
+          }
+        ],
+        "apiChanges": [
+          {
+            "intent": "TRUSTED_PROXY",
+            "change": "BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer"
+          },
+          {
+            "intent": "NEGATIVE_CACHE",
+            "change": "NEW METRIC cache.gets{cache=missCache}"
+          }
+        ],
+        "schemaChanges": [],
+        "adrs": [
+          {
+            "id": "ADR-TP-1",
+            "intent": "TRUSTED_PROXY",
+            "title": "Allow-list of proxy IPs instead of 'trust first hop'",
+            "context": "Header-based client IP is only meaningful when set by infrastructure we control.",
+            "options": [
+              "A: keep trusting XFF (status quo, exploitable)",
+              "B: never trust XFF (breaks behind LB)",
+              "C: trust XFF only from configured proxy IPs, take right-most untrusted hop"
+            ],
+            "decision": "C, with an empty default (secure by default)",
+            "consequences": "Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket."
+          },
+          {
+            "id": "ADR-NC-1",
+            "intent": "NEGATIVE_CACHE",
+            "title": "In-process negative cache with short TTL and invalidate-on-create",
+            "context": "Misses are cheap to remember but must never hide a newly created link.",
+            "options": [
+              "A: no negative caching",
+              "B: Caffeine miss cache, 30s TTL, invalidated on create",
+              "C: Bloom filter of existing codes"
+            ],
+            "decision": "B: simplest correct option for a single instance",
+            "consequences": "Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out."
+          }
+        ],
+        "risks": [
+          {
+            "impact": "MEDIUM",
+            "risk": "Behind an LB without config, all users share one rate-limit bucket",
+            "mitigation": "Release note + config documented; health of 429 rate monitored after deploy",
+            "id": "R-TP-1",
+            "likelihood": "MEDIUM"
+          },
+          {
+            "impact": "LOW",
+            "risk": "Stale miss across instances for up to 30s after creation",
+            "mitigation": "TTL bounded; documented; shared-cache invalidation when scaling out",
+            "id": "R-NC-1",
+            "likelihood": "MEDIUM"
+          },
+          {
+            "impact": "MEDIUM",
+            "risk": "Code drift between analysis and implementation",
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "id": "R-X-2",
+            "likelihood": "LOW"
+          }
+        ],
+        "riskLevel": "MEDIUM",
+        "dataFlows": [
+          "RateLimitFilter → ClientInfo",
+          "RedirectController → ClickEventBuffer → ClientInfo",
+          "RateLimitFilter",
+          "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+          "RateLimitFilter → AppProperties",
+          "RedirectController → AppProperties",
+          "UrlController → AnalyticsService → AppProperties",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]"
+        ],
+        "markdown": "# Design\n\n**Risk level:** MEDIUM · **Parameters:** {}\n\n## Components\n\n- [TRUSTED_PROXY] util.ClientInfo (trusted-proxy aware resolution)\n- [TRUSTED_PROXY] config.AppProperties (+trustedProxies)\n- [TRUSTED_PROXY] web.RateLimitFilter / analytics.ClickEventBuffer (callers)\n- [NEGATIVE_CACHE] service.UrlService (+missCache, invalidation on create)\n\n## API / contract changes\n\n- BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer\n- NEW METRIC cache.gets{cache=missCache}\n\n## Schema changes\n\n\n## Data flows\n\n- RateLimitFilter → ClientInfo\n- RedirectController → ClickEventBuffer → ClientInfo\n- RateLimitFilter\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- RateLimitFilter → AppProperties\n- RedirectController → AppProperties\n- UrlController → AnalyticsService → AppProperties\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n\n## Architecture decision records\n\n### ADR-TP-1 Allow-list of proxy IPs instead of 'trust first hop'\n\n- **Context:** Header-based client IP is only meaningful when set by infrastructure we control.\n- **Options:** [A: keep trusting XFF (status quo, exploitable), B: never trust XFF (breaks behind LB), C: trust XFF only from configured proxy IPs, take right-most untrusted hop]\n- **Decision:** C, with an empty default (secure by default)\n- **Consequences:** Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket.\n\n### ADR-NC-1 In-process negative cache with short TTL and invalidate-on-create\n\n- **Context:** Misses are cheap to remember but must never hide a newly created link.\n- **Options:** [A: no negative caching, B: Caffeine miss cache, 30s TTL, invalidated on create, C: Bloom filter of existing codes]\n- **Decision:** B: simplest correct option for a single instance\n- **Consequences:** Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out.\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-TP-1 | Behind an LB without config, all users share one rate-limit bucket | MEDIUM | MEDIUM | Release note + config documented; health of 429 rate monitored after deploy |\n| R-NC-1 | Stale miss across instances for up to 30s after creation | MEDIUM | LOW | TTL bounded; documented; shared-cache invalidation when scaling out |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n"
+      }
+    },
+    {
+      "key": "plan",
+      "version": 1,
+      "producedBy": "planning",
+      "createdAt": "2026-12-01T16:30:21.278449335Z",
+      "hash": "09e527b08522",
+      "derivedFrom": [
+        "requirements@v1",
+        "design@v1"
+      ],
+      "data": {
+        "tasks": [
+          {
+            "id": "TP-T1",
+            "intent": "TRUSTED_PROXY",
+            "title": "Config: trusted proxies",
+            "files": [
+              "src/main/java/com/example/urlshortener/config/AppProperties.java",
+              "src/main/resources/application.yml"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "TP-AC2"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "TP-T2",
+            "intent": "TRUSTED_PROXY",
+            "title": "Resolver: trusted-proxy aware clientIp",
+            "files": [
+              "src/main/java/com/example/urlshortener/util/ClientInfo.java"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "TP-AC1",
+              "TP-AC2"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "TP-T3",
+            "intent": "TRUSTED_PROXY",
+            "title": "Callers: rate limiter + analytics",
+            "files": [
+              "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+              "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java"
+            ],
+            "dependsOn": [
+              "TP-T1",
+              "TP-T2"
+            ],
+            "acceptance": [
+              "TP-AC3"
+            ],
+            "wave": 1
+          },
+          {
+            "id": "NC-T1",
+            "intent": "NEGATIVE_CACHE",
+            "title": "Service: miss cache",
+            "files": [
+              "src/main/java/com/example/urlshortener/service/UrlService.java"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "NC-AC1",
+              "NC-AC2"
+            ],
+            "wave": 0
+          }
+        ],
+        "testTasks": [
+          "TP-T4",
+          "NC-T2"
+        ],
+        "docTasks": [
+          "TP-T5",
+          "NC-T3"
+        ],
+        "conflictEdges": [],
+        "parallelWaves": [
+          [
+            "TP-T1",
+            "TP-T2",
+            "NC-T1"
+          ],
+          [
+            "TP-T3"
+          ]
+        ],
+        "uncoveredAcceptance": [],
+        "params": {},
+        "markdown": "# Implementation plan\n\n| Task | Intent | Title | Depends on | Wave | AC |\n|---|---|---|---|---|---|\n| TP-T1 | TRUSTED_PROXY | Config: trusted proxies | [] | 0 | [TP-AC2] |\n| TP-T2 | TRUSTED_PROXY | Resolver: trusted-proxy aware clientIp | [] | 0 | [TP-AC1, TP-AC2] |\n| TP-T3 | TRUSTED_PROXY | Callers: rate limiter + analytics | [TP-T1, TP-T2] | 1 | [TP-AC3] |\n| NC-T1 | NEGATIVE_CACHE | Service: miss cache | [] | 0 | [NC-AC1, NC-AC2] |\n\n**Parallel waves:** [[TP-T1, TP-T2, NC-T1], [TP-T3]]\n\n**Test tasks:** [TP-T4, NC-T2] · **Doc tasks:** [TP-T5, NC-T3]\n\n**Shared-file serialization:** []\n\n```mermaid\nflowchart LR\n  TP_T1[\"TP-T1: Config: trusted proxies\"]\n  TP_T2[\"TP-T2: Resolver: trusted-proxy aware clientIp\"]\n  TP_T3[\"TP-T3: Callers: rate limiter + analytics\"]\n  TP_T1 --> TP_T3\n  TP_T2 --> TP_T3\n  NC_T1[\"NC-T1: Service: miss cache\"]\n```\n"
+      }
+    },
+    {
+      "key": "requirements",
+      "version": 2,
+      "producedBy": "requirements",
+      "createdAt": "2026-12-01T16:30:21.293729371Z",
+      "hash": "18cc8f412fcd",
+      "derivedFrom": [],
+      "data": {
+        "title": "\"Make it more secure and faster for enterprise\"",
+        "type": "AMBIGUOUS",
+        "originalText": "Make the URL shortener more secure and faster so it is ready for enterprise customers.",
+        "amendments": [
+          "Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition)."
+        ],
+        "normalizedProblem": "Deliver: Block shortening of private, loopback and cloud-metadata addresses; Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning); Negative cache for unknown short codes.",
+        "intents": [
+          "SSRF_GUARD",
+          "TRUSTED_PROXY",
+          "NEGATIVE_CACHE"
+        ],
+        "functional": [
+          {
+            "id": "FR-1",
+            "intent": "SSRF_GUARD",
+            "text": "Reject URLs whose host is a literal private, loopback, link-local or CGNAT address, or localhost/*.local/*.internal"
+          },
+          {
+            "id": "FR-2",
+            "intent": "TRUSTED_PROXY",
+            "text": "New config app.trusted-proxies (list of proxy IPs; default empty = never trust headers)"
+          },
+          {
+            "id": "FR-3",
+            "intent": "TRUSTED_PROXY",
+            "text": "Rate limiting and click analytics use the trusted-proxy aware resolver"
+          },
+          {
+            "id": "FR-4",
+            "intent": "NEGATIVE_CACHE",
+            "text": "Unknown codes are remembered for 30s and answered 404 without a DB query"
+          },
+          {
+            "id": "FR-5",
+            "intent": "NEGATIVE_CACHE",
+            "text": "Creating a link immediately invalidates a cached miss for its code"
+          }
+        ],
+        "nonFunctional": [
+          "Clarified target (Q-PERF): p99 redirect latency < 50ms under scanner traffic",
+          "No DNS resolution at validation time (no latency, no DNS probing)",
+          "Secure by default",
+          "No behaviour change for deployments that configure their load balancer IPs",
+          "Redirect p99 latency target < 50 ms under scanner traffic (to be confirmed by load test)",
+          "Bounded memory (same max size as the redirect cache)"
+        ],
+        "acceptanceCriteria": [
+          {
+            "id": "SG-AC1",
+            "intent": "SSRF_GUARD",
+            "text": "Private, loopback, link-local and metadata hosts are classified as private"
+          },
+          {
+            "id": "SG-AC2",
+            "intent": "SSRF_GUARD",
+            "text": "Public hosts and IPs are allowed"
+          },
+          {
+            "id": "SG-AC3",
+            "intent": "SSRF_GUARD",
+            "text": "POST /api/v1/urls with http://169.254.169.254/... returns 400"
+          },
+          {
+            "id": "TP-AC1",
+            "intent": "TRUSTED_PROXY",
+            "text": "A spoofed X-Forwarded-For from an untrusted peer is ignored"
+          },
+          {
+            "id": "TP-AC2",
+            "intent": "TRUSTED_PROXY",
+            "text": "Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used"
+          },
+          {
+            "id": "TP-AC3",
+            "intent": "TRUSTED_PROXY",
+            "text": "Rotating X-Forwarded-For values no longer bypasses the write rate limit"
+          },
+          {
+            "id": "NC-AC1",
+            "intent": "NEGATIVE_CACHE",
+            "text": "A code that 404'd and is then created redirects immediately (no stale miss)"
+          },
+          {
+            "id": "NC-AC2",
+            "intent": "NEGATIVE_CACHE",
+            "text": "Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)"
+          }
+        ],
+        "assumptions": [
+          "No legitimate use case shortens internal addresses",
+          "The deployment knows its load balancer IPs",
+          "Single application instance (or tolerance of a 30s cross-instance window)"
+        ],
+        "outOfScope": [
+          "Enterprise features beyond the selected items (SSO, multi-tenancy): follow-up epic",
+          "DNS-resolving validation",
+          "Re-validation of existing links",
+          "CIDR ranges in app.trusted-proxies (exact IPs only in this iteration)",
+          "Distributed cache invalidation"
+        ],
+        "ambiguity": {
+          "score": 1.0,
+          "vagueTerms": [
+            "secure",
+            "security",
+            "faster",
+            "enterprise"
+          ],
+          "questions": [
+            {
+              "assumed": false,
+              "answer": "a",
+              "question": "'More secure' against what? Pick the threats to address in this iteration.",
+              "id": "Q-SEC"
+            },
+            {
+              "assumed": false,
+              "answer": "a; p99 redirect latency < 50ms under scanner traffic",
+              "question": "'Faster' for which path and what target? (e.g. 'a; p99 < 50ms')",
+              "id": "Q-PERF"
+            },
+            {
+              "assumed": false,
+              "answer": "c",
+              "question": "What does 'enterprise-ready' include for this release?",
+              "id": "Q-SCOPE"
+            }
+          ],
+          "answers": {
+            "Q-SEC": "a",
+            "Q-PERF": "a; p99 redirect latency < 50ms under scanner traffic",
+            "Q-SCOPE": "c"
+          },
+          "resolved": true
+        },
+        "markdown": "# Requirements: \"Make it more secure and faster for enterprise\"\n\n**Original request:** Make the URL shortener more secure and faster so it is ready for enterprise customers.\n\n**Amendment:** Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition).\n\n**Normalized problem:** Deliver: Block shortening of private, loopback and cloud-metadata addresses; Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning); Negative cache for unknown short codes.\n\n## Ambiguity (score 1.0)\n\n- **Q-SEC** 'More secure' against what? Pick the threats to address in this iteration. → `a`\n- **Q-PERF** 'Faster' for which path and what target? (e.g. 'a; p99 < 50ms') → `a; p99 redirect latency < 50ms under scanner traffic`\n- **Q-SCOPE** What does 'enterprise-ready' include for this release? → `c`\n\n## Functional requirements\n\n- FR-1 [SSRF_GUARD] Reject URLs whose host is a literal private, loopback, link-local or CGNAT address, or localhost/*.local/*.internal\n- FR-2 [TRUSTED_PROXY] New config app.trusted-proxies (list of proxy IPs; default empty = never trust headers)\n- FR-3 [TRUSTED_PROXY] Rate limiting and click analytics use the trusted-proxy aware resolver\n- FR-4 [NEGATIVE_CACHE] Unknown codes are remembered for 30s and answered 404 without a DB query\n- FR-5 [NEGATIVE_CACHE] Creating a link immediately invalidates a cached miss for its code\n\n## Non-functional requirements\n\n- Clarified target (Q-PERF): p99 redirect latency < 50ms under scanner traffic\n- No DNS resolution at validation time (no latency, no DNS probing)\n- Secure by default\n- No behaviour change for deployments that configure their load balancer IPs\n- Redirect p99 latency target < 50 ms under scanner traffic (to be confirmed by load test)\n- Bounded memory (same max size as the redirect cache)\n\n## Acceptance criteria\n\n- **SG-AC1** Private, loopback, link-local and metadata hosts are classified as private\n- **SG-AC2** Public hosts and IPs are allowed\n- **SG-AC3** POST /api/v1/urls with http://169.254.169.254/... returns 400\n- **TP-AC1** A spoofed X-Forwarded-For from an untrusted peer is ignored\n- **TP-AC2** Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used\n- **TP-AC3** Rotating X-Forwarded-For values no longer bypasses the write rate limit\n- **NC-AC1** A code that 404'd and is then created redirects immediately (no stale miss)\n- **NC-AC2** Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)\n\n## Assumptions\n\n- No legitimate use case shortens internal addresses\n- The deployment knows its load balancer IPs\n- Single application instance (or tolerance of a 30s cross-instance window)\n\n## Out of scope\n\n- Enterprise features beyond the selected items (SSO, multi-tenancy): follow-up epic\n- DNS-resolving validation\n- Re-validation of existing links\n- CIDR ranges in app.trusted-proxies (exact IPs only in this iteration)\n- Distributed cache invalidation\n"
+      }
+    },
+    {
+      "key": "impact",
+      "version": 2,
+      "producedBy": "impact-analysis",
+      "createdAt": "2026-12-01T16:30:21.362797844Z",
+      "hash": "15de3d0721ae",
+      "derivedFrom": [
+        "requirements@v2",
+        "codebase-index@v1"
+      ],
+      "data": {
+        "perIntent": [
+          {
+            "intent": "SSRF_GUARD",
+            "impactedClasses": [
+              "UrlValidator",
+              "UrlService"
+            ],
+            "dependents": [
+              "AnalyticsService",
+              "RedirectController",
+              "UrlController"
+            ],
+            "callSites": [
+              "src/main/java/com/example/urlshortener/service/UrlService.java:92  `urlValidator.normalize(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:180  `urlValidator.normalize(`"
+            ],
+            "apiChanges": [
+              "BEHAVIOUR: POST/PATCH reject private destinations with 400"
+            ],
+            "schemaChange": false,
+            "expectedPolicyAction": "ALLOW"
+          },
+          {
+            "intent": "TRUSTED_PROXY",
+            "impactedClasses": [
+              "ClientInfo",
+              "RateLimitFilter",
+              "ClickEventBuffer",
+              "AppProperties"
+            ],
+            "dependents": [
+              "ClickBufferHealthIndicator",
+              "RedirectController",
+              "AnalyticsService",
+              "UrlService",
+              "CodeGenerator",
+              "UrlValidator",
+              "UrlController"
+            ],
+            "callSites": [
+              "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java:95  `ClientInfo.clientIp(`",
+              "src/main/java/com/example/urlshortener/web/RateLimitFilter.java:67  `ClientInfo.clientIp(`"
+            ],
+            "apiChanges": [
+              "BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer"
+            ],
+            "schemaChange": false,
+            "expectedPolicyAction": "REQUIRE_APPROVAL"
+          },
+          {
+            "intent": "NEGATIVE_CACHE",
+            "impactedClasses": [
+              "UrlService"
+            ],
+            "dependents": [
+              "AnalyticsService",
+              "RedirectController",
+              "UrlController"
+            ],
+            "callSites": [
+              "src/main/java/com/example/urlshortener/service/UrlService.java:218  `redirectCache.getIfPresent(`",
+              "src/main/java/com/example/urlshortener/service/UrlService.java:85  `createdCounter.increment(`"
+            ],
+            "apiChanges": [
+              "NEW METRIC cache.gets{cache=missCache}"
+            ],
+            "schemaChange": false,
+            "expectedPolicyAction": "ALLOW"
+          }
+        ],
+        "filesModified": [
+          "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+          "README.md",
+          "src/main/java/com/example/urlshortener/config/AppProperties.java",
+          "src/main/resources/application.yml",
+          "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+          "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+          "src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "filesCreated": [
+          "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+          "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+          "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java",
+          "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java"
+        ],
+        "blastRadius": [
+          "AnalyticsService",
+          "RedirectController",
+          "UrlController",
+          "ClickBufferHealthIndicator",
+          "UrlService",
+          "CodeGenerator",
+          "UrlValidator"
+        ],
+        "dataFlows": [
+          "RedirectController → UrlService → UrlValidator",
+          "UrlController → UrlService → UrlValidator",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]",
+          "RateLimitFilter → ClientInfo",
+          "RedirectController → ClickEventBuffer → ClientInfo",
+          "RateLimitFilter",
+          "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+          "RateLimitFilter → AppProperties",
+          "RedirectController → AppProperties",
+          "UrlController → AnalyticsService → AppProperties"
+        ],
+        "schemaChange": false,
+        "publicApiChange": false,
+        "crossIntentConflicts": [],
+        "infeasibleChanges": [],
+        "feasible": true,
+        "expectedPolicyFindings": [
+          {
+            "rule": "CHG-001-protected-path",
+            "category": "change-control",
+            "action": "REQUIRE_APPROVAL",
+            "risk": "HIGH",
+            "path": "src/main/resources/application.yml",
+            "message": "Protected file (schema / build / runtime config) requires human approval"
+          }
+        ],
+        "riskLevel": "MEDIUM",
+        "markdown": "# Impact analysis\n\n**Risk:** MEDIUM · schema change: false · public API change: false · feasible: true\n\n## SSRF_GUARD\n\n- Impacted: [UrlValidator, UrlService]\n- Dependents (blast radius): [AnalyticsService, RedirectController, UrlController]\n- API changes: [BEHAVIOUR: POST/PATCH reject private destinations with 400]\n- Expected policy action: ALLOW\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/service/UrlService.java:92  `urlValidator.normalize(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:180  `urlValidator.normalize(`\n\n## TRUSTED_PROXY\n\n- Impacted: [ClientInfo, RateLimitFilter, ClickEventBuffer, AppProperties]\n- Dependents (blast radius): [ClickBufferHealthIndicator, RedirectController, AnalyticsService, UrlService, CodeGenerator, UrlValidator, UrlController]\n- API changes: [BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer]\n- Expected policy action: REQUIRE_APPROVAL\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java:95  `ClientInfo.clientIp(`\n  - src/main/java/com/example/urlshortener/web/RateLimitFilter.java:67  `ClientInfo.clientIp(`\n\n## NEGATIVE_CACHE\n\n- Impacted: [UrlService]\n- Dependents (blast radius): [AnalyticsService, RedirectController, UrlController]\n- API changes: [NEW METRIC cache.gets{cache=missCache}]\n- Expected policy action: ALLOW\n- Call sites to update:\n  - src/main/java/com/example/urlshortener/service/UrlService.java:218  `redirectCache.getIfPresent(`\n  - src/main/java/com/example/urlshortener/service/UrlService.java:85  `createdCounter.increment(`\n\n## Data flows touched\n\n- RedirectController → UrlService → UrlValidator\n- UrlController → UrlService → UrlValidator\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RateLimitFilter → ClientInfo\n- RedirectController → ClickEventBuffer → ClientInfo\n- RateLimitFilter\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- RateLimitFilter → AppProperties\n- RedirectController → AppProperties\n- UrlController → AnalyticsService → AppProperties\n\n## Files\n\n- Modified: [src/main/java/com/example/urlshortener/util/UrlValidator.java, README.md, src/main/java/com/example/urlshortener/config/AppProperties.java, src/main/resources/application.yml, src/main/java/com/example/urlshortener/util/ClientInfo.java, src/main/java/com/example/urlshortener/web/RateLimitFilter.java, src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java, src/main/java/com/example/urlshortener/service/UrlService.java]\n- Created: [src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java, src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java, src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java, src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java]\n"
+      }
+    },
+    {
+      "key": "design",
+      "version": 2,
+      "producedBy": "architecture",
+      "createdAt": "2026-12-01T16:30:21.369671468Z",
+      "hash": "a52fc21f42fc",
+      "derivedFrom": [
+        "requirements@v2",
+        "impact@v2"
+      ],
+      "data": {
+        "intents": [
+          "SSRF_GUARD",
+          "TRUSTED_PROXY",
+          "NEGATIVE_CACHE"
+        ],
+        "params": {},
+        "components": [
+          {
+            "intent": "SSRF_GUARD",
+            "component": "util.UrlValidator (+isPrivateOrLocalHost)"
+          },
+          {
+            "intent": "TRUSTED_PROXY",
+            "component": "util.ClientInfo (trusted-proxy aware resolution)"
+          },
+          {
+            "intent": "TRUSTED_PROXY",
+            "component": "config.AppProperties (+trustedProxies)"
+          },
+          {
+            "intent": "TRUSTED_PROXY",
+            "component": "web.RateLimitFilter / analytics.ClickEventBuffer (callers)"
+          },
+          {
+            "intent": "NEGATIVE_CACHE",
+            "component": "service.UrlService (+missCache, invalidation on create)"
+          }
+        ],
+        "apiChanges": [
+          {
+            "intent": "SSRF_GUARD",
+            "change": "BEHAVIOUR: POST/PATCH reject private destinations with 400"
+          },
+          {
+            "intent": "TRUSTED_PROXY",
+            "change": "BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer"
+          },
+          {
+            "intent": "NEGATIVE_CACHE",
+            "change": "NEW METRIC cache.gets{cache=missCache}"
+          }
+        ],
+        "schemaChanges": [],
+        "adrs": [
+          {
+            "id": "ADR-SG-1",
+            "intent": "SSRF_GUARD",
+            "title": "Literal-address check without DNS resolution",
+            "context": "Resolving at validation time adds latency and is still vulnerable to DNS rebinding.",
+            "options": [
+              "A: resolve DNS and check every A/AAAA record",
+              "B: literal check only"
+            ],
+            "decision": "B for this iteration; A is required for any future server-side fetch feature",
+            "consequences": "Hostnames that resolve to private IPs are not blocked (documented limitation)."
+          },
+          {
+            "id": "ADR-TP-1",
+            "intent": "TRUSTED_PROXY",
+            "title": "Allow-list of proxy IPs instead of 'trust first hop'",
+            "context": "Header-based client IP is only meaningful when set by infrastructure we control.",
+            "options": [
+              "A: keep trusting XFF (status quo, exploitable)",
+              "B: never trust XFF (breaks behind LB)",
+              "C: trust XFF only from configured proxy IPs, take right-most untrusted hop"
+            ],
+            "decision": "C, with an empty default (secure by default)",
+            "consequences": "Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket."
+          },
+          {
+            "id": "ADR-NC-1",
+            "intent": "NEGATIVE_CACHE",
+            "title": "In-process negative cache with short TTL and invalidate-on-create",
+            "context": "Misses are cheap to remember but must never hide a newly created link.",
+            "options": [
+              "A: no negative caching",
+              "B: Caffeine miss cache, 30s TTL, invalidated on create",
+              "C: Bloom filter of existing codes"
+            ],
+            "decision": "B: simplest correct option for a single instance",
+            "consequences": "Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out."
+          }
+        ],
+        "risks": [
+          {
+            "impact": "LOW",
+            "risk": "Existing links to internal hosts keep working",
+            "mitigation": "Validation applies to new/updated links; a one-off report query can list existing ones",
+            "id": "R-SG-1",
+            "likelihood": "LOW"
+          },
+          {
+            "impact": "MEDIUM",
+            "risk": "Behind an LB without config, all users share one rate-limit bucket",
+            "mitigation": "Release note + config documented; health of 429 rate monitored after deploy",
+            "id": "R-TP-1",
+            "likelihood": "MEDIUM"
+          },
+          {
+            "impact": "LOW",
+            "risk": "Stale miss across instances for up to 30s after creation",
+            "mitigation": "TTL bounded; documented; shared-cache invalidation when scaling out",
+            "id": "R-NC-1",
+            "likelihood": "MEDIUM"
+          },
+          {
+            "impact": "MEDIUM",
+            "risk": "Code drift between analysis and implementation",
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "id": "R-X-2",
+            "likelihood": "LOW"
+          }
+        ],
+        "riskLevel": "MEDIUM",
+        "dataFlows": [
+          "RedirectController → UrlService → UrlValidator",
+          "UrlController → UrlService → UrlValidator",
+          "RedirectController → UrlService → ClickEventRepository → [click_event]",
+          "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+          "UrlController → UrlService → ClickEventRepository → [click_event]",
+          "UrlController → UrlService → ShortUrlRepository → [short_url]",
+          "RateLimitFilter → ClientInfo",
+          "RedirectController → ClickEventBuffer → ClientInfo",
+          "RateLimitFilter",
+          "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+          "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+          "RateLimitFilter → AppProperties",
+          "RedirectController → AppProperties",
+          "UrlController → AnalyticsService → AppProperties"
+        ],
+        "markdown": "# Design\n\n**Risk level:** MEDIUM · **Parameters:** {}\n\n## Components\n\n- [SSRF_GUARD] util.UrlValidator (+isPrivateOrLocalHost)\n- [TRUSTED_PROXY] util.ClientInfo (trusted-proxy aware resolution)\n- [TRUSTED_PROXY] config.AppProperties (+trustedProxies)\n- [TRUSTED_PROXY] web.RateLimitFilter / analytics.ClickEventBuffer (callers)\n- [NEGATIVE_CACHE] service.UrlService (+missCache, invalidation on create)\n\n## API / contract changes\n\n- BEHAVIOUR: POST/PATCH reject private destinations with 400\n- BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer\n- NEW METRIC cache.gets{cache=missCache}\n\n## Schema changes\n\n\n## Data flows\n\n- RedirectController → UrlService → UrlValidator\n- UrlController → UrlService → UrlValidator\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RateLimitFilter → ClientInfo\n- RedirectController → ClickEventBuffer → ClientInfo\n- RateLimitFilter\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- RateLimitFilter → AppProperties\n- RedirectController → AppProperties\n- UrlController → AnalyticsService → AppProperties\n\n## Architecture decision records\n\n### ADR-SG-1 Literal-address check without DNS resolution\n\n- **Context:** Resolving at validation time adds latency and is still vulnerable to DNS rebinding.\n- **Options:** [A: resolve DNS and check every A/AAAA record, B: literal check only]\n- **Decision:** B for this iteration; A is required for any future server-side fetch feature\n- **Consequences:** Hostnames that resolve to private IPs are not blocked (documented limitation).\n\n### ADR-TP-1 Allow-list of proxy IPs instead of 'trust first hop'\n\n- **Context:** Header-based client IP is only meaningful when set by infrastructure we control.\n- **Options:** [A: keep trusting XFF (status quo, exploitable), B: never trust XFF (breaks behind LB), C: trust XFF only from configured proxy IPs, take right-most untrusted hop]\n- **Decision:** C, with an empty default (secure by default)\n- **Consequences:** Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket.\n\n### ADR-NC-1 In-process negative cache with short TTL and invalidate-on-create\n\n- **Context:** Misses are cheap to remember but must never hide a newly created link.\n- **Options:** [A: no negative caching, B: Caffeine miss cache, 30s TTL, invalidated on create, C: Bloom filter of existing codes]\n- **Decision:** B: simplest correct option for a single instance\n- **Consequences:** Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out.\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-SG-1 | Existing links to internal hosts keep working | LOW | LOW | Validation applies to new/updated links; a one-off report query can list existing ones |\n| R-TP-1 | Behind an LB without config, all users share one rate-limit bucket | MEDIUM | MEDIUM | Release note + config documented; health of 429 rate monitored after deploy |\n| R-NC-1 | Stale miss across instances for up to 30s after creation | MEDIUM | LOW | TTL bounded; documented; shared-cache invalidation when scaling out |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n"
+      }
+    },
+    {
+      "key": "plan",
+      "version": 2,
+      "producedBy": "planning",
+      "createdAt": "2026-12-01T16:30:21.377241432Z",
+      "hash": "1b35f76bbc7c",
+      "derivedFrom": [
+        "requirements@v2",
+        "design@v2"
+      ],
+      "data": {
+        "tasks": [
+          {
+            "id": "SG-T1",
+            "intent": "SSRF_GUARD",
+            "title": "Validator: private host guard",
+            "files": [
+              "src/main/java/com/example/urlshortener/util/UrlValidator.java"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "SG-AC1",
+              "SG-AC2",
+              "SG-AC3"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "TP-T1",
+            "intent": "TRUSTED_PROXY",
+            "title": "Config: trusted proxies",
+            "files": [
+              "src/main/java/com/example/urlshortener/config/AppProperties.java",
+              "src/main/resources/application.yml"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "TP-AC2"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "TP-T2",
+            "intent": "TRUSTED_PROXY",
+            "title": "Resolver: trusted-proxy aware clientIp",
+            "files": [
+              "src/main/java/com/example/urlshortener/util/ClientInfo.java"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "TP-AC1",
+              "TP-AC2"
+            ],
+            "wave": 0
+          },
+          {
+            "id": "TP-T3",
+            "intent": "TRUSTED_PROXY",
+            "title": "Callers: rate limiter + analytics",
+            "files": [
+              "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+              "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java"
+            ],
+            "dependsOn": [
+              "TP-T1",
+              "TP-T2"
+            ],
+            "acceptance": [
+              "TP-AC3"
+            ],
+            "wave": 1
+          },
+          {
+            "id": "NC-T1",
+            "intent": "NEGATIVE_CACHE",
+            "title": "Service: miss cache",
+            "files": [
+              "src/main/java/com/example/urlshortener/service/UrlService.java"
+            ],
+            "dependsOn": [],
+            "acceptance": [
+              "NC-AC1",
+              "NC-AC2"
+            ],
+            "wave": 0
+          }
+        ],
+        "testTasks": [
+          "SG-T2",
+          "TP-T4",
+          "NC-T2"
+        ],
+        "docTasks": [
+          "SG-T3",
+          "TP-T5",
+          "NC-T3"
+        ],
+        "conflictEdges": [],
+        "parallelWaves": [
+          [
+            "SG-T1",
+            "TP-T1",
+            "TP-T2",
+            "NC-T1"
+          ],
+          [
+            "TP-T3"
+          ]
+        ],
+        "uncoveredAcceptance": [],
+        "params": {},
+        "markdown": "# Implementation plan\n\n| Task | Intent | Title | Depends on | Wave | AC |\n|---|---|---|---|---|---|\n| SG-T1 | SSRF_GUARD | Validator: private host guard | [] | 0 | [SG-AC1, SG-AC2, SG-AC3] |\n| TP-T1 | TRUSTED_PROXY | Config: trusted proxies | [] | 0 | [TP-AC2] |\n| TP-T2 | TRUSTED_PROXY | Resolver: trusted-proxy aware clientIp | [] | 0 | [TP-AC1, TP-AC2] |\n| TP-T3 | TRUSTED_PROXY | Callers: rate limiter + analytics | [TP-T1, TP-T2] | 1 | [TP-AC3] |\n| NC-T1 | NEGATIVE_CACHE | Service: miss cache | [] | 0 | [NC-AC1, NC-AC2] |\n\n**Parallel waves:** [[SG-T1, TP-T1, TP-T2, NC-T1], [TP-T3]]\n\n**Test tasks:** [SG-T2, TP-T4, NC-T2] · **Doc tasks:** [SG-T3, TP-T5, NC-T3]\n\n**Shared-file serialization:** []\n\n```mermaid\nflowchart LR\n  SG_T1[\"SG-T1: Validator: private host guard\"]\n  TP_T1[\"TP-T1: Config: trusted proxies\"]\n  TP_T2[\"TP-T2: Resolver: trusted-proxy aware clientIp\"]\n  TP_T3[\"TP-T3: Callers: rate limiter + analytics\"]\n  TP_T1 --> TP_T3\n  TP_T2 --> TP_T3\n  NC_T1[\"NC-T1: Service: miss cache\"]\n```\n"
+      }
+    },
+    {
+      "key": "changes:TP-T1",
+      "version": 1,
+      "producedBy": "impl:TP-T1",
+      "createdAt": "2026-12-01T16:30:21.392825243Z",
+      "hash": "1a3e46cbc586",
+      "derivedFrom": [
+        "plan@v2",
+        "design@v2"
+      ],
+      "data": {
+        "task": "TP-T1",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/config/AppProperties.java",
+          "src/main/resources/application.yml"
+        ],
+        "operations": [
+          "REPLACE src/main/java/com/example/urlshortener/config/AppProperties.java",
+          "REPLACE src/main/resources/application.yml"
+        ],
+        "policyVerdict": "REQUIRE_APPROVAL",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:TP-T2",
+      "version": 1,
+      "producedBy": "impl:TP-T2",
+      "createdAt": "2026-12-01T16:30:21.397425328Z",
+      "hash": "a21c5724b857",
+      "derivedFrom": [
+        "plan@v2",
+        "design@v2"
+      ],
+      "data": {
+        "task": "TP-T2",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/util/ClientInfo.java"
+        ],
+        "operations": [
+          "INSERT_AFTER src/main/java/com/example/urlshortener/util/ClientInfo.java",
+          "REPLACE src/main/java/com/example/urlshortener/util/ClientInfo.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:SG-T1",
+      "version": 1,
+      "producedBy": "impl:SG-T1",
+      "createdAt": "2026-12-01T16:30:21.399461900Z",
+      "hash": "17aa0dad2182",
+      "derivedFrom": [
+        "plan@v2",
+        "design@v2"
+      ],
+      "data": {
+        "task": "SG-T1",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/util/UrlValidator.java"
+        ],
+        "operations": [
+          "INSERT_BEFORE src/main/java/com/example/urlshortener/util/UrlValidator.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/util/UrlValidator.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:NC-T1",
+      "version": 1,
+      "producedBy": "impl:NC-T1",
+      "createdAt": "2026-12-01T16:30:21.403053546Z",
+      "hash": "ad0b6eb6ab8d",
+      "derivedFrom": [
+        "plan@v2",
+        "design@v2"
+      ],
+      "data": {
+        "task": "NC-T1",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "operations": [
+          "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/service/UrlService.java",
+          "INSERT_BEFORE src/main/java/com/example/urlshortener/service/UrlService.java",
+          "REPLACE src/main/java/com/example/urlshortener/service/UrlService.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "changes:TP-T3",
+      "version": 1,
+      "producedBy": "impl:TP-T3",
+      "createdAt": "2026-12-01T16:30:21.414095198Z",
+      "hash": "680e9f022e4f",
+      "derivedFrom": [
+        "plan@v2",
+        "design@v2"
+      ],
+      "data": {
+        "task": "TP-T3",
+        "strategy": "playbook-exact-anchors",
+        "files": [
+          "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java"
+        ],
+        "operations": [
+          "INSERT_AFTER src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "REPLACE src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+          "INSERT_AFTER src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+          "REPLACE src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java"
+        ],
+        "policyVerdict": "ALLOW",
+        "attempt": 1
+      }
+    },
+    {
+      "key": "test-matrix",
+      "version": 1,
+      "producedBy": "tests",
+      "createdAt": "2026-12-01T16:30:21.431628183Z",
+      "hash": "cfe76b7f8747",
+      "derivedFrom": [
+        "plan@v2",
+        "requirements@v2"
+      ],
+      "data": {
+        "generatedFiles": [
+          "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+          "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+          "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java",
+          "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java"
+        ],
+        "rows": [
+          {
+            "tests": [
+              "UrlValidatorSsrfTest.java#privateHostsAreDetected"
+            ],
+            "ac": "SG-AC1",
+            "text": "Private, loopback, link-local and metadata hosts are classified as private"
+          },
+          {
+            "tests": [
+              "UrlValidatorSsrfTest.java#publicHostsAreAllowed"
+            ],
+            "ac": "SG-AC2",
+            "text": "Public hosts and IPs are allowed"
+          },
+          {
+            "tests": [
+              "UrlValidatorSsrfTest.java#apiRejectsMetadataAddress"
+            ],
+            "ac": "SG-AC3",
+            "text": "POST /api/v1/urls with http://169.254.169.254/... returns 400"
+          },
+          {
+            "tests": [
+              "ClientIpResolutionTest.java#spoofedHeaderFromUntrustedPeerIsIgnored"
+            ],
+            "ac": "TP-AC1",
+            "text": "A spoofed X-Forwarded-For from an untrusted peer is ignored"
+          },
+          {
+            "tests": [
+              "ClientIpResolutionTest.java#rightMostUntrustedHopIsUsedBehindTrustedProxy"
+            ],
+            "ac": "TP-AC2",
+            "text": "Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used"
+          },
+          {
+            "tests": [
+              "RateLimitSpoofingIntegrationTest.java#rotatingForwardedForDoesNotBypassRateLimit"
+            ],
+            "ac": "TP-AC3",
+            "text": "Rotating X-Forwarded-For values no longer bypasses the write rate limit"
+          },
+          {
+            "tests": [
+              "NegativeCacheIntegrationTest.java#creatingALinkInvalidatesTheCachedMiss"
+            ],
+            "ac": "NC-AC1",
+            "text": "A code that 404'd and is then created redirects immediately (no stale miss)"
+          },
+          {
+            "tests": [
+              "NegativeCacheIntegrationTest.java#repeatedMissesAreServedFromCache"
+            ],
+            "ac": "NC-AC2",
+            "text": "Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)"
+          }
+        ],
+        "uncovered": [],
+        "markdown": "# Test traceability matrix\n\n| AC | Criterion | Tests |\n|---|---|---|\n| SG-AC1 | Private, loopback, link-local and metadata hosts are classified as private | UrlValidatorSsrfTest.java#privateHostsAreDetected |\n| SG-AC2 | Public hosts and IPs are allowed | UrlValidatorSsrfTest.java#publicHostsAreAllowed |\n| SG-AC3 | POST /api/v1/urls with http://169.254.169.254/... returns 400 | UrlValidatorSsrfTest.java#apiRejectsMetadataAddress |\n| TP-AC1 | A spoofed X-Forwarded-For from an untrusted peer is ignored | ClientIpResolutionTest.java#spoofedHeaderFromUntrustedPeerIsIgnored |\n| TP-AC2 | Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used | ClientIpResolutionTest.java#rightMostUntrustedHopIsUsedBehindTrustedProxy |\n| TP-AC3 | Rotating X-Forwarded-For values no longer bypasses the write rate limit | RateLimitSpoofingIntegrationTest.java#rotatingForwardedForDoesNotBypassRateLimit |\n| NC-AC1 | A code that 404'd and is then created redirects immediately (no stale miss) | NegativeCacheIntegrationTest.java#creatingALinkInvalidatesTheCachedMiss |\n| NC-AC2 | Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0) | NegativeCacheIntegrationTest.java#repeatedMissesAreServedFromCache |\n"
+      }
+    },
+    {
+      "key": "docs",
+      "version": 1,
+      "producedBy": "docs",
+      "createdAt": "2026-12-01T16:30:21.445400677Z",
+      "hash": "6ab53c498713",
+      "derivedFrom": [
+        "plan@v2",
+        "design@v2",
+        "requirements@v2"
+      ],
+      "data": {
+        "files": [
+          "README.md",
+          "CHANGELOG.md",
+          "docs/changes/ambiguous-20261201-103020-985.md"
+        ],
+        "changelogEntry": "## [Unreleased] - 2026-12-01\n\n- **Changed:** Block shortening of private, loopback and cloud-metadata addresses\n- **Fixed:** Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning)\n- **Changed:** Negative cache for unknown short codes\n\n_Generated by agentic SDLC run `ambiguous-20261201-103020-985`._\n\n",
+        "markdown": "# Documentation updates\n\n- APPEND `README.md`\n- CREATE `CHANGELOG.md`\n- CREATE `docs/changes/ambiguous-20261201-103020-985.md`\n\n## [Unreleased] - 2026-12-01\n\n- **Changed:** Block shortening of private, loopback and cloud-metadata addresses\n- **Fixed:** Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning)\n- **Changed:** Negative cache for unknown short codes\n\n_Generated by agentic SDLC run `ambiguous-20261201-103020-985`._\n\n"
+      }
+    },
+    {
+      "key": "validation-report",
+      "version": 1,
+      "producedBy": "validation",
+      "createdAt": "2026-12-01T16:30:21.908997514Z",
+      "hash": "d49dd2a1b25c",
+      "derivedFrom": [
+        "plan@v2",
+        "test-matrix@v1",
+        "docs@v1"
+      ],
+      "data": {
+        "passed": true,
+        "buildMode": "PARSE",
+        "checks": [
+          {
+            "passed": true,
+            "details": "parsed 25 files",
+            "name": "java-syntax"
+          },
+          {
+            "details": "Skipped (build mode PARSE): run with --build maven to compile and execute the test suite",
+            "skipped": true,
+            "passed": true,
+            "name": "maven-build-and-tests"
+          },
+          {
+            "passed": true,
+            "details": "No blocking findings in added lines",
+            "name": "policy-rescan"
+          },
+          {
+            "passed": true,
+            "details": "Every acceptance criterion has at least one test",
+            "name": "acceptance-traceability"
+          },
+          {
+            "passed": true,
+            "details": "All planned tasks applied",
+            "name": "plan-completion"
+          },
+          {
+            "passed": true,
+            "details": "No conflict markers / agent TODOs",
+            "name": "hygiene"
+          }
+        ],
+        "changedFiles": [
+          "CHANGELOG.md",
+          "README.md",
+          "docs/changes/ambiguous-20261201-103020-985.md",
+          "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+          "src/main/java/com/example/urlshortener/config/AppProperties.java",
+          "src/main/java/com/example/urlshortener/service/UrlService.java",
+          "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+          "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+          "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "src/main/resources/application.yml",
+          "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java",
+          "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+          "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+          "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java"
+        ],
+        "blockingSummary": "",
+        "markdown": "# Validation report: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 25 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n"
+      }
+    },
+    {
+      "key": "release-readiness",
+      "version": 1,
+      "producedBy": "release-readiness",
+      "createdAt": "2026-12-01T16:30:21.952500186Z",
+      "hash": "09b77a7eef6f",
+      "derivedFrom": [
+        "validation-report@v1",
+        "design@v2",
+        "impact@v2",
+        "plan@v2",
+        "test-matrix@v1"
+      ],
+      "data": {
+        "versionBump": "MINOR",
+        "checklist": [
+          {
+            "ok": true,
+            "item": "Validation gate passed"
+          },
+          {
+            "ok": true,
+            "item": "Every acceptance criterion traced to a test"
+          },
+          {
+            "ok": true,
+            "item": "Design reviewed (ADRs recorded)"
+          },
+          {
+            "ok": true,
+            "item": "Protected changes approved (1 approval decision(s))"
+          },
+          {
+            "ok": true,
+            "item": "No destructive SQL in the change set (additive migration only)"
+          },
+          {
+            "ok": true,
+            "item": "Rollback plan documented"
+          },
+          {
+            "ok": true,
+            "item": "Audit trail hash chain intact"
+          }
+        ],
+        "rollbackPlan": "1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. No schema change.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.",
+        "patch": "release/changes.patch",
+        "changedFiles": [
+          "CHANGELOG.md",
+          "README.md",
+          "docs/changes/ambiguous-20261201-103020-985.md",
+          "src/main/java/com/example/urlshortener/analytics/ClickEventBuffer.java",
+          "src/main/java/com/example/urlshortener/config/AppProperties.java",
+          "src/main/java/com/example/urlshortener/service/UrlService.java",
+          "src/main/java/com/example/urlshortener/util/ClientInfo.java",
+          "src/main/java/com/example/urlshortener/util/UrlValidator.java",
+          "src/main/java/com/example/urlshortener/web/RateLimitFilter.java",
+          "src/main/resources/application.yml",
+          "src/test/java/com/example/urlshortener/NegativeCacheIntegrationTest.java",
+          "src/test/java/com/example/urlshortener/util/ClientIpResolutionTest.java",
+          "src/test/java/com/example/urlshortener/util/UrlValidatorSsrfTest.java",
+          "src/test/java/com/example/urlshortener/web/RateLimitSpoofingIntegrationTest.java"
+        ],
+        "tasks": 5,
+        "openRisks": [
+          {
+            "impact": "LOW",
+            "risk": "Existing links to internal hosts keep working",
+            "mitigation": "Validation applies to new/updated links; a one-off report query can list existing ones",
+            "id": "R-SG-1",
+            "likelihood": "LOW"
+          },
+          {
+            "impact": "MEDIUM",
+            "risk": "Behind an LB without config, all users share one rate-limit bucket",
+            "mitigation": "Release note + config documented; health of 429 rate monitored after deploy",
+            "id": "R-TP-1",
+            "likelihood": "MEDIUM"
+          },
+          {
+            "impact": "LOW",
+            "risk": "Stale miss across instances for up to 30s after creation",
+            "mitigation": "TTL bounded; documented; shared-cache invalidation when scaling out",
+            "id": "R-NC-1",
+            "likelihood": "MEDIUM"
+          },
+          {
+            "impact": "MEDIUM",
+            "risk": "Code drift between analysis and implementation",
+            "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+            "id": "R-X-2",
+            "likelihood": "LOW"
+          }
+        ],
+        "markdown": "# Release readiness\n\n**Proposed version bump:** MINOR\n\n## Checklist\n\n- [x] Validation gate passed\n- [x] Every acceptance criterion traced to a test\n- [x] Design reviewed (ADRs recorded)\n- [x] Protected changes approved (1 approval decision(s))\n- [x] No destructive SQL in the change set (additive migration only)\n- [x] Rollback plan documented\n- [x] Audit trail hash chain intact\n\n## Rollback plan\n\n1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. No schema change.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.\n\n## Patch\n\n`release/changes.patch` (14 files)\n"
+      }
+    },
+    {
+      "key": "summary",
+      "version": 1,
+      "producedBy": "summary",
+      "createdAt": "2026-12-01T16:30:21.962619317Z",
+      "hash": "0f75eb1c99fb",
+      "derivedFrom": [
+        "requirements@v2",
+        "design@v2",
+        "plan@v2",
+        "impact@v2",
+        "validation-report@v1",
+        "release-readiness@v1",
+        "test-matrix@v1"
+      ],
+      "data": {
+        "file": "SUMMARY.md",
+        "markdown": "# Final engineering summary\n\n| | |\n|---|---|\n| Run | `ambiguous-20261201-103020-985` |\n| Scenario | AMBIGUOUS: \"Make it more secure and faster for enterprise\" |\n| Autonomy | GUARDED |\n| Build validation | PARSE |\n| Version bump | MINOR |\n\n## 1. Plan and rationale\n\nDeliver: Block shortening of private, loopback and cloud-metadata addresses; Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning); Negative cache for unknown short codes.\n\nIntents: [SSRF_GUARD, TRUSTED_PROXY, NEGATIVE_CACHE]. Impact risk: MEDIUM. Tasks executed in waves [[SG-T1, TP-T1, TP-T2, NC-T1], [TP-T3]].\n\n- **ADR-SG-1**: B for this iteration; A is required for any future server-side fetch feature _(Hostnames that resolve to private IPs are not blocked (documented limitation).)_\n- **ADR-TP-1**: C, with an empty default (secure by default) _(Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket.)_\n- **ADR-NC-1**: B: simplest correct option for a single instance _(Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out.)_\n\n## 2. Artifacts\n\n| Artifact | Version | Produced by | Derived from |\n|---|---|---|---|\n| `requirements` | v2 | requirements |  |\n| `codebase-index` | v1 | codebase-index |  |\n| `impact` | v2 | impact-analysis | requirements@v2, codebase-index@v1 |\n| `design` | v2 | architecture | requirements@v2, impact@v2 |\n| `plan` | v2 | planning | requirements@v2, design@v2 |\n| `changes:TP-T1` | v1 | impl:TP-T1 | plan@v2, design@v2 |\n| `changes:TP-T2` | v1 | impl:TP-T2 | plan@v2, design@v2 |\n| `changes:SG-T1` | v1 | impl:SG-T1 | plan@v2, design@v2 |\n| `changes:NC-T1` | v1 | impl:NC-T1 | plan@v2, design@v2 |\n| `changes:TP-T3` | v1 | impl:TP-T3 | plan@v2, design@v2 |\n| `test-matrix` | v1 | tests | plan@v2, requirements@v2 |\n| `docs` | v1 | docs | plan@v2, design@v2, requirements@v2 |\n| `validation-report` | v1 | validation | plan@v2, test-matrix@v1, docs@v1 |\n| `release-readiness` | v1 | release-readiness | validation-report@v1, design@v2, impact@v2, plan@v2, test-matrix@v1 |\n\nCode changes: `changes.diff` / `release/changes.patch` (14 files). Sandbox: `workspace/`. Evidence: `audit.jsonl` (hash-chained), `lineage.md`, `graph.mmd`, `metrics.json`.\n\n## 3. Risks, trade-offs and validation\n\n| Risk | L | I | Mitigation |\n|---|---|---|---|\n| R-SG-1 Existing links to internal hosts keep working | LOW | LOW | Validation applies to new/updated links; a one-off report query can list existing ones |\n| R-TP-1 Behind an LB without config, all users share one rate-limit bucket | MEDIUM | MEDIUM | Release note + config documented; health of 429 rate monitored after deploy |\n| R-NC-1 Stale miss across instances for up to 30s after creation | MEDIUM | LOW | TTL bounded; documented; shared-cache invalidation when scaling out |\n| R-X-2 Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n\n### Validation: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 25 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n\n### Traceability\n\n| AC | Criterion | Tests |\n|---|---|---|\n| SG-AC1 | Private, loopback, link-local and metadata hosts are classified as private | UrlValidatorSsrfTest.java#privateHostsAreDetected |\n| SG-AC2 | Public hosts and IPs are allowed | UrlValidatorSsrfTest.java#publicHostsAreAllowed |\n| SG-AC3 | POST /api/v1/urls with http://169.254.169.254/... returns 400 | UrlValidatorSsrfTest.java#apiRejectsMetadataAddress |\n| TP-AC1 | A spoofed X-Forwarded-For from an untrusted peer is ignored | ClientIpResolutionTest.java#spoofedHeaderFromUntrustedPeerIsIgnored |\n| TP-AC2 | Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used | ClientIpResolutionTest.java#rightMostUntrustedHopIsUsedBehindTrustedProxy |\n| TP-AC3 | Rotating X-Forwarded-For values no longer bypasses the write rate limit | RateLimitSpoofingIntegrationTest.java#rotatingForwardedForDoesNotBypassRateLimit |\n| NC-AC1 | A code that 404'd and is then created redirects immediately (no stale miss) | NegativeCacheIntegrationTest.java#creatingALinkInvalidatesTheCachedMiss |\n| NC-AC2 | Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0) | NegativeCacheIntegrationTest.java#repeatedMissesAreServedFromCache |\n\n## 4. Human oversight\n\n| Decision | Stage | Summary | Actor |\n|---|---|---|---|\n| DEC-1 CLARIFICATION | requirements | Approved CLARIFICATION APR-1 answers={Q-SEC=a, Q-PERF=a; p99 redirect latency < 50ms under scanner traffic, Q-SCOPE=c} | demo-reviewer (scripted) (SCRIPTED) |\n| DEC-6 AMENDMENT | requirements | Requirement amended mid-flight | security-review (scripted) |\n| DEC-12 APPROVAL | impl:TP-T1 | Approved PROTECTED_CHANGE APR-2 | platform-owner (scripted) (SCRIPTED) |\n| DEC-13 APPROVAL | release-readiness | Approved RELEASE_SIGNOFF APR-3 | release-manager (scripted) (SCRIPTED) |\n\n## 5. Assumptions\n\n- No legitimate use case shortens internal addresses\n- The deployment knows its load balancer IPs\n- Single application instance (or tolerance of a 30s cross-instance window)\n\n## 6. Limitations\n\n- Out of scope: Enterprise features beyond the selected items (SSO, multi-tenancy): follow-up epic\n- Out of scope: DNS-resolving validation\n- Out of scope: Re-validation of existing links\n- Out of scope: CIDR ranges in app.trusted-proxies (exact IPs only in this iteration)\n- Out of scope: Distributed cache invalidation\n- Tests were generated and traced but NOT executed in this run (build mode PARSE); run with `--build maven` before merging.\n- Code synthesis used none (deterministic playbook mode).\n\n## 7. Reliability metrics (at summary time)\n\n```json\n{\n  \"endToEndLatencyMs\": 941,\n  \"humanWaitMs\": 0,\n  \"agentLatencyMs\": 941,\n  \"stageExecutions\": 18,\n  \"stageSuccesses\": 18,\n  \"stageFailures\": 0,\n  \"stageSuccessRate\": 1.0,\n  \"retries\": 0,\n  \"retryRate\": 0.0,\n  \"fallbacks\": 0,\n  \"rollbacks\": 0,\n  \"remediationCycles\": 0,\n  \"replans\": 3,\n  \"approvalsRequested\": 3,\n  \"approvalsRejected\": 0,\n  \"policyViolations\": 0,\n  \"incidentsRecovered\": 0,\n  \"incidentsUnrecovered\": 0,\n  \"mttrMs\": null,\n  \"stageLatency\": {\n    \"requirements\": {\n      \"count\": 2,\n      \"p95Ms\": 64,\n      \"p50Ms\": 6\n    },\n    \"codebase-index\": {\n      \"count\": 1,\n      \"p95Ms\": 97,\n      \"p50Ms\": 97\n    },\n    \"impact-analysis\": {\n      \"count\": 2,\n      \"p95Ms\": 69,\n      \"p50Ms\": 52\n    },\n    \"architecture\": {\n      \"count\": 2,\n      \"p95Ms\": 3,\n      \"p50Ms\": 3\n    },\n    \"planning\": {\n      \"count\": 2,\n      \"p95Ms\": 3,\n      \"p50Ms\": 1\n    },\n    \"impl\": {\n      \"count\": 5,\n      \"p95Ms\": 12,\n      \"p50Ms\": 10\n    },\n    \"tests\": {\n      \"count\": 1,\n      \"p95Ms\": 9,\n      \"p50Ms\": 9\n    },\n    \"docs\": {\n      \"count\": 1,\n      \"p95Ms\": 22,\n      \"p50Ms\": 22\n    },\n    \"validation\": {\n      \"count\": 1,\n      \"p95Ms\": 445,\n      \"p50Ms\": 445\n    },\n    \"release-readiness\": {\n      \"count\": 1,\n      \"p95Ms\": 38,\n      \"p50Ms\": 38\n    }\n  }\n}\n```\n"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DEC-1",
+      "stage": "requirements",
+      "type": "CLARIFICATION",
+      "summary": "Approved CLARIFICATION APR-1 answers={Q-SEC=a, Q-PERF=a; p99 redirect latency < 50ms under scanner traffic, Q-SCOPE=c}",
+      "rationale": "Scripted clarification answers",
+      "actor": "demo-reviewer (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:21.129565430Z"
+    },
+    {
+      "id": "DEC-2",
+      "stage": "requirements",
+      "type": "REQUIREMENT",
+      "summary": "Normalized into intents [TRUSTED_PROXY, NEGATIVE_CACHE]",
+      "rationale": "Keyword intent detection + clarification answers",
+      "actor": "requirements-agent",
+      "inputs": [],
+      "at": "2026-12-01T16:30:21.132846576Z"
+    },
+    {
+      "id": "DEC-3",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-TP-1: C, with an empty default (secure by default)",
+      "rationale": "Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:21.266519392Z"
+    },
+    {
+      "id": "DEC-4",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-NC-1: B: simplest correct option for a single instance",
+      "rationale": "Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v1",
+        "impact@v1"
+      ],
+      "at": "2026-12-01T16:30:21.266596242Z"
+    },
+    {
+      "id": "DEC-5",
+      "stage": "planning",
+      "type": "PLAN",
+      "summary": "4 implementation task(s) in 2 wave(s); 2 test task(s); 2 doc task(s)",
+      "rationale": "No shared-file conflicts",
+      "actor": "planning-agent",
+      "inputs": [
+        "requirements@v1",
+        "design@v1"
+      ],
+      "at": "2026-12-01T16:30:21.278297576Z"
+    },
+    {
+      "id": "DEC-6",
+      "stage": "requirements",
+      "type": "AMENDMENT",
+      "summary": "Requirement amended mid-flight",
+      "rationale": "Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition).",
+      "actor": "security-review (scripted)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:21.286620433Z"
+    },
+    {
+      "id": "DEC-7",
+      "stage": "requirements",
+      "type": "REQUIREMENT",
+      "summary": "Normalized into intents [SSRF_GUARD, TRUSTED_PROXY, NEGATIVE_CACHE]",
+      "rationale": "Keyword intent detection + clarification answers + 1 amendment(s)",
+      "actor": "requirements-agent",
+      "inputs": [],
+      "at": "2026-12-01T16:30:21.293452436Z"
+    },
+    {
+      "id": "DEC-8",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-SG-1: B for this iteration; A is required for any future server-side fetch feature",
+      "rationale": "Hostnames that resolve to private IPs are not blocked (documented limitation).",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v2",
+        "impact@v2"
+      ],
+      "at": "2026-12-01T16:30:21.369083122Z"
+    },
+    {
+      "id": "DEC-9",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-TP-1: C, with an empty default (secure by default)",
+      "rationale": "Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v2",
+        "impact@v2"
+      ],
+      "at": "2026-12-01T16:30:21.369197978Z"
+    },
+    {
+      "id": "DEC-10",
+      "stage": "architecture",
+      "type": "DESIGN",
+      "summary": "ADR-NC-1: B: simplest correct option for a single instance",
+      "rationale": "Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out.",
+      "actor": "architecture-agent",
+      "inputs": [
+        "requirements@v2",
+        "impact@v2"
+      ],
+      "at": "2026-12-01T16:30:21.369265621Z"
+    },
+    {
+      "id": "DEC-11",
+      "stage": "planning",
+      "type": "PLAN",
+      "summary": "5 implementation task(s) in 2 wave(s); 3 test task(s); 3 doc task(s)",
+      "rationale": "No shared-file conflicts",
+      "actor": "planning-agent",
+      "inputs": [
+        "requirements@v2",
+        "design@v2"
+      ],
+      "at": "2026-12-01T16:30:21.376815650Z"
+    },
+    {
+      "id": "DEC-12",
+      "stage": "impl:TP-T1",
+      "type": "APPROVAL",
+      "summary": "Approved PROTECTED_CHANGE APR-2",
+      "rationale": "New trusted-proxies config key with secure empty default: approved.",
+      "actor": "platform-owner (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:21.387833200Z"
+    },
+    {
+      "id": "DEC-13",
+      "stage": "release-readiness",
+      "type": "APPROVAL",
+      "summary": "Approved RELEASE_SIGNOFF APR-3",
+      "rationale": "Approved. Load test for p99 target scheduled post-deploy.",
+      "actor": "release-manager (scripted) (SCRIPTED)",
+      "inputs": [],
+      "at": "2026-12-01T16:30:21.952884786Z"
+    }
+  ],
+  "feedback": {},
+  "remediationCycles": {},
+  "amendments": [
+    "Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition)."
+  ]
+}

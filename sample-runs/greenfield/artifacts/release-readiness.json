@@ -1,0 +1,95 @@
+{
+  "key": "release-readiness",
+  "version": 1,
+  "producedBy": "release-readiness",
+  "createdAt": "2026-12-01T16:30:19.535434290Z",
+  "hash": "c84db1c19846",
+  "derivedFrom": [
+    "validation-report@v1",
+    "design@v2",
+    "impact@v1",
+    "plan@v1",
+    "test-matrix@v1"
+  ],
+  "data": {
+    "versionBump": "MINOR",
+    "checklist": [
+      {
+        "ok": true,
+        "item": "Validation gate passed"
+      },
+      {
+        "ok": true,
+        "item": "Every acceptance criterion traced to a test"
+      },
+      {
+        "ok": true,
+        "item": "Design reviewed (ADRs recorded)"
+      },
+      {
+        "ok": true,
+        "item": "Protected changes approved (2 approval decision(s))"
+      },
+      {
+        "ok": true,
+        "item": "No destructive SQL in the change set (additive migration only)"
+      },
+      {
+        "ok": true,
+        "item": "Rollback plan documented"
+      },
+      {
+        "ok": true,
+        "item": "Audit trail hash chain intact"
+      }
+    ],
+    "rollbackPlan": "1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.",
+    "patch": "release/changes.patch",
+    "changedFiles": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/changes/greenfield-20261201-103018-777.md",
+      "docs/features/link-health.md",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+      "src/main/resources/schema.sql",
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java",
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java"
+    ],
+    "tasks": 4,
+    "openRisks": [
+      {
+        "mitigation": "15-minute interval, HEAD only, bounded concurrency",
+        "id": "R-LH-2",
+        "likelihood": "LOW",
+        "impact": "MEDIUM",
+        "risk": "Probing hammers third-party sites"
+      },
+      {
+        "mitigation": "Additive CREATE TABLE IF NOT EXISTS; no existing table altered",
+        "id": "R-LH-3",
+        "likelihood": "LOW",
+        "impact": "MEDIUM",
+        "risk": "Schema change on shared database"
+      },
+      {
+        "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+        "id": "R-X-2",
+        "likelihood": "LOW",
+        "impact": "MEDIUM",
+        "risk": "Code drift between analysis and implementation"
+      },
+      {
+        "mitigation": "MITIGATED: private/local addresses skipped, redirects not followed",
+        "id": "R-LH-1",
+        "likelihood": "LOW",
+        "impact": "HIGH",
+        "risk": "SSRF via server-side probing"
+      }
+    ],
+    "markdown": "# Release readiness\n\n**Proposed version bump:** MINOR\n\n## Checklist\n\n- [x] Validation gate passed\n- [x] Every acceptance criterion traced to a test\n- [x] Design reviewed (ADRs recorded)\n- [x] Protected changes approved (2 approval decision(s))\n- [x] No destructive SQL in the change set (additive migration only)\n- [x] Rollback plan documented\n- [x] Audit trail hash chain intact\n\n## Rollback plan\n\n1. Revert the release commit (`git revert`) or `git apply -R release/changes.patch`.\n2. Schema change is additive (new table/column, IF NOT EXISTS); old code ignores it, so no down-migration is needed. Drop only after a full release cycle.\n3. Feature flags/config: see change note; disable via configuration where available.\n4. Watch after deploy: 5xx rate, 429 rate, redirect p99, `shortener.clicks.dropped`.\n\n## Patch\n\n`release/changes.patch` (12 files)\n"
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "info": {
+    "name": "URL Shortener (WebFlux)",
+    "description": "Run requests top to bottom. 'Create short URL' stores the code in the {{code}} collection variable for the following requests. Redirect requests have 'follow redirects' turned off so you can see the 302 + Location header.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "code", "value": "" },
+    { "key": "alias", "value": "spring-docs" }
+  ],
+  "item": [
+    {
+      "name": "1. Core APIs",
+      "item": [
+        {
+          "name": "Create short URL",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "pm.test('201 Created', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('code', body.code);",
+              "pm.test('has shortUrl', () => pm.expect(body.shortUrl).to.include(body.code));"
+            ]}
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"url\": \"https://docs.spring.io/spring-framework/reference/web/webflux.html\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls"] }
+          }
+        },
+        {
+          "name": "Create with custom alias + TTL",
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "pm.test('201 Created (409 if you run it twice)', () => pm.expect(pm.response.code).to.be.oneOf([201, 409]));"
+            ]}
+          }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"url\": \"https://spring.io/projects/spring-boot\",\n  \"customAlias\": \"{{alias}}\",\n  \"ttlSeconds\": 86400\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls"] }
+          }
+        },
+        {
+          "name": "Bulk create",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"items\": [\n    { \"url\": \"https://github.com\" },\n    { \"url\": \"https://stackoverflow.com\", \"expiresAt\": \"2030-01-01T00:00:00Z\" },\n    { \"url\": \"not-a-url\" }\n  ]\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls/bulk", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls", "bulk"] }
+          }
+        },
+        {
+          "name": "Get by code",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/urls/{{code}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls", "{{code}}"] }
+          }
+        },
+        {
+          "name": "List (paged)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/urls?page=0&size=20",
+              "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls"],
+              "query": [{ "key": "page", "value": "0" }, { "key": "size", "value": "20" }]
+            }
+          }
+        },
+        {
+          "name": "Redirect (302)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "event": [{
+            "listen": "test",
+            "script": { "type": "text/javascript", "exec": [
+              "pm.test('302 Found', () => pm.response.to.have.status(302));",
+              "pm.test('Location header present', () => pm.expect(pm.response.headers.get('Location')).to.be.a('string'));"
+            ]}
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Referer", "value": "https://www.linkedin.com/feed/" }],
+            "url": { "raw": "{{baseUrl}}/{{code}}", "host": ["{{baseUrl}}"], "path": ["{{code}}"] }
+          }
+        },
+        {
+          "name": "Update (change target / expiry)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"url\": \"https://docs.spring.io/spring-boot/index.html\",\n  \"expiresAt\": \"2030-12-31T23:59:59Z\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls/{{code}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls", "{{code}}"] }
+          }
+        },
+        {
+          "name": "Disable link",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"active\": false\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls/{{code}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls", "{{code}}"] }
+          }
+        },
+        {
+          "name": "Redirect disabled link (410)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/{{code}}", "host": ["{{baseUrl}}"], "path": ["{{code}}"] }
+          }
+        },
+        {
+          "name": "Re-enable link",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"active\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls/{{code}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls", "{{code}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Analytics",
+      "item": [
+        {
+          "name": "Analytics (last 30 days)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/urls/{{code}}/analytics?days=30",
+              "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls", "{{code}}", "analytics"],
+              "query": [{ "key": "days", "value": "30" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Reliability & Ops",
+      "item": [
+        {
+          "name": "Health",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/actuator/health", "host": ["{{baseUrl}}"], "path": ["actuator", "health"] } }
+        },
+        {
+          "name": "Metric: redirects",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/actuator/metrics/shortener.redirects", "host": ["{{baseUrl}}"], "path": ["actuator", "metrics", "shortener.redirects"] } }
+        },
+        {
+          "name": "Metric: redirect cache hits/misses",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/actuator/metrics/cache.gets?tag=cache:redirectCache", "host": ["{{baseUrl}}"], "path": ["actuator", "metrics", "cache.gets"], "query": [{ "key": "tag", "value": "cache:redirectCache" }] } }
+        },
+        {
+          "name": "Prometheus scrape",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/actuator/prometheus", "host": ["{{baseUrl}}"], "path": ["actuator", "prometheus"] } }
+        },
+        {
+          "name": "Validation error (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"url\": \"\",\n  \"customAlias\": \"x\",\n  \"ttlSeconds\": -5\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls"] }
+          }
+        },
+        {
+          "name": "Unknown code (404)",
+          "protocolProfileBehavior": { "followRedirects": false },
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/nope404", "host": ["{{baseUrl}}"], "path": ["nope404"] } }
+        },
+        {
+          "name": "Rate limit demo (run in Runner x40 → 429)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"url\": \"https://example.com\"\n}" },
+            "url": { "raw": "{{baseUrl}}/api/v1/urls", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Cleanup",
+      "item": [
+        {
+          "name": "Delete",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/v1/urls/{{code}}", "host": ["{{baseUrl}}"], "path": ["api", "v1", "urls", "{{code}}"] } }
+        }
+      ]
+    }
+  ]
+}

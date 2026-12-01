@@ -1,0 +1,140 @@
+--- a/src/main/java/com/example/urlshortener/domain/ShortUrl.java
++++ b/src/main/java/com/example/urlshortener/domain/ShortUrl.java
+@@ -39,10 +39,19 @@
+     @Column("last_accessed_at")
+     private OffsetDateTime lastAccessedAt;
+ 
++    /** Optional cap on redirects; null means unlimited. */
++    @Column("max_clicks")
++    private Long maxClicks;
++
+     public boolean isExpired(OffsetDateTime now) {
+         return expiresAt != null && !expiresAt.isAfter(now);
+     }
+ 
++    /** True once the persisted click count has reached the configured cap. */
++    public boolean isClickLimitReached() {
++        return maxClicks != null && clickCount >= maxClicks;
++    }
++
+     public Long getId() { return id; }
+     public void setId(Long id) { this.id = id; }
+     public String getCode() { return code; }
+@@ -63,5 +72,7 @@
+     public void setClickCount(long clickCount) { this.clickCount = clickCount; }
+     public OffsetDateTime getLastAccessedAt() { return lastAccessedAt; }
+     public void setLastAccessedAt(OffsetDateTime lastAccessedAt) { this.lastAccessedAt = lastAccessedAt; }
++    public Long getMaxClicks() { return maxClicks; }
++    public void setMaxClicks(Long maxClicks) { this.maxClicks = maxClicks; }
+ }
+ 
+--- a/src/main/java/com/example/urlshortener/dto/Dtos.java
++++ b/src/main/java/com/example/urlshortener/dto/Dtos.java
+@@ -27,7 +27,10 @@
+             @Positive(message = "ttlSeconds must be positive")
+             Long ttlSeconds,
+ 
+-            OffsetDateTime expiresAt) {
++            OffsetDateTime expiresAt,
++
++            @Positive(message = "maxClicks must be positive")
++            Long maxClicks) {
+     }
+ 
+     public record UpdateUrlRequest(
+@@ -35,7 +38,10 @@
+             String url,
+             Boolean active,
+             OffsetDateTime expiresAt,
+-            Boolean removeExpiry) {
++            Boolean removeExpiry,
++
++            @Positive(message = "maxClicks must be positive")
++            Long maxClicks) {
+     }
+ 
+     public record BulkCreateRequest(
+@@ -54,7 +60,8 @@
+             OffsetDateTime updatedAt,
+             OffsetDateTime expiresAt,
+             long clickCount,
+-            OffsetDateTime lastAccessedAt) {
++            OffsetDateTime lastAccessedAt,
++            Long maxClicks) {
+     }
+ 
+     public record BulkItemResult(int index, boolean success, UrlResponse result, String error) {
+--- a/src/main/java/com/example/urlshortener/service/UrlService.java
++++ b/src/main/java/com/example/urlshortener/service/UrlService.java
+@@ -74,7 +74,7 @@
+ 
+     // ---------------------------------------------------------------- create
+ 
+-    private record Prepared(String url, String alias, OffsetDateTime expiresAt) {
++    private record Prepared(String url, String alias, OffsetDateTime expiresAtRenamed) {
+     }
+ 
+     public Mono<UrlResponse> create(CreateUrlRequest req) {
+@@ -100,20 +100,20 @@
+                 throw ApiException.badRequest("customAlias '" + alias + "' is reserved");
+             }
+         }
+-        if (req.ttlSeconds() != null && req.expiresAt() != null) {
+-            throw ApiException.badRequest("Provide either ttlSeconds or expiresAt, not both");
++        if (req.ttlSeconds() != null && req.expiresAtRenamed() != null) {
++            throw ApiException.badRequest("Provide either ttlSeconds or expiresAtRenamed, not both");
+         }
+-        OffsetDateTime expiresAt = null;
++        OffsetDateTime expiresAtRenamed = null;
+         OffsetDateTime now = now();
+         if (req.ttlSeconds() != null) {
+-            expiresAt = now.plusSeconds(req.ttlSeconds());
+-        } else if (req.expiresAt() != null) {
+-            if (!req.expiresAt().isAfter(now)) {
+-                throw ApiException.badRequest("expiresAt must be in the future");
++            expiresAtRenamed = now.plusSeconds(req.ttlSeconds());
++        } else if (req.expiresAtRenamed() != null) {
++            if (!req.expiresAtRenamed().isAfter(now)) {
++                throw ApiException.badRequest("expiresAtRenamed must be in the future");
+             }
+-            expiresAt = req.expiresAt().withOffsetSameInstant(ZoneOffset.UTC);
++            expiresAtRenamed = req.expiresAtRenamed().withOffsetSameInstant(ZoneOffset.UTC);
+         }
+-        return new Prepared(url, alias, expiresAt);
++        return new Prepared(url, alias, expiresAtRenamed);
+     }
+ 
+     private Mono<ShortUrl> insertWithAlias(Prepared p) {
+@@ -145,7 +145,7 @@
+         u.setActive(true);
+         u.setCreatedAt(now);
+         u.setUpdatedAt(now);
+-        u.setExpiresAt(p.expiresAt());
++        u.setExpiresAt(p.expiresAtRenamed());
+         u.setClickCount(0);
+         return u;
+     }
+@@ -184,11 +184,11 @@
+                     }
+                     if (Boolean.TRUE.equals(req.removeExpiry())) {
+                         u.setExpiresAt(null);
+-                    } else if (req.expiresAt() != null) {
+-                        if (!req.expiresAt().isAfter(now())) {
+-                            return Mono.error(ApiException.badRequest("expiresAt must be in the future"));
++                    } else if (req.expiresAtRenamed() != null) {
++                        if (!req.expiresAtRenamed().isAfter(now())) {
++                            return Mono.error(ApiException.badRequest("expiresAtRenamed must be in the future"));
+                         }
+-                        u.setExpiresAt(req.expiresAt().withOffsetSameInstant(ZoneOffset.UTC));
++                        u.setExpiresAt(req.expiresAtRenamed().withOffsetSameInstant(ZoneOffset.UTC));
+                     }
+                     u.setUpdatedAt(now());
+                     return urlRepo.save(u);
+--- a/src/main/resources/schema.sql
++++ b/src/main/resources/schema.sql
+@@ -27,3 +27,5 @@
+ 
+ CREATE INDEX IF NOT EXISTS idx_click_event_code_time ON click_event (code, clicked_at);
+ 
++ALTER TABLE short_url ADD COLUMN IF NOT EXISTS max_clicks BIGINT;
++

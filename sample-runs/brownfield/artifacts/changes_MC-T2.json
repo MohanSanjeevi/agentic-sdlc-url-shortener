@@ -1,0 +1,25 @@
+{
+  "key": "changes:MC-T2",
+  "version": 1,
+  "producedBy": "impl:MC-T2",
+  "createdAt": "2026-12-01T16:30:19.978572480Z",
+  "hash": "b153e561fdd0",
+  "derivedFrom": [
+    "plan@v1",
+    "design@v1"
+  ],
+  "data": {
+    "task": "MC-T2",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/dto/Dtos.java"
+    ],
+    "operations": [
+      "REPLACE src/main/java/com/example/urlshortener/dto/Dtos.java",
+      "REPLACE src/main/java/com/example/urlshortener/dto/Dtos.java",
+      "REPLACE src/main/java/com/example/urlshortener/dto/Dtos.java"
+    ],
+    "policyVerdict": "ALLOW",
+    "attempt": 1
+  }
+}

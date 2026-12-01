@@ -1,0 +1,27 @@
+{
+  "key": "changes:MC-T1",
+  "version": 1,
+  "producedBy": "impl:MC-T1",
+  "createdAt": "2026-12-01T16:30:22.934466644Z",
+  "hash": "74e0f352f6fc",
+  "derivedFrom": [
+    "plan@v1",
+    "design@v1"
+  ],
+  "data": {
+    "task": "MC-T1",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/resources/schema.sql",
+      "src/main/java/com/example/urlshortener/domain/ShortUrl.java"
+    ],
+    "operations": [
+      "APPEND src/main/resources/schema.sql",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/domain/ShortUrl.java",
+      "INSERT_AFTER src/main/java/com/example/urlshortener/domain/ShortUrl.java"
+    ],
+    "policyVerdict": "REQUIRE_APPROVAL",
+    "attempt": 1
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "key": "requirements",
+  "version": 2,
+  "producedBy": "requirements",
+  "createdAt": "2026-12-01T16:30:21.293729371Z",
+  "hash": "18cc8f412fcd",
+  "derivedFrom": [],
+  "data": {
+    "title": "\"Make it more secure and faster for enterprise\"",
+    "type": "AMBIGUOUS",
+    "originalText": "Make the URL shortener more secure and faster so it is ready for enterprise customers.",
+    "amendments": [
+      "Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition)."
+    ],
+    "normalizedProblem": "Deliver: Block shortening of private, loopback and cloud-metadata addresses; Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning); Negative cache for unknown short codes.",
+    "intents": [
+      "SSRF_GUARD",
+      "TRUSTED_PROXY",
+      "NEGATIVE_CACHE"
+    ],
+    "functional": [
+      {
+        "id": "FR-1",
+        "intent": "SSRF_GUARD",
+        "text": "Reject URLs whose host is a literal private, loopback, link-local or CGNAT address, or localhost/*.local/*.internal"
+      },
+      {
+        "id": "FR-2",
+        "intent": "TRUSTED_PROXY",
+        "text": "New config app.trusted-proxies (list of proxy IPs; default empty = never trust headers)"
+      },
+      {
+        "id": "FR-3",
+        "intent": "TRUSTED_PROXY",
+        "text": "Rate limiting and click analytics use the trusted-proxy aware resolver"
+      },
+      {
+        "id": "FR-4",
+        "intent": "NEGATIVE_CACHE",
+        "text": "Unknown codes are remembered for 30s and answered 404 without a DB query"
+      },
+      {
+        "id": "FR-5",
+        "intent": "NEGATIVE_CACHE",
+        "text": "Creating a link immediately invalidates a cached miss for its code"
+      }
+    ],
+    "nonFunctional": [
+      "Clarified target (Q-PERF): p99 redirect latency < 50ms under scanner traffic",
+      "No DNS resolution at validation time (no latency, no DNS probing)",
+      "Secure by default",
+      "No behaviour change for deployments that configure their load balancer IPs",
+      "Redirect p99 latency target < 50 ms under scanner traffic (to be confirmed by load test)",
+      "Bounded memory (same max size as the redirect cache)"
+    ],
+    "acceptanceCriteria": [
+      {
+        "id": "SG-AC1",
+        "intent": "SSRF_GUARD",
+        "text": "Private, loopback, link-local and metadata hosts are classified as private"
+      },
+      {
+        "id": "SG-AC2",
+        "intent": "SSRF_GUARD",
+        "text": "Public hosts and IPs are allowed"
+      },
+      {
+        "id": "SG-AC3",
+        "intent": "SSRF_GUARD",
+        "text": "POST /api/v1/urls with http://169.254.169.254/... returns 400"
+      },
+      {
+        "id": "TP-AC1",
+        "intent": "TRUSTED_PROXY",
+        "text": "A spoofed X-Forwarded-For from an untrusted peer is ignored"
+      },
+      {
+        "id": "TP-AC2",
+        "intent": "TRUSTED_PROXY",
+        "text": "Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used"
+      },
+      {
+        "id": "TP-AC3",
+        "intent": "TRUSTED_PROXY",
+        "text": "Rotating X-Forwarded-For values no longer bypasses the write rate limit"
+      },
+      {
+        "id": "NC-AC1",
+        "intent": "NEGATIVE_CACHE",
+        "text": "A code that 404'd and is then created redirects immediately (no stale miss)"
+      },
+      {
+        "id": "NC-AC2",
+        "intent": "NEGATIVE_CACHE",
+        "text": "Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)"
+      }
+    ],
+    "assumptions": [
+      "No legitimate use case shortens internal addresses",
+      "The deployment knows its load balancer IPs",
+      "Single application instance (or tolerance of a 30s cross-instance window)"
+    ],
+    "outOfScope": [
+      "Enterprise features beyond the selected items (SSO, multi-tenancy): follow-up epic",
+      "DNS-resolving validation",
+      "Re-validation of existing links",
+      "CIDR ranges in app.trusted-proxies (exact IPs only in this iteration)",
+      "Distributed cache invalidation"
+    ],
+    "ambiguity": {
+      "score": 1.0,
+      "vagueTerms": [
+        "secure",
+        "security",
+        "faster",
+        "enterprise"
+      ],
+      "questions": [
+        {
+          "assumed": false,
+          "answer": "a",
+          "question": "'More secure' against what? Pick the threats to address in this iteration.",
+          "id": "Q-SEC"
+        },
+        {
+          "assumed": false,
+          "answer": "a; p99 redirect latency < 50ms under scanner traffic",
+          "question": "'Faster' for which path and what target? (e.g. 'a; p99 < 50ms')",
+          "id": "Q-PERF"
+        },
+        {
+          "assumed": false,
+          "answer": "c",
+          "question": "What does 'enterprise-ready' include for this release?",
+          "id": "Q-SCOPE"
+        }
+      ],
+      "answers": {
+        "Q-SEC": "a",
+        "Q-PERF": "a; p99 redirect latency < 50ms under scanner traffic",
+        "Q-SCOPE": "c"
+      },
+      "resolved": true
+    },
+    "markdown": "# Requirements: \"Make it more secure and faster for enterprise\"\n\n**Original request:** Make the URL shortener more secure and faster so it is ready for enterprise customers.\n\n**Amendment:** Security review addendum: also block shortening of private network and cloud metadata addresses (SSRF precondition).\n\n**Normalized problem:** Deliver: Block shortening of private, loopback and cloud-metadata addresses; Fix: client IP spoofing via X-Forwarded-For (rate-limit bypass, analytics poisoning); Negative cache for unknown short codes.\n\n## Ambiguity (score 1.0)\n\n- **Q-SEC** 'More secure' against what? Pick the threats to address in this iteration. → `a`\n- **Q-PERF** 'Faster' for which path and what target? (e.g. 'a; p99 < 50ms') → `a; p99 redirect latency < 50ms under scanner traffic`\n- **Q-SCOPE** What does 'enterprise-ready' include for this release? → `c`\n\n## Functional requirements\n\n- FR-1 [SSRF_GUARD] Reject URLs whose host is a literal private, loopback, link-local or CGNAT address, or localhost/*.local/*.internal\n- FR-2 [TRUSTED_PROXY] New config app.trusted-proxies (list of proxy IPs; default empty = never trust headers)\n- FR-3 [TRUSTED_PROXY] Rate limiting and click analytics use the trusted-proxy aware resolver\n- FR-4 [NEGATIVE_CACHE] Unknown codes are remembered for 30s and answered 404 without a DB query\n- FR-5 [NEGATIVE_CACHE] Creating a link immediately invalidates a cached miss for its code\n\n## Non-functional requirements\n\n- Clarified target (Q-PERF): p99 redirect latency < 50ms under scanner traffic\n- No DNS resolution at validation time (no latency, no DNS probing)\n- Secure by default\n- No behaviour change for deployments that configure their load balancer IPs\n- Redirect p99 latency target < 50 ms under scanner traffic (to be confirmed by load test)\n- Bounded memory (same max size as the redirect cache)\n\n## Acceptance criteria\n\n- **SG-AC1** Private, loopback, link-local and metadata hosts are classified as private\n- **SG-AC2** Public hosts and IPs are allowed\n- **SG-AC3** POST /api/v1/urls with http://169.254.169.254/... returns 400\n- **TP-AC1** A spoofed X-Forwarded-For from an untrusted peer is ignored\n- **TP-AC2** Behind a trusted proxy, the right-most untrusted X-Forwarded-For hop is used\n- **TP-AC3** Rotating X-Forwarded-For values no longer bypasses the write rate limit\n- **NC-AC1** A code that 404'd and is then created redirects immediately (no stale miss)\n- **NC-AC2** Repeated requests for an unknown code are served from the miss cache (cache hit metric > 0)\n\n## Assumptions\n\n- No legitimate use case shortens internal addresses\n- The deployment knows its load balancer IPs\n- Single application instance (or tolerance of a 30s cross-instance window)\n\n## Out of scope\n\n- Enterprise features beyond the selected items (SSO, multi-tenancy): follow-up epic\n- DNS-resolving validation\n- Re-validation of existing links\n- CIDR ranges in app.trusted-proxies (exact IPs only in this iteration)\n- Distributed cache invalidation\n"
+  }
+}

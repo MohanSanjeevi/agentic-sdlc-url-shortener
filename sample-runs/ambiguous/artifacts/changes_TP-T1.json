@@ -1,0 +1,25 @@
+{
+  "key": "changes:TP-T1",
+  "version": 1,
+  "producedBy": "impl:TP-T1",
+  "createdAt": "2026-12-01T16:30:21.392825243Z",
+  "hash": "1a3e46cbc586",
+  "derivedFrom": [
+    "plan@v2",
+    "design@v2"
+  ],
+  "data": {
+    "task": "TP-T1",
+    "strategy": "playbook-exact-anchors",
+    "files": [
+      "src/main/java/com/example/urlshortener/config/AppProperties.java",
+      "src/main/resources/application.yml"
+    ],
+    "operations": [
+      "REPLACE src/main/java/com/example/urlshortener/config/AppProperties.java",
+      "REPLACE src/main/resources/application.yml"
+    ],
+    "policyVerdict": "REQUIRE_APPROVAL",
+    "attempt": 1
+  }
+}

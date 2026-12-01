@@ -1,0 +1,144 @@
+{
+  "key": "design",
+  "version": 2,
+  "producedBy": "architecture",
+  "createdAt": "2026-12-01T16:30:21.369671468Z",
+  "hash": "a52fc21f42fc",
+  "derivedFrom": [
+    "requirements@v2",
+    "impact@v2"
+  ],
+  "data": {
+    "intents": [
+      "SSRF_GUARD",
+      "TRUSTED_PROXY",
+      "NEGATIVE_CACHE"
+    ],
+    "params": {},
+    "components": [
+      {
+        "intent": "SSRF_GUARD",
+        "component": "util.UrlValidator (+isPrivateOrLocalHost)"
+      },
+      {
+        "intent": "TRUSTED_PROXY",
+        "component": "util.ClientInfo (trusted-proxy aware resolution)"
+      },
+      {
+        "intent": "TRUSTED_PROXY",
+        "component": "config.AppProperties (+trustedProxies)"
+      },
+      {
+        "intent": "TRUSTED_PROXY",
+        "component": "web.RateLimitFilter / analytics.ClickEventBuffer (callers)"
+      },
+      {
+        "intent": "NEGATIVE_CACHE",
+        "component": "service.UrlService (+missCache, invalidation on create)"
+      }
+    ],
+    "apiChanges": [
+      {
+        "intent": "SSRF_GUARD",
+        "change": "BEHAVIOUR: POST/PATCH reject private destinations with 400"
+      },
+      {
+        "intent": "TRUSTED_PROXY",
+        "change": "BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer"
+      },
+      {
+        "intent": "NEGATIVE_CACHE",
+        "change": "NEW METRIC cache.gets{cache=missCache}"
+      }
+    ],
+    "schemaChanges": [],
+    "adrs": [
+      {
+        "id": "ADR-SG-1",
+        "intent": "SSRF_GUARD",
+        "title": "Literal-address check without DNS resolution",
+        "context": "Resolving at validation time adds latency and is still vulnerable to DNS rebinding.",
+        "options": [
+          "A: resolve DNS and check every A/AAAA record",
+          "B: literal check only"
+        ],
+        "decision": "B for this iteration; A is required for any future server-side fetch feature",
+        "consequences": "Hostnames that resolve to private IPs are not blocked (documented limitation)."
+      },
+      {
+        "id": "ADR-TP-1",
+        "intent": "TRUSTED_PROXY",
+        "title": "Allow-list of proxy IPs instead of 'trust first hop'",
+        "context": "Header-based client IP is only meaningful when set by infrastructure we control.",
+        "options": [
+          "A: keep trusting XFF (status quo, exploitable)",
+          "B: never trust XFF (breaks behind LB)",
+          "C: trust XFF only from configured proxy IPs, take right-most untrusted hop"
+        ],
+        "decision": "C, with an empty default (secure by default)",
+        "consequences": "Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket."
+      },
+      {
+        "id": "ADR-NC-1",
+        "intent": "NEGATIVE_CACHE",
+        "title": "In-process negative cache with short TTL and invalidate-on-create",
+        "context": "Misses are cheap to remember but must never hide a newly created link.",
+        "options": [
+          "A: no negative caching",
+          "B: Caffeine miss cache, 30s TTL, invalidated on create",
+          "C: Bloom filter of existing codes"
+        ],
+        "decision": "B: simplest correct option for a single instance",
+        "consequences": "Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out."
+      }
+    ],
+    "risks": [
+      {
+        "impact": "LOW",
+        "risk": "Existing links to internal hosts keep working",
+        "mitigation": "Validation applies to new/updated links; a one-off report query can list existing ones",
+        "id": "R-SG-1",
+        "likelihood": "LOW"
+      },
+      {
+        "impact": "MEDIUM",
+        "risk": "Behind an LB without config, all users share one rate-limit bucket",
+        "mitigation": "Release note + config documented; health of 429 rate monitored after deploy",
+        "id": "R-TP-1",
+        "likelihood": "MEDIUM"
+      },
+      {
+        "impact": "LOW",
+        "risk": "Stale miss across instances for up to 30s after creation",
+        "mitigation": "TTL bounded; documented; shared-cache invalidation when scaling out",
+        "id": "R-NC-1",
+        "likelihood": "MEDIUM"
+      },
+      {
+        "impact": "MEDIUM",
+        "risk": "Code drift between analysis and implementation",
+        "mitigation": "Anchored edits fail loudly; whitespace-tolerant fallback; full rollback",
+        "id": "R-X-2",
+        "likelihood": "LOW"
+      }
+    ],
+    "riskLevel": "MEDIUM",
+    "dataFlows": [
+      "RedirectController → UrlService → UrlValidator",
+      "UrlController → UrlService → UrlValidator",
+      "RedirectController → UrlService → ClickEventRepository → [click_event]",
+      "RedirectController → UrlService → ShortUrlRepository → [short_url]",
+      "UrlController → UrlService → ClickEventRepository → [click_event]",
+      "UrlController → UrlService → ShortUrlRepository → [short_url]",
+      "RateLimitFilter → ClientInfo",
+      "RedirectController → ClickEventBuffer → ClientInfo",
+      "RateLimitFilter",
+      "RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]",
+      "RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]",
+      "RateLimitFilter → AppProperties",
+      "RedirectController → AppProperties",
+      "UrlController → AnalyticsService → AppProperties"
+    ],
+    "markdown": "# Design\n\n**Risk level:** MEDIUM · **Parameters:** {}\n\n## Components\n\n- [SSRF_GUARD] util.UrlValidator (+isPrivateOrLocalHost)\n- [TRUSTED_PROXY] util.ClientInfo (trusted-proxy aware resolution)\n- [TRUSTED_PROXY] config.AppProperties (+trustedProxies)\n- [TRUSTED_PROXY] web.RateLimitFilter / analytics.ClickEventBuffer (callers)\n- [NEGATIVE_CACHE] service.UrlService (+missCache, invalidation on create)\n\n## API / contract changes\n\n- BEHAVIOUR: POST/PATCH reject private destinations with 400\n- BEHAVIOUR: X-Forwarded-For ignored unless app.trusted-proxies lists the peer\n- NEW METRIC cache.gets{cache=missCache}\n\n## Schema changes\n\n\n## Data flows\n\n- RedirectController → UrlService → UrlValidator\n- UrlController → UrlService → UrlValidator\n- RedirectController → UrlService → ClickEventRepository → [click_event]\n- RedirectController → UrlService → ShortUrlRepository → [short_url]\n- UrlController → UrlService → ClickEventRepository → [click_event]\n- UrlController → UrlService → ShortUrlRepository → [short_url]\n- RateLimitFilter → ClientInfo\n- RedirectController → ClickEventBuffer → ClientInfo\n- RateLimitFilter\n- RedirectController → ClickEventBuffer → ClickEventRepository → [click_event]\n- RedirectController → ClickEventBuffer → ShortUrlRepository → [short_url]\n- RateLimitFilter → AppProperties\n- RedirectController → AppProperties\n- UrlController → AnalyticsService → AppProperties\n\n## Architecture decision records\n\n### ADR-SG-1 Literal-address check without DNS resolution\n\n- **Context:** Resolving at validation time adds latency and is still vulnerable to DNS rebinding.\n- **Options:** [A: resolve DNS and check every A/AAAA record, B: literal check only]\n- **Decision:** B for this iteration; A is required for any future server-side fetch feature\n- **Consequences:** Hostnames that resolve to private IPs are not blocked (documented limitation).\n\n### ADR-TP-1 Allow-list of proxy IPs instead of 'trust first hop'\n\n- **Context:** Header-based client IP is only meaningful when set by infrastructure we control.\n- **Options:** [A: keep trusting XFF (status quo, exploitable), B: never trust XFF (breaks behind LB), C: trust XFF only from configured proxy IPs, take right-most untrusted hop]\n- **Decision:** C, with an empty default (secure by default)\n- **Consequences:** Deployments behind a load balancer must set app.trusted-proxies, otherwise all clients share the LB IP bucket.\n\n### ADR-NC-1 In-process negative cache with short TTL and invalidate-on-create\n\n- **Context:** Misses are cheap to remember but must never hide a newly created link.\n- **Options:** [A: no negative caching, B: Caffeine miss cache, 30s TTL, invalidated on create, C: Bloom filter of existing codes]\n- **Decision:** B: simplest correct option for a single instance\n- **Consequences:** Multi-instance: a miss cached on node B may hide a link created on node A for up to 30s (TTL bound). Move to a shared cache / pub-sub invalidation when scaling out.\n\n## Risk register\n\n| Id | Risk | L | I | Mitigation |\n|---|---|---|---|---|\n| R-SG-1 | Existing links to internal hosts keep working | LOW | LOW | Validation applies to new/updated links; a one-off report query can list existing ones |\n| R-TP-1 | Behind an LB without config, all users share one rate-limit bucket | MEDIUM | MEDIUM | Release note + config documented; health of 429 rate monitored after deploy |\n| R-NC-1 | Stale miss across instances for up to 30s after creation | MEDIUM | LOW | TTL bounded; documented; shared-cache invalidation when scaling out |\n| R-X-2 | Code drift between analysis and implementation | LOW | MEDIUM | Anchored edits fail loudly; whitespace-tolerant fallback; full rollback |\n"
+  }
+}

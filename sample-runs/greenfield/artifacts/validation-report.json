@@ -1,0 +1,65 @@
+{
+  "key": "validation-report",
+  "version": 1,
+  "producedBy": "validation",
+  "createdAt": "2026-12-01T16:30:19.498395923Z",
+  "hash": "0af090fd3ffd",
+  "derivedFrom": [
+    "plan@v1",
+    "test-matrix@v1",
+    "docs@v1"
+  ],
+  "data": {
+    "passed": true,
+    "buildMode": "PARSE",
+    "checks": [
+      {
+        "name": "java-syntax",
+        "passed": true,
+        "details": "parsed 28 files"
+      },
+      {
+        "name": "maven-build-and-tests",
+        "details": "Skipped (build mode PARSE): run with --build maven to compile and execute the test suite",
+        "skipped": true,
+        "passed": true
+      },
+      {
+        "name": "policy-rescan",
+        "passed": true,
+        "details": "No blocking findings in added lines"
+      },
+      {
+        "name": "acceptance-traceability",
+        "passed": true,
+        "details": "Every acceptance criterion has at least one test"
+      },
+      {
+        "name": "plan-completion",
+        "passed": true,
+        "details": "All planned tasks applied"
+      },
+      {
+        "name": "hygiene",
+        "passed": true,
+        "details": "No conflict markers / agent TODOs"
+      }
+    ],
+    "changedFiles": [
+      "CHANGELOG.md",
+      "README.md",
+      "docs/changes/greenfield-20261201-103018-777.md",
+      "docs/features/link-health.md",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealth.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthChecker.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthClassifier.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthController.java",
+      "src/main/java/com/example/urlshortener/linkhealth/LinkHealthRepository.java",
+      "src/main/resources/schema.sql",
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthApiIntegrationTest.java",
+      "src/test/java/com/example/urlshortener/linkhealth/LinkHealthClassifierTest.java"
+    ],
+    "blockingSummary": "",
+    "markdown": "# Validation report: PASSED\n\n| Check | Result | Details |\n|---|---|---|\n| java-syntax | pass | parsed 28 files |\n| maven-build-and-tests | skipped | Skipped (build mode PARSE): run with --build maven to compile and execute the test suite |\n| policy-rescan | pass | No blocking findings in added lines |\n| acceptance-traceability | pass | Every acceptance criterion has at least one test |\n| plan-completion | pass | All planned tasks applied |\n| hygiene | pass | No conflict markers / agent TODOs |\n"
+  }
+}
